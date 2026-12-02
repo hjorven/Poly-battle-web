@@ -1,0 +1,13 @@
+{
+  "name": "jorven-poly-battle",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "poly.jorven.de",
+      "custom_domain": true
+    }
+  ]
+}
