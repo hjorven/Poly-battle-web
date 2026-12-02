@@ -40,9 +40,6 @@ def fix_urls_in_html(content):
     """Fix URLs in HTML files for Cloudflare Workers deployment."""
     for pattern, replacement in URL_BASE_REPLACEMENTS:
         content = re.sub(pattern, replacement, content)
-    # Ensure all relative links start properly
-    content = re.sub(r'(href=")[^"]*"', lambda m: m.group(1) + '"', content)
-    content = re.sub(r'(src=")[^"]*"', lambda m: m.group(1) + '"', content)
     return content
 
 def main():
