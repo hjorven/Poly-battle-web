@@ -28,12 +28,12 @@
 <main>
   <a class="back" href="./">Zurück zum Spiel</a>
   <h1>Datenschutz</h1>
-  <p class="stand">Stand: 16. Oktober 2026</p>
+  <p class="stand">Stand: 3. Dezember 2026</p>
 
   <p>Poly Battle ist ein privates Hobbyprojekt ohne Werbung, ohne Einnahmen und ohne Tracking. Der Quelltext ist offen auf <a href="https://github.com/hjorven/Poly-battle-web">GitHub</a>. Hier steht, welche Daten beim Spielen anfallen, wo sie liegen und wie lange.</p>
 
   <h2>Verantwortlich</h2>
-  <p>Jorven Heine<br>E-Mail: <a href="mailto:ezzuarhc6@mozmail.com">ezzuarhc6@mozmail.com</a></p>
+  <p>Jorven Heine<br>E-Mail: <a href="mailto:jorven@toern.org">jorven@toern.org</a></p>
 
   <h2>Kurz gesagt</h2>
   <ul>
@@ -42,8 +42,8 @@
     <li>Online-Partien, Profil-Name und Bestenliste laufen über eine Datenbank in Frankfurt.</li>
   </ul>
 
-  <h2>Aufruf der Webseite (GitHub Pages)</h2>
-  <p>Die Seite liegt bei GitHub Pages (GitHub, Inc., USA, ein Tochterunternehmen von Microsoft). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Datei und Browserkennung, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren, erreichbaren Webseite (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Details: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+  <h2>Aufruf der Webseite (Cloudflare Workers)</h2>
+  <p>Die Seite wird über Cloudflare Workers ausgeliefert. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten wie IP-Adresse, Zeitpunkt, angeforderte URL und Datei, Referrer (soweit übertragen), Browser- und Geräteinformationen, HTTP-Status sowie Sicherheits- und Fehlerdaten, um die Seite auszuliefern und vor Angriffen zu schützen. Je nach aktivierten Einstellungen können technische Protokolle entstehen; deren Umfang und Speicherdauer richten sich nach den tatsächlich verwendeten Cloudflare-Funktionen. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und erreichbaren Webseite (Art. 6 Abs. 1 lit. f DSGVO). Details: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Datenschutzhinweise von Cloudflare</a> und <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" target="_blank" rel="noopener">Auftragsverarbeitungszusatz</a>. Eine Verarbeitung außerhalb des EWR kann nicht ausgeschlossen werden; Cloudflare sieht dafür vertragliche Garantien vor.</p>
 
   <h2>Speicher im Browser</h2>
   <p>Das Spiel legt im Speicher deines Browsers (<code>localStorage</code>) ab, was es zum Funktionieren braucht: deinen Spielstand, Profil und Erfolge, Einstellungen wie Darstellung und Ton, und eine zufällige Spieler-Kennung für Online-Partien. Ein Service Worker speichert die Dateien des Spiels, damit es auch ohne Verbindung startet. Diese Daten bleiben auf deinem Gerät, bis du sie in den Browser-Einstellungen löschst. Eine Einwilligung ist dafür nicht nötig, weil sie für das Spiel, das du aufrufst, unbedingt erforderlich sind (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
@@ -63,10 +63,12 @@
 
   <h2>Spielernamen melden</h2>
   <p>Namen für die Bestenliste wählen die Spieler selbst. Ein Filter sperrt bekannte Beleidigungen, kann aber nicht jeden unpassenden Namen erkennen. Die Namen werden nicht vorab geprüft; für Namen, die andere Spieler wählen, übernehme ich keine Verantwortung, solange mir ein Verstoß nicht bekannt ist.</p>
-  <p>Wenn dir ein rassistischer, beleidigender oder anderweitig unangemessener Name auffällt, schreib an <a href="mailto:ezzuarhc6@mozmail.com">ezzuarhc6@mozmail.com</a> und nenn den Namen und wo du ihn gesehen hast (zum Beispiel Tagesbestenliste vom 16. Oktober). Ich prüfe jede Meldung und ändere oder entferne unangemessene Namen.</p>
+  <p>Wenn dir ein rassistischer, beleidigender oder anderweitig unangemessener Name auffällt, schreib an <a href="mailto:jorven@toern.org">jorven@toern.org</a> und nenn den Namen und wo du ihn gesehen hast (zum Beispiel Tagesbestenliste vom 16. Oktober). Ich prüfe jede Meldung und ändere oder entferne unangemessene Namen.</p>
 
   <h2>Deine Rechte</h2>
   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Schreib dafür an die oben genannte E-Mail-Adresse und nenn deinen Spielernamen, damit wir deine Daten finden. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).</p>
+  <h2>Weitere Rechtstexte</h2>
+  <p><a href="https://jorven.de/impressum/">Impressum</a> · <a href="https://jorven.de/datenschutz/">Zentrale Datenschutzhinweise</a></p>
 </main>
 </body>
 </html>
