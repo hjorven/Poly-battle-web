@@ -4,6 +4,7 @@
 import { TERRAIN, MAP_W, NAMES } from './config.js';
 import { toWorld, forEachHex, hk } from './hex.js';
 import { cityTiles, playerColor, tribeName, ranking, scoreBreakdown } from './rules.js';
+import { t as tl, getLang } from './i18n.js';
 
 const W = 1080, H = 1350;
 const GAME_URL = 'hjorven.github.io/Poly-battle-web';
@@ -97,7 +98,7 @@ function drawChart(ctx, state, box) {
     path(); ctx.strokeStyle = css(playerColor(state, p)); ctx.lineWidth = 4; ctx.stroke();
   }
   ctx.fillStyle = '#71717a'; ctx.font = '24px system-ui, sans-serif'; ctx.textAlign = 'left';
-  ctx.fillText(`Punkteverlauf · Runde ${r0}–${r1}`, box.x, box.y + box.h + 34);
+  ctx.fillText(tl('Punkteverlauf · Runde {a}–{b}', { a: r0, b: r1 }), box.x, box.y + box.h + 34);
 }
 
 // Zeichnet das Bild; `me` = eigener Stamm (oder null), `headline` z. B. „Sieg!“.
@@ -116,7 +117,8 @@ function drawShareImage(state, me, headline, mapImage = null) {
   ctx.fillStyle = '#ffffff'; ctx.font = 'bold 64px system-ui, sans-serif';
   ctx.fillText(headline, 48, 132);
   ctx.fillStyle = '#a1a1aa'; ctx.font = '28px system-ui, sans-serif';
-  const sub = [me ? nameOf(state, me) : null, `Runde ${state.round}`, state.daily ? `Tagesherausforderung ${state.daily.split('-').reverse().join('.')}` : null].filter(Boolean).join(' · ');
+  const day = state.daily ? (getLang() === 'de' ? state.daily.split('-').reverse().join('.') : state.daily) : null;
+  const sub = [me ? nameOf(state, me) : null, tl('Runde {n}', { n: state.round }), day ? tl('Tagesherausforderung {day}', { day }) : null].filter(Boolean).join(' · ');
   ctx.fillText(sub, 48, 172);
 
   if (mapImage) {
@@ -134,7 +136,7 @@ function drawShareImage(state, me, headline, mapImage = null) {
   const rows = ranking(state).slice(0, 5);
   let y = 880;
   ctx.font = 'bold 26px system-ui, sans-serif'; ctx.fillStyle = '#71717a';
-  ctx.fillText('RANGLISTE', 48, y - 20);
+  ctx.fillText(tl('RANGLISTE'), 48, y - 20);
   rows.forEach(({ player, score }, i) => {
     const b = scoreBreakdown(state, player);
     const rowY = y + i * 52;
@@ -147,7 +149,7 @@ function drawShareImage(state, me, headline, mapImage = null) {
     ctx.strokeRect(96, rowY + 4, 24, 24);
     ctx.fillStyle = b.cities ? '#18181b' : '#a1a1aa';
     ctx.font = (player === me ? 'bold ' : '') + '30px system-ui, sans-serif';
-    ctx.fillText(nameOf(state, player) + (player === me ? ' (du)' : ''), 134, rowY + 26);
+    ctx.fillText(nameOf(state, player) + (player === me ? tl(' (du)') : ''), 134, rowY + 26);
     ctx.textAlign = 'right';
     ctx.fillText(`${score} P`, 588, rowY + 26);
     ctx.textAlign = 'left';
@@ -156,7 +158,7 @@ function drawShareImage(state, me, headline, mapImage = null) {
 
   ctx.fillStyle = '#18181b'; ctx.fillRect(0, H - 90, W, 90);
   ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px system-ui, sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText(`Spiel mit: ${GAME_URL}`, W / 2, H - 34);
+  ctx.fillText(tl('Spiel mit: {url}', { url: GAME_URL }), W / 2, H - 34);
   return canvas;
 }
 
@@ -165,7 +167,7 @@ export async function shareResult(state, me, headline, text, mapImage = null) {
   const canvas = drawShareImage(state, me, headline, mapImage);
   const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
   if (!blob) return 'fehler';
-  const file = new File([blob], `poly-battle-runde-${state.round}.png`, { type: 'image/png' });
+  const file = new File([blob], getLang() === 'de' ? `poly-battle-runde-${state.round}.png` : `poly-battle-turn-${state.round}.png`, { type: 'image/png' });
   const fullText = `${text} https://${GAME_URL}/`;
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {

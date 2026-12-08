@@ -1,5 +1,9 @@
 // Datenmodell orientiert an den echten Polytopia-Spieldaten
 // (GameLogicData28.txt) – Werte in Anzeigeeinheiten (Rohwert / 10).
+// Namen und Texte sind deutsch; am Dateiende werden sie über i18n.js zu
+// Gettern, die in der gewählten Sprache antworten (IDs bleiben unverändert).
+
+import { localize, t } from './i18n.js';
 
 // Kartengröße ist pro Partie wählbar. `let` + Setter: Alle Module sehen über
 // die Live-Bindung von ES-Modulen sofort die Größe der aktuellen Partie.
@@ -550,3 +554,29 @@ export const AI_LEVELS = {
 export const SCORE = {
   city: 100, pop: 40, reward: 20, tech: 50, unitCost: 5, explored: 2, improvement: 30, ruin: 40, lighthouse: 40, monument: 200
 };
+
+// --- Sprache ----------------------------------------------------------------
+// Nur Anzeigetexte; Spielstände und Online-Daten enthalten weiter nur IDs.
+for (const k of Object.keys(NAMES)) {
+  const de = NAMES[k];
+  Object.defineProperty(NAMES, k, { get: () => t(de), enumerable: true });
+}
+localize(MAP_SIZES, ['label']);
+localize(MAP_TYPES, ['label']);
+localize(STARS_OPTIONS, ['label']);
+localize(TERRAIN, ['name']);
+localize(ABILITY_INFO, ['name', 'desc']);
+localize(UNITS, ['name']);
+localize(TECHS, ['name', 'desc']);
+localize(TRIBES, ['name', 'blurb']);
+localize(Object.values(TRIBES).map(x => x.perk), ['name', 'desc']);
+localize(RESOURCES, ['name']);
+localize(IMPROVEMENTS, ['name']);
+localize(MONUMENTS, ['goal']);
+localize(CITY_REWARDS, ['name', 'desc']);
+localize(RUIN_REWARDS, ['name']);
+localize(PERSONAS, ['name']);
+localize(Object.values(PERSONAS).map(p => p.lines), ['meet', 'war', 'winCity', 'loseCity', 'peaceYes', 'peaceNo', 'doom']);
+localize(WEEKLY_RULES, ['name', 'desc']);
+localize(GAME_MODES, ['label']);
+localize(AI_LEVELS, ['label']);

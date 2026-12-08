@@ -12,6 +12,8 @@ import {
 } from './rules.js';
 import { DIRS, toWorld, hexDistance } from './hex.js';
 import { openCityView, closeCityView, cityViewPick, cityViewProject, setCityViewMarks, project, setViewInset } from './render.js';
+// tl = übersetzen (i18n.js); `t` ist hier oft schon eine lokale Variable.
+import { t as tl, getLang, setLang, applyI18n, decimal } from './i18n.js';
 
 // Himmelsrichtungen der sechs Hex-Richtungen (Kamera blickt nach Norden).
 const DIR_NAMES = ['Osten', 'Nordosten', 'Nordwesten', 'Westen', 'Südwesten', 'Südosten'];
@@ -141,6 +143,22 @@ export function initUI(h) {
   });
   buildTribePicker();
   buildSettings();
+  buildLanguage();
+}
+
+// Sprache (Englisch/Deutsch): feste Texte sofort, alles Gezeichnete über main.js neu.
+function buildLanguage() {
+  const btns = document.querySelectorAll('[data-lang-pick]');
+  const mark = () => btns.forEach(b => b.classList.toggle('active', b.dataset.langPick === getLang()));
+  btns.forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.langPick === getLang()) return;
+    setLang(b.dataset.langPick);
+    applyI18n();
+    buildTribePicker();
+    mark();
+    handlers.onLanguage?.();
+  }));
+  mark();
 }
 
 export function getSettings() {
@@ -192,10 +210,10 @@ function buildSettings() {
   notifyBtns.forEach(b => b.addEventListener('click', async () => {
     let on = b.dataset.notify === '1';
     if (on) {
-      if (!('Notification' in window)) { toast('Dieser Browser zeigt keine Mitteilungen – du hörst aber einen Ton, und der Tab-Titel blinkt.', 'warn'); }
+      if (!('Notification' in window)) { toast(tl('Dieser Browser zeigt keine Mitteilungen – du hörst aber einen Ton, und der Tab-Titel blinkt.'), 'warn'); }
       else if (Notification.permission !== 'granted') {
         try { on = (await Notification.requestPermission()) === 'granted'; } catch (e) { on = false; }
-        if (!on) toast('Mitteilungen wurden nicht erlaubt – Ton und blinkender Tab-Titel bleiben.', 'warn');
+        if (!on) toast(tl('Mitteilungen wurden nicht erlaubt – Ton und blinkender Tab-Titel bleiben.'), 'warn');
       }
     }
     try { localStorage.setItem('pb_notify', on ? '1' : '0'); } catch (e) { /* ignore */ }
@@ -301,22 +319,22 @@ function markTribe() {
   });
   const info = $('tribe-info');
   if (!info) return;
-  if (!selectedTribe) { info.innerHTML = 'Kein Stamm gewählt: Du bekommst einen zufälligen. Tippe einen Stamm an, um ihn zu wählen, und nochmal, um die Wahl aufzuheben.'; return; }
+  if (!selectedTribe) { info.innerHTML = tl('Kein Stamm gewählt: Du bekommst einen zufälligen. Tippe einen Stamm an, um ihn zu wählen, und nochmal, um die Wahl aufzuheben.'); return; }
   const t = TRIBES[selectedTribe];
-  const startTech = t.startTechs.length ? t.startTechs.map(x => TECHS[x].name).join(', ') : `keine Technologie (+${t.bonusStars} Sterne)`;
+  const startTech = t.startTechs.length ? t.startTechs.map(x => TECHS[x].name).join(', ') : tl('keine Technologie (+{n} Sterne)', { n: t.bonusStars });
   const startUnits = t.startUnits.map(u => UNITS[u].name).join(', ');
-  info.innerHTML = `<b>${t.name}</b> · Start: ${startTech} · ${startUnits}${t.perk ? `<br><span class="tribe-perk">${t.perk.name}: ${t.perk.desc}</span>` : ''}`;
+  info.innerHTML = `<b>${t.name}</b> · ${tl('Start:')} ${startTech} · ${startUnits}${t.perk ? `<br><span class="tribe-perk">${t.perk.name}: ${t.perk.desc}</span>` : ''}`;
 }
 
 export function setStatus(text) {
-  $('status').textContent = text;
+  $('status').textContent = tl(text);
 }
 
 export function toast(text, cls = '') {
   const area = $('toast-area');
   const el = document.createElement('div');
   el.className = 'toast ' + cls;
-  el.textContent = text;
+  el.textContent = tl(text);
   area.appendChild(el);
   while (area.children.length > 4) area.firstChild.remove();
   setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; }, 2300);
@@ -332,17 +350,19 @@ function chip(player, state, ctx) {
   const name = esc(tribeName(state, player) || NAMES[player] || player);
   if (cities === 0) {
     const e = state.eliminated && state.eliminated[player];
-    const by = e && e.by ? ` von ${esc(tribeName(state, e.by) || NAMES[e.by] || e.by)}` : '';
-    return `<div class="chip dead" title="Besiegt${by}${e ? ` in Runde ${num(e.round)}` : ''}">
+    const by = e && e.by ? esc(tribeName(state, e.by) || NAMES[e.by] || e.by) : '';
+    const deadTitle = by ? (e.round ? tl('Besiegt von {by} in Runde {n}', { by, n: num(e.round) }) : tl('Besiegt von {by}', { by }))
+      : e ? tl('Besiegt in Runde {n}', { n: num(e.round) }) : tl('Besiegt');
+    return `<div class="chip dead" title="${deadTitle}">
       <span class="dot" style="background:${hex(playerColor(state, player))}"></span>
-      <span class="dead-name">${name}${ctx.mode === 'online' && me ? ' (du)' : ''}</span>
-      <span class="dead-tag">besiegt${e ? ` · Runde ${num(e.round)}` : ''}</span>
+      <span class="dead-name">${name}${ctx.mode === 'online' && me ? tl(' (du)') : ''}</span>
+      <span class="dead-tag">${e ? tl('besiegt · Runde {n}', { n: num(e.round) }) : tl('besiegt')}</span>
     </div>`;
   }
-  const meta = `${cities} ${cities === 1 ? 'Stadt' : 'Städte'}, ${units} ${units === 1 ? 'Einheit' : 'Einheiten'}${state.turnLimit ? `, ${score(state, player)} Punkte` : ''}`;
-  return `<div class="chip ${active ? 'active' : ''}" title="${name}: ${s} Sterne, ${esc(meta)}">
+  const meta = `${tl(cities === 1 ? '{n} Stadt' : '{n} Städte', { n: cities })}, ${tl(units === 1 ? '{n} Einheit' : '{n} Einheiten', { n: units })}${state.turnLimit ? ', ' + tl('{n} Punkte', { n: score(state, player) }) : ''}`;
+  return `<div class="chip ${active ? 'active' : ''}" title="${name}: ${tl('{n} Sterne', { n: s })}, ${esc(meta)}">
     <span class="dot" style="background:${hex(playerColor(state, player))}"></span>
-    <span>${name}${ctx.mode === 'online' && me ? ' (du)' : ''}</span>
+    <span>${name}${ctx.mode === 'online' && me ? tl(' (du)') : ''}</span>
     <span class="stars">${s}</span>
     ${state.turnLimit ? `<span class="pts">${num(score(state, player))} P</span>` : ''}
   </div>`;
@@ -359,13 +379,15 @@ export function updateStrip(state, ctx) {
   if (me && state.stars[me] != null) {
     const inc = incomeFor(state, me);
     const have = num(state.stars[me]);
-    tr.innerHTML = `<span class="tr-hex" aria-hidden="true"></span><span class="tr-num">${have}</span><span class="tr-txt"><span class="tr-lbl">${have === 1 ? 'Stern' : 'Sterne'}</span><span class="tr-inc">+${num(inc)} nächste Runde</span></span>`;
-    tr.title = `${state.stars[me]} Sterne, nächste Runde kommen ${inc} dazu`;
+    tr.innerHTML = `<span class="tr-hex" aria-hidden="true"></span><span class="tr-num">${have}</span><span class="tr-txt"><span class="tr-lbl">${tl(have === 1 ? 'Stern' : 'Sterne')}</span><span class="tr-inc">${tl('+{n} nächste Runde', { n: num(inc) })}</span></span>`;
+    tr.title = tl('{n} Sterne, nächste Runde kommen {inc} dazu', { n: num(state.stars[me]), inc: num(inc) });
   } else tr.innerHTML = '';
-  $('round-label').textContent = 'Runde ' + state.round + (state.turnLimit ? ' / ' + state.turnLimit : '');
+  $('round-label').textContent = tl('Runde {n}', { n: state.round }) + (state.turnLimit ? ' / ' + state.turnLimit : '');
   // Testpartie (Admin-Panel) für alle sichtbar markieren, auch online.
   let flag = $('test-flag');
-  if (!flag) { flag = document.createElement('span'); flag.id = 'test-flag'; flag.className = 'test-flag'; flag.textContent = 'Testpartie'; flag.title = 'In dieser Partie wurde das Admin-Panel benutzt: zählt nicht für die Bestenliste, der Server prüft die Züge nicht.'; $('round-label').after(flag); }
+  if (!flag) { flag = document.createElement('span'); flag.id = 'test-flag'; flag.className = 'test-flag'; $('round-label').after(flag); }
+  flag.textContent = tl('Testpartie');
+  flag.title = tl('In dieser Partie wurde das Admin-Panel benutzt: zählt nicht für die Bestenliste, der Server prüft die Züge nicht.');
   flag.classList.toggle('hidden', !state.admin);
 }
 
@@ -378,7 +400,7 @@ const CROSS = '<path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" s
 export function setSoundIcon(muted) {
   const btn = $('soundBtn');
   btn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">${SPEAKER}${muted ? CROSS : WAVES}</svg>`;
-  btn.title = muted ? 'Ton ist aus – einschalten' : 'Ton ist an – ausschalten';
+  btn.title = tl(muted ? 'Ton ist aus – einschalten' : 'Ton ist an – ausschalten');
   btn.setAttribute('aria-label', btn.title);
 }
 
@@ -427,6 +449,9 @@ let tutorScrolled = '';
 // `tip`: kurzer Spielhinweis statt Lektion (auf dem Handy weichen die Kamera-Knöpfe).
 export function showTutor({ head, progress, text, buttons = [], focus = null, tile = null, inline = null, tip = false }) {
   tutorTile = tile;
+  head = tl(head);
+  text = tl(text);
+  buttons = buttons.map(([id, label, primary]) => [id, tl(label), primary]);
   const sig = JSON.stringify([head, text, buttons, inline]);
   const card = inline ? $(inline).querySelector('.card') : null;
   let box = inline ? card.querySelector('.tu-inline') : $('tutor');
@@ -531,15 +556,15 @@ export function showLearn(lessons, done) {
   const l = lessons[i];
   const fin = done.includes(l.id);
   $('learn-body').innerHTML = `
-    <div class="ov-tabs learn-tabs" role="tablist">${lessons.map((x, k) => `<button class="ov-tab${x.id === learnTab ? ' active' : ''}" role="tab" aria-selected="${x.id === learnTab}" data-learn-tab="${x.id}">${k + 1}. ${esc(x.title)}${done.includes(x.id) ? ` <span class="learn-done" title="Geschafft">${CHECK_ICON}</span>` : ''}</button>`).join('')}</div>
+    <div class="ov-tabs learn-tabs" role="tablist">${lessons.map((x, k) => `<button class="ov-tab${x.id === learnTab ? ' active' : ''}" role="tab" aria-selected="${x.id === learnTab}" data-learn-tab="${x.id}">${k + 1}. ${esc(x.title)}${done.includes(x.id) ? ` <span class="learn-done" title="${tl('Geschafft')}">${CHECK_ICON}</span>` : ''}</button>`).join('')}</div>
     <div class="learn-pane" role="tabpanel">
-      <p class="learn-kicker">Lektion ${i + 1} von ${lessons.length}${fin ? ' · geschafft' : ''}</p>
+      <p class="learn-kicker">${tl('Lektion {n} von {m}', { n: i + 1, m: lessons.length })}${fin ? tl(' · geschafft') : ''}</p>
       <h3>${esc(l.title)}</h3>
       <p>${esc(l.blurb)}</p>
-      <p class="learn-sub">Das lernst du:</p>
+      <p class="learn-sub">${tl('Das lernst du:')}</p>
       <ul class="learn-list">${l.learn.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-      <p class="hint">Jede Lektion spielt auf einer eigenen kleinen Übungskarte gegen eine leichte KI. Danach kannst du dort frei weiterspielen.</p>
-      <div class="menu-buttons"><button class="btn primary big" data-learn-start="${l.id}">${fin ? 'Nochmal spielen' : 'Lektion starten'}</button></div>
+      <p class="hint">${tl('Jede Lektion spielt auf einer eigenen kleinen Übungskarte gegen eine leichte KI. Danach kannst du dort frei weiterspielen.')}</p>
+      <div class="menu-buttons"><button class="btn primary big" data-learn-start="${l.id}">${tl(fin ? 'Nochmal spielen' : 'Lektion starten')}</button></div>
     </div>`;
   $('learn-body').querySelectorAll('[data-learn-tab]').forEach(b => b.addEventListener('click', () => { learnTab = b.dataset.learnTab; showLearn(lessons, done); }));
   $('learn-body').querySelector('[data-learn-start]').addEventListener('click', e => handlers.onLesson(e.currentTarget.dataset.learnStart));
@@ -552,69 +577,73 @@ export function hideLearn() {
 
 // --- Profil ---------------------------------------------------------------------
 
-const fmtDate = key => { const [, m, d] = key.split('-'); return `${d}.${m}.`; };
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = key => { const [, m, d] = key.split('-'); return getLang() === 'de' ? `${d}.${m}.` : `${MONTHS[Number(m) - 1] || m} ${Number(d)}`; };
+// Ganzes Datum (JJJJ-MM-TT) für Listen: deutsch TT.MM.JJJJ, englisch wie gespeichert.
+const fmtFullDate = key => (getLang() === 'de' ? String(key || '').split('-').reverse().join('.') : String(key || ''));
 
 export function renderProfile(profile, lp, daily, achievements, weekly = null) {
   if (weekly) {
     const wb = profile.weekly && profile.weekly.best[weekly.key];
     const wt = TRIBES[weekly.tribe] ? TRIBES[weekly.tribe].name : weekly.tribe;
-    $('weeklyBtn').innerHTML = `Woche ${esc(weekly.key.split('-W')[1])}: ${esc(weekly.name)}<span class="sub">${esc(weekly.desc)} ${esc(wt)}, ${weekly.turnLimit} Runden${wb != null ? `, Bestwert ${num(wb)}` : ''}</span>`;
-    $('weeklyBtn').title = 'Wochen-Herausforderung: jede Woche eine feste Karte mit Sonderregel';
+    $('weeklyBtn').innerHTML = `${tl('Woche {n}', { n: esc(weekly.key.split('-W')[1]) })}: ${esc(weekly.name)}<span class="sub">${esc(weekly.desc)} ${esc(wt)}, ${tl('{n} Runden', { n: num(weekly.turnLimit) })}${wb != null ? ', ' + tl('Bestwert {n}', { n: num(wb) }) : ''}</span>`;
+    $('weeklyBtn').title = tl('Wochen-Herausforderung: jede Woche eine feste Karte mit Sonderregel');
   }
   const winRate = profile.games ? Math.round(100 * profile.wins / profile.games) : 0;
   $('profile-card').innerHTML = `<div class="pc-level">${lp.level}</div>
-    <div><span class="pc-title">${profile.name ? esc(profile.name) : esc(lp.title)}</span> <span class="pc-sub">${profile.name ? esc(lp.title) + ', ' : ''}Stufe ${lp.level}, ${lp.into} von ${lp.need} Erfahrung</span></div>
-    <div class="pc-sub">${profile.games} ${profile.games === 1 ? 'Spiel' : 'Spiele'} · ${profile.wins} ${profile.wins === 1 ? 'Sieg' : 'Siege'}${profile.games ? ` (${winRate} %)` : ''}${profile.winStreak > 1 ? ` · ${profile.winStreak} Siege in Folge` : ''}${profile.daily.streak ? ` · Tagesserie ${profile.daily.streak}` : ''}</div>
+    <div><span class="pc-title">${profile.name ? esc(profile.name) : esc(lp.title)}</span> <span class="pc-sub">${profile.name ? esc(lp.title) + ', ' : ''}${tl('Stufe {n}, {into} von {need} Erfahrung', { n: lp.level, into: lp.into, need: lp.need })}</span></div>
+    <div class="pc-sub">${tl(profile.games === 1 ? '{n} Spiel' : '{n} Spiele', { n: profile.games })} · ${tl(profile.wins === 1 ? '{n} Sieg' : '{n} Siege', { n: profile.wins })}${profile.games ? ` (${winRate} %)` : ''}${profile.winStreak > 1 ? ' · ' + tl('{n} Siege in Folge', { n: profile.winStreak }) : ''}${profile.daily.streak ? ' · ' + tl('Tagesserie {n}', { n: profile.daily.streak }) : ''}</div>
     <div class="xp-bar"><div style="width:${Math.round(lp.frac * 100)}%"></div></div>
     <div class="profile-name">
-      <button class="btn ghost" data-pname title="${profile.name ? 'Namen ändern' : 'Mit Namen erscheinst du in der Bestenliste'}">${profile.name ? 'Namen ändern' : 'Namen wählen'}</button>
-      <button class="btn ghost" data-pcode>Profil-Code</button></div>`;
+      <button class="btn ghost" data-pname title="${tl(profile.name ? 'Namen ändern' : 'Mit Namen erscheinst du in der Bestenliste')}">${tl(profile.name ? 'Namen ändern' : 'Namen wählen')}</button>
+      <button class="btn ghost" data-pcode>${tl('Profil-Code')}</button></div>`;
   $('profile-card').querySelector('[data-pname]').addEventListener('click', () => handlers.onChooseName());
   $('profile-card').querySelector('[data-pcode]').addEventListener('click', () => handlers.onProfileCode());
   const best = profile.daily.best[daily.key];
   const tribe = TRIBES[daily.tribe] ? TRIBES[daily.tribe].name : daily.tribe;
-  $('dailyBtn').innerHTML = `Heute, ${fmtDate(daily.key)}<span class="sub">Tagesherausforderung: ${esc(tribe)}, ${esc(MAP_TYPES[daily.mapType].label)}, 30 Runden${best != null ? `, Bestwert ${num(best)}` : ''}</span>`;
+  $('dailyBtn').innerHTML = `${tl('Heute, {date}', { date: fmtDate(daily.key) })}<span class="sub">${tl('Tagesherausforderung')}: ${esc(tribe)}, ${esc(MAP_TYPES[daily.mapType].label)}, ${tl('{n} Runden', { n: 30 })}${best != null ? ', ' + tl('Bestwert {n}', { n: num(best) }) : ''}</span>`;
   renderStats(profile);
   const ids = Object.keys(achievements);
   const got = ids.filter(id => profile.achievements[id]);
-  $('achievements-title').textContent = `Erfolge (${got.length}/${ids.length})`;
+  $('achievements-title').textContent = `${tl('Erfolge')} (${got.length}/${ids.length})`;
   $('achievements').innerHTML = ids.map(id => `<div class="ach ${profile.achievements[id] ? 'got' : ''}"><b>${esc(achievements[id].name)}</b>${esc(achievements[id].desc)}</div>`).join('');
 }
 
-const MODE_NAMES = { bot: 'Gegen KI', online: 'Online', daily: 'Tag', weekly: 'Woche', campaign: 'Kampagne' };
+const MODE_NAMES = { bot: 'Gegen KI', online: 'Online', daily: 'Tag', weekly: 'Woche', campaign: 'Kampagne', mission: 'Mission' };
 function renderStats(profile) {
   const t = profile.totals || {};
   const tribeName = id => (TRIBES[id] ? TRIBES[id].name : '–');
   const top = o => { const e = Object.entries(o || {}).sort((a, b) => b[1] - a[1])[0]; return e ? `${tribeName(e[0])} (${e[1]})` : '–'; };
-  const cell = (label, v) => `<div class="stat">${esc(label)}<b>${esc(String(v))}</b></div>`;
+  const cell = (label, v) => `<div class="stat">${esc(tl(label))}<b>${esc(String(v))}</b></div>`;
   // Tagesherausforderung: Bestwerte der letzten 14 Tage als Balken.
   const days = Object.entries((profile.daily && profile.daily.best) || {}).sort().slice(-14).map(([k, v]) => [k, num(v)]);
   const max = Math.max(1, ...days.map(d => d[1]));
-  const bars = days.length ? `<div class="stat-bars">${days.map(([k, v]) => `<div title="${esc(k)}: ${v} Punkte"><span style="height:${Math.round(v / max * 100)}%"></span><em>${esc(k.slice(8))}</em></div>`).join('')}</div>` : '<div class="hint">Noch keine Tagesherausforderung gespielt.</div>';
-  const recent = (profile.recent || []).slice().reverse().map(r => `<li class="${r.won ? 'won' : ''}"><div><b>${r.won ? 'Sieg' : 'Niederlage'}</b> · ${esc(MODE_NAMES[r.mode] || r.mode || '')} · ${esc(tribeName(r.tribe))} · Runde ${num(r.round)} · ${num(r.score)} Punkte</div><span>${esc(String(r.date || '').split('-').reverse().join('.'))}</span></li>`).join('');
+  const bars = days.length ? `<div class="stat-bars">${days.map(([k, v]) => `<div title="${esc(k)}: ${tl('{n} Punkte', { n: v })}"><span style="height:${Math.round(v / max * 100)}%"></span><em>${esc(k.slice(8))}</em></div>`).join('')}</div>` : `<div class="hint">${tl('Noch keine Tagesherausforderung gespielt.')}</div>`;
+  const recent = (profile.recent || []).slice().reverse().map(r => `<li class="${r.won ? 'won' : ''}"><div><b>${tl(r.won ? 'Sieg' : 'Niederlage')}</b> · ${esc(tl(MODE_NAMES[r.mode] || r.mode || ''))} · ${esc(tribeName(r.tribe))} · ${tl('Runde {n}', { n: num(r.round) })} · ${tl('{n} Punkte', { n: num(r.score) })}</div><span>${esc(fmtFullDate(r.date))}</span></li>`).join('');
   $('stats').innerHTML = `<div class="stat-row">
       ${cell('Spiele', profile.games)}${cell('Siege', profile.wins)}${cell('Siegquote', profile.games ? Math.round(100 * profile.wins / profile.games) + ' %' : '–')}
-      ${cell('Beste Serie', profile.bestWinStreak)}${cell('Bestwert', profile.bestScore)}${cell('Schnellster Sieg', profile.fastestWin ? 'Runde ' + profile.fastestWin : '–')}
+      ${cell('Beste Serie', profile.bestWinStreak)}${cell('Bestwert', profile.bestScore)}${cell('Schnellster Sieg', profile.fastestWin ? tl('Runde {n}', { n: profile.fastestWin }) : '–')}
       ${cell('Besiegte Einheiten', t.kills || 0)}${cell('Eroberte Städte', t.captures || 0)}${cell('Ausgebildet', t.trained || 0)}
       ${cell('Gespielte Runden', t.rounds || 0)}${cell('Lieblingsstamm', top(profile.tribeGames))}${cell('Meiste Siege', top(profile.tribeWins))}
     </div>
-    <div class="panel-sub" style="margin-top:10px">Tagesherausforderung (Bestwerte)</div>${bars}
-    <div class="panel-sub" style="margin-top:10px">Letzte Partien</div>
-    ${recent ? `<ul class="recent">${recent}</ul>` : '<div class="hint">Noch keine Partie beendet.</div>'}`;
+    <div class="panel-sub" style="margin-top:10px">${tl('Tagesherausforderung (Bestwerte)')}</div>${bars}
+    <div class="panel-sub" style="margin-top:10px">${tl('Letzte Partien')}</div>
+    ${recent ? `<ul class="recent">${recent}</ul>` : `<div class="hint">${tl('Noch keine Partie beendet.')}</div>`}`;
 }
 
 // Namensdialog; `onSave(name)` liefert eine Fehlermeldung oder null.
 const NAME_TEXT = 'Mit diesem Namen erscheinst du in der Bestenliste. 3–16 Zeichen, Buchstaben, Ziffern, Leerzeichen, _ und -. Beleidigende oder anstößige Namen gehen nicht.';
 // `check(name)` (optional) prüft schon beim Tippen und liefert eine Fehlermeldung oder null.
 export function askName(current, onSave, { title = 'Wähle deinen Namen', text = NAME_TEXT, max = 16, ok = 'Speichern', extra = [], check = null } = {}) {
-  $('name-title').textContent = title;
+  $('name-title').textContent = tl(title);
   // Zusätzliche Knöpfe unter dem Feld (Profil-Code: speichern, erneuern).
   const ex = $('name-extra');
-  ex.innerHTML = extra.map((b, i) => `<button class="btn ghost" data-nx="${i}">${esc(b.label)}</button>`).join('');
+  ex.innerHTML = extra.map((b, i) => `<button class="btn ghost" data-nx="${i}">${esc(tl(b.label))}</button>`).join('');
   ex.classList.toggle('hidden', !extra.length);
   ex.querySelectorAll('[data-nx]').forEach(btn => btn.addEventListener('click', () => extra[+btn.dataset.nx].run(close)));
-  $('name-text').textContent = text;
-  $('nameOk').textContent = ok;
+  $('name-text').textContent = tl(text);
+  $('nameOk').textContent = tl(ok);
+  $('nameCancel').textContent = tl('Abbrechen');
   const input = $('name-input');
   input.maxLength = max;
   input.value = current || '';
@@ -625,15 +654,15 @@ export function askName(current, onSave, { title = 'Wähle deinen Namen', text =
   // Sofortige Rückmeldung; „zu kurz“ erst beim Speichern, sonst meckert schon der erste Buchstabe.
   input.oninput = () => {
     const err = check && input.value.trim().length >= 3 ? check(input.value) : null;
-    $('name-error').textContent = err || '';
+    $('name-error').textContent = err ? tl(err) : '';
   };
   const save = async () => {
     const bad = check && check(input.value);
-    if (bad) { $('name-error').textContent = bad; return; }
+    if (bad) { $('name-error').textContent = tl(bad); return; }
     $('nameOk').disabled = true;
     const err = await onSave(input.value);
     $('nameOk').disabled = false;
-    if (err) $('name-error').textContent = err;
+    if (err) $('name-error').textContent = tl(err);
     else close();
   };
   $('nameOk').onclick = save;
@@ -645,29 +674,29 @@ export function askName(current, onSave, { title = 'Wähle deinen Namen', text =
 export function renderBoard(res, kind, myName) {
   const box = $('board');
   document.querySelectorAll('[data-board]').forEach(b => b.classList.toggle('active', b.dataset.board === kind));
-  if (!res) { box.innerHTML = '<div class="hint">Lädt …</div>'; return; }
-  if (res.error) { box.innerHTML = `<div class="hint">${esc(res.error)}</div>`; return; }
+  if (!res) { box.innerHTML = `<div class="hint">${tl('Lädt …')}</div>`; return; }
+  if (res.error) { box.innerHTML = `<div class="hint">${esc(tl(res.error))}</div>`; return; }
   const d = res.data || {};
   const top = d.top || [];
   const tribe = id => (TRIBES[id] ? TRIBES[id].name : '');
-  const rows = top.map(r => `<li class="${myName && r.name === myName ? 'me' : ''}"><span>${num(r.rank)}.</span><span>${esc(r.name)} <span class="b-sub">${r.level != null ? `Stufe ${num(r.level)} · ` : ''}${esc(tribe(r.tribe))} · Runde ${num(r.round)}</span></span><b>${num(r.score)}</b></li>`).join('');
+  const rows = top.map(r => `<li class="${myName && r.name === myName ? 'me' : ''}"><span>${num(r.rank)}.</span><span>${esc(r.name)} <span class="b-sub">${r.level != null ? tl('Stufe {n}', { n: num(r.level) }) + ' · ' : ''}${esc(tribe(r.tribe))} · ${tl('Runde {n}', { n: num(r.round) })}</span></span><b>${num(r.score)}</b></li>`).join('');
   const me = d.me && !top.some(r => r.name === d.me.name) ? `<li class="me"><span>${num(d.me.rank)}.</span><span>${esc(d.me.name)}</span><b>${num(d.me.score)}</b></li>` : '';
-  box.innerHTML = top.length ? `<ol class="board-list">${rows}${me}</ol><div class="hint">${num(d.total)} Spieler ${kind === 'daily' ? 'heute' : 'diese Woche'}</div>`
-    : `<div class="hint">Noch keine Einträge ${kind === 'daily' ? 'heute' : 'diese Woche'} – spiel die ${kind === 'daily' ? 'Tages' : 'Wochen'}-Herausforderung und sei die Nummer 1!</div>`;
-  if (d.pending) box.innerHTML += `<div class="hint">${d.pending === 1 ? 'Ein Ergebnis von dir wird' : num(d.pending) + ' Ergebnisse von dir werden'} gerade geprüft und erscheint danach hier.</div>`;
-  if (d.rejected) box.innerHTML += `<div class="hint">Ein Ergebnis wurde nicht gewertet: ${esc(d.rejected)}</div>`;
-  if (!myName) box.innerHTML += '<div class="hint">Wähle oben im Profil einen Namen, damit deine Punkte hier erscheinen.</div>';
+  box.innerHTML = top.length ? `<ol class="board-list">${rows}${me}</ol><div class="hint">${tl(kind === 'daily' ? '{n} Spieler heute' : '{n} Spieler diese Woche', { n: num(d.total) })}</div>`
+    : `<div class="hint">${tl(kind === 'daily' ? 'Noch keine Einträge heute – spiel die Tages-Herausforderung und sei die Nummer 1!' : 'Noch keine Einträge diese Woche – spiel die Wochen-Herausforderung und sei die Nummer 1!')}</div>`;
+  if (d.pending) box.innerHTML += `<div class="hint">${d.pending === 1 ? tl('Ein Ergebnis von dir wird gerade geprüft und erscheint danach hier.') : tl('{n} Ergebnisse von dir werden gerade geprüft und erscheinen danach hier.', { n: num(d.pending) })}</div>`;
+  if (d.rejected) box.innerHTML += `<div class="hint">${tl('Ein Ergebnis wurde nicht gewertet: {reason}', { reason: esc(tl(d.rejected)) })}</div>`;
+  if (!myName) box.innerHTML += `<div class="hint">${tl('Wähle oben im Profil einen Namen, damit deine Punkte hier erscheinen.')}</div>`;
 }
 
 // Kampagne im Menü: Missionen mit Sternen, gesperrte mit Hinweis.
 export function renderCampaign(profile, missions, unlocked, total) {
-  $('campaign-title').textContent = `Kampagne (${total}/${missions.length * 3} Sterne)`;
+  $('campaign-title').textContent = tl('Kampagne ({n}/{max} Sterne)', { n: total, max: missions.length * 3 });
   $('campaign').innerHTML = `<div class="mission-list">${missions.map((m, i) => {
     const stars = (profile.campaign && profile.campaign[m.id]) || 0;
     const ok = unlocked(profile, i);
     return `<button class="btn action" data-mission="${m.id}" ${ok ? '' : 'disabled'}>
-      <span>${i + 1}. ${esc(m.title)}<span class="sub">${ok ? esc(m.goal) + ' – ' + esc(m.story) : 'Gesperrt: erst Mission ' + i + ' schaffen'}</span></span>
-      <span class="m-stars">${stars ? stars + ' von 3 Sternen' : ''}</span></button>`;
+      <span>${i + 1}. ${esc(m.title)}<span class="sub">${ok ? esc(m.goal) + ' – ' + esc(m.story) : tl('Gesperrt: erst Mission {n} schaffen', { n: i })}</span></span>
+      <span class="m-stars">${stars ? tl('{n} von 3 Sternen', { n: stars }) : ''}</span></button>`;
   }).join('')}</div>`;
   $('campaign').querySelectorAll('[data-mission]').forEach(b => b.addEventListener('click', () => handlers.onMode('mission:' + b.dataset.mission)));
 }
@@ -685,8 +714,8 @@ export function renderLooks(profile, cosmetics, unlocked, hint, current) {
       <span class="setting-label">${esc(c.label)}</span>
       <div class="seg">${Object.entries(c.items).map(([id, it]) => {
         const ok = unlocked(profile, cat, id);
-        return `<button class="chip-btn ${current[cat] === id ? 'active' : ''}" data-look="${cat}:${id}" ${ok ? '' : 'disabled'} title="${esc(ok ? it.name : 'Gesperrt: ' + hint(cat, id))}">${esc(it.name)}${ok ? '' : ' · ' + esc(hint(cat, id))}</button>`;
-      }).join('')}</div></div>`).join('') + '<div class="hint">Gilt für deine Städte und Einheiten. Mehr schaltest du mit Stufen und Erfolgen frei.</div>';
+        return `<button class="chip-btn ${current[cat] === id ? 'active' : ''}" data-look="${cat}:${id}" ${ok ? '' : 'disabled'} title="${esc(ok ? it.name : tl('Gesperrt: {why}', { why: hint(cat, id) }))}">${esc(it.name)}${ok ? '' : ' · ' + esc(hint(cat, id))}</button>`;
+      }).join('')}</div></div>`).join('') + `<div class="hint">${tl('Gilt für deine Städte und Einheiten. Mehr schaltest du mit Stufen und Erfolgen frei.')}</div>`;
   $('looks').querySelectorAll('[data-look]').forEach(b => b.addEventListener('click', () => {
     const [cat, id] = b.dataset.look.split(':');
     handlers.onLook(cat, id);
@@ -697,24 +726,24 @@ export function renderLooks(profile, cosmetics, unlocked, hint, current) {
 export function showProfileResult(res, lp, achievements) {
   const box = $('winner-profile');
   if (!res) { box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="wp-xp"><span>+${res.gain} Erfahrung</span>
-      <span class="${res.levelAfter > res.levelBefore ? 'wp-up' : ''}">${res.levelAfter > res.levelBefore ? `Aufgestiegen: Stufe ${lp.level} – ${esc(lp.title)}!` : `Stufe ${lp.level} · ${lp.into}/${lp.need}`}</span></div>
+  box.innerHTML = `<div class="wp-xp"><span>${tl('+{n} Erfahrung', { n: res.gain })}</span>
+      <span class="${res.levelAfter > res.levelBefore ? 'wp-up' : ''}">${res.levelAfter > res.levelBefore ? tl('Aufgestiegen: Stufe {n} – {title}!', { n: lp.level, title: esc(lp.title) }) : `${tl('Stufe {n}', { n: lp.level })} · ${lp.into}/${lp.need}`}</span></div>
     <div class="xp-bar"><div style="width:${Math.round(lp.frac * 100)}%"></div></div>
-    ${res.achievements.length ? `<div class="wp-ach">${res.achievements.map(id => `<span>Erfolg: ${esc(achievements[id].name)}</span>`).join('')}</div>` : ''}
-    ${res.mission ? `<div class="wp-daily">Mission: ${res.mission.stars} von 3 Sternen${res.mission.improved ? ' – neuer Bestwert!' : ''}</div>` : ''}
-    ${res.weekly ? `<div class="wp-daily">Wochen-Herausforderung: ${res.weekly.score} Punkte${res.weekly.improved ? ' – neuer Wochenbestwert!' : ` (Bestwert ${res.weekly.best})`}</div>` : ''}
-    ${res.daily ? `<div class="wp-daily">Tagesherausforderung ${fmtDate(res.daily.key)}: ${res.daily.score} Punkte${res.daily.improved ? ' – neuer Bestwert!' : ` (Bestwert ${res.daily.best})`} · Tagesserie ${res.daily.streak}</div>` : ''}`;
+    ${res.achievements.length ? `<div class="wp-ach">${res.achievements.map(id => `<span>${tl('Erfolg: {name}', { name: esc(achievements[id].name) })}</span>`).join('')}</div>` : ''}
+    ${res.mission ? `<div class="wp-daily">${tl('Mission: {n} von 3 Sternen', { n: res.mission.stars })}${res.mission.improved ? tl(' – neuer Bestwert!') : ''}</div>` : ''}
+    ${res.weekly ? `<div class="wp-daily">${tl('Wochen-Herausforderung: {n} Punkte', { n: res.weekly.score })}${res.weekly.improved ? tl(' – neuer Wochenbestwert!') : ` (${tl('Bestwert {n}', { n: res.weekly.best })})`}</div>` : ''}
+    ${res.daily ? `<div class="wp-daily">${tl('Tagesherausforderung {date}: {n} Punkte', { date: fmtDate(res.daily.key), n: res.daily.score })}${res.daily.improved ? tl(' – neuer Bestwert!') : ` (${tl('Bestwert {n}', { n: res.daily.best })})`} · ${tl('Tagesserie {n}', { n: res.daily.streak })}</div>` : ''}`;
 }
 
 // Rückblick: Liste {text, q?, r?}; antippen springt zum Ort.
 export function showNews(report) {
   const box = $('news');
   const flat = [];
-  const html = report.sections.map(sec => `<div class="news-sec"><h4>${esc(sec.title)}</h4><ul>${sec.lines.map(l => {
+  const html = report.sections.map(sec => `<div class="news-sec"><h4>${esc(tl(sec.title))}</h4><ul>${sec.lines.map(l => {
     const i = flat.push(l) - 1;
-    return `<li class="tone-${l.tone || 'info'}"><button data-news="${i}" ${l.q == null ? 'tabindex="-1"' : ''}>${esc(l.text)}${l.q != null ? ' <span class="news-go">zeigen</span>' : ''}</button></li>`;
+    return `<li class="tone-${l.tone || 'info'}"><button data-news="${i}" ${l.q == null ? 'tabindex="-1"' : ''}>${esc(tl(l.text))}${l.q != null ? ` <span class="news-go">${tl('zeigen')}</span>` : ''}</button></li>`;
   }).join('')}</ul></div>`).join('');
-  box.innerHTML = `<div class="news-top"><h3>Rundenbericht</h3><button class="btn ghost small" data-news-close>Schließen</button></div><div class="news-head">${esc(report.head)}</div>${html}`;
+  box.innerHTML = `<div class="news-top"><h3>${tl('Rundenbericht')}</h3><button class="btn ghost small" data-news-close>${tl('Schließen')}</button></div><div class="news-head">${esc(tl(report.head))}</div>${html}`;
   box.querySelectorAll('[data-news]').forEach(b => b.addEventListener('click', () => {
     const l = flat[Number(b.dataset.news)];
     if (l.q != null) handlers.onJump(l.q, l.r);
@@ -777,7 +806,7 @@ export function setEndTurn(enabled) {
 export function setIdle(count) {
   const btn = $('idleBtn');
   btn.classList.toggle('hidden', !count);
-  btn.innerHTML = `<span class="idle-dot"></span>${count}<span class="lbl"> bereit</span>`;
+  btn.innerHTML = `<span class="idle-dot"></span>${count}<span class="lbl"> ${tl('bereit')}</span>`;
 }
 
 // „2 Krieger, 1 Reiter“
@@ -867,7 +896,7 @@ const ICON = {
 };
 const LABEL = { heart: 'Leben', sword: 'Angriff', shield: 'Verteidigung', boot: 'Bewegung', bow: 'Reichweite' };
 function stat(kind, value) {
-  return `<span class="vstat" title="${LABEL[kind]}" aria-label="${LABEL[kind]} ${value}"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="currentColor">${ICON[kind]}</svg>${value}</span>`;
+  return `<span class="vstat" title="${tl(LABEL[kind])}" aria-label="${tl(LABEL[kind])} ${value}"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="currentColor">${ICON[kind]}</svg>${value}</span>`;
 }
 
 function abilityChips(type) {
@@ -905,30 +934,32 @@ export function showUnitChip(state, unit, ctx) {
     const row = (name, owner, hp, max, after, note) => `
       <div class="du-row"><span class="dot" style="background:${hex(playerColor(state, owner))}"></span><b>${name}</b><span class="du-note">${note}</span></div>
       <span class="du-bar" aria-hidden="true"><span class="du-now" style="width:${hp / max * 100}%"></span><span class="du-after${after <= 0 ? ' dead' : ''}" style="width:${Math.max(0, after) / max * 100}%"></span></span>
-      <div class="du-hp">${hp} auf <b>${Math.max(0, after)}</b> von ${max} Leben</div>`;
+      <div class="du-hp">${tl('{hp} auf <b>{after}</b> von {max} Leben', { hp, after: Math.max(0, after), max })}</div>`;
     setAnchor('unit', d.q, d.r, `
-      <div class="du-title">Angriff</div>
-      ${row(UNITS[foe.type].name, foe.owner, foe.hp, fcap, fAfter, fAfter <= 0 ? 'wird besiegt' : `−${d.damage}`)}
-      ${row(def.name, unit.owner, unit.hp, cap, aAfter, d.back ? `Gegenschlag −${d.back}` : 'kein Gegenschlag')}
-      <div class="du-go">Nochmal tippen zum Angreifen</div>`);
+      <div class="du-title">${tl('Angriff')}</div>
+      ${row(UNITS[foe.type].name, foe.owner, foe.hp, fcap, fAfter, fAfter <= 0 ? tl('wird besiegt') : `−${d.damage}`)}
+      ${row(def.name, unit.owner, unit.hp, cap, aAfter, d.back ? tl('Gegenschlag −{n}', { n: d.back }) : tl('kein Gegenschlag'))}
+      <div class="du-go">${tl('Nochmal tippen zum Angreifen')}</div>`);
   } else setAnchor('unit', unit.q, unit.r, `
-    <div class="at-head"><span class="dot" style="background:${hex(playerColor(state, unit.owner))}"></span><b>${def.name}${unit.carry ? ' (Boot)' : ''}</b>${unit.vet ? '<span class="at-vet">Veteran</span>' : ''}</div>
+    <div class="at-head"><span class="dot" style="background:${hex(playerColor(state, unit.owner))}"></span><b>${def.name}${unit.carry ? tl(' (Boot)') : ''}</b>${unit.vet ? `<span class="at-vet">${tl('Veteran')}</span>` : ''}</div>
     ${hpBar(unit.hp, cap, unit.hp / cap <= 0.35 ? 'low' : '')}
     <div class="at-stats">${stat('heart', `${unit.hp}/${cap}`)}${stat('sword', fmtMp(attackOf(state, unit)))}${stat('shield', defenseOf(state, unit))}${stat('boot', `${fmtMp(unit.mp)}/${maxMove(state, unit.owner, unit.type)}`)}${def.range > 1 ? stat('bow', def.range) : ''}</div>`);
-  const status = ctx.hint ? `<b class="uc-hint">${esc(ctx.hint)}</b>`
+  const status = ctx.hint ? `<b class="uc-hint">${esc(tl(ctx.hint))}</b>`
     : !mine ? esc(tribeName(state, unit.owner) || NAMES[unit.owner])
-    : !ctx.myTurn ? 'Nicht am Zug'
-    : opts.length ? 'Kann noch ' + esc(opts.join(', ')) : 'Hat in diesem Zug gehandelt';
+    : !ctx.myTurn ? tl('Nicht am Zug')
+    : opts.length ? tl('Kann noch {what}', { what: esc(opts.map(o => tl(o)).join(', ')) }) : tl('Hat in diesem Zug gehandelt');
   const acts = live ? quickActions(state, unit, ctx) : [];
   if (live && ctx.expanded) acts.push({ label: 'Auflösen', cost: '+' + disbandRefund(unit), danger: true, run: () => handlers.onDisband(unit) });
+  // Beschriftungen und Gründe (oft aus rules.js) erst hier übersetzen.
+  for (const a of acts) { a.label = tl(a.label); if (a.reason) a.reason = tl(a.reason); }
   let more = '';
   if (ctx.expanded) {
     const tile = TERRAIN[terrainAt(state, unit.q, unit.r)];
-    const info = [`Gelände: ${tile.name}, Verteidigung ${fmtMp(defenceBonus(state, unit))}-fach`];
-    if (!unit.vet && !UNITS[unit.type].reward) info.push(`Siege ${unit.kills || 0} von 3 bis zum Veteranen (+5 Leben)`);
-    if (unit.hp < cap) info.push(canRegenerate(state, unit) ? 'Heilt zu Beginn des nächsten Zuges' : 'Heilt nicht: hat angegriffen oder ein Gegner ist in Reichweite');
-    if (unit.cargo) info.push(`Fracht: ${UNITS[unit.cargo.type].name}`);
-    if (unit.carry) info.push('Fährt als Boot; an Land gehen beendet die Bewegung.');
+    const info = [tl('Gelände: {name}, Verteidigung {n}-fach', { name: tile.name, n: fmtMp(defenceBonus(state, unit)) })];
+    if (!unit.vet && !UNITS[unit.type].reward) info.push(tl('Siege {n} von 3 bis zum Veteranen (+5 Leben)', { n: unit.kills || 0 }));
+    if (unit.hp < cap) info.push(tl(canRegenerate(state, unit) ? 'Heilt zu Beginn des nächsten Zuges' : 'Heilt nicht: hat angegriffen oder ein Gegner ist in Reichweite'));
+    if (unit.cargo) info.push(tl('Fracht: {name}', { name: UNITS[unit.cargo.type].name }));
+    if (unit.carry) info.push(tl('Fährt als Boot; an Land gehen beendet die Bewegung.'));
     more = `<div class="tb-more"><div class="ability-row">${abilityChips(unit.type)}</div><div class="tb-info">${info.map(esc).join('<br>')}</div></div>`;
   }
   bar.innerHTML = `
@@ -936,7 +967,7 @@ export function showUnitChip(state, unit, ctx) {
     <div class="tb-cap">${status}</div>
     <div class="tb-row">
       ${acts.map((a, i) => `<button class="btn tool-tile${a.reason ? ' off' : ''}${a.danger ? ' danger' : ''}" data-act="${i}" ${a.reason ? 'aria-disabled="true"' : ''} title="${esc(a.reason || a.label)}"><b>${esc(a.label)}</b><span class="tt-foot">${a.cost != null ? `<span class="tt-cost">${a.cost}</span>` : ''}${a.reason ? `<span class="tt-why">${esc(a.reason)}</span>` : ''}</span></button>`).join('')}
-      <button class="btn tool-tile ghost" data-details aria-expanded="${!!ctx.expanded}"><b>${ctx.expanded ? 'Weniger' : 'Details'}</b><span class="tt-foot"><span class="tt-why">${ctx.expanded ? 'Details zuklappen (Taste I)' : 'Fähigkeiten, Gelände, Auflösen (Taste I)'}</span></span></button>
+      <button class="btn tool-tile ghost" data-details aria-expanded="${!!ctx.expanded}"><b>${tl(ctx.expanded ? 'Weniger' : 'Details')}</b><span class="tt-foot"><span class="tt-why">${tl(ctx.expanded ? 'Details zuklappen (Taste I)' : 'Fähigkeiten, Gelände, Auflösen (Taste I)')}</span></span></button>
     </div>`;
   bar.querySelectorAll('.tb-row').forEach(wheelSideways);
   wirePanel(bar);
@@ -962,14 +993,14 @@ function quickActions(state, unit, ctx) {
   if (city && city.owner === ctx.actAs) out.push({ label: 'Stadtmenü', run: () => handlers.onSelectCity(unit.q, unit.r) });
   const up = upgradeOption(state, unit);
   if (up) out.push({ label: `Aufrüsten: ${UNITS[up.to].name}`, cost: up.cost, reason: up.ok ? '' : up.reason, run: () => handlers.onUpgrade(unit) });
-  for (const o of bridgeOptions(state, unit)) { const chk = canBuildBridge(state, unit, o.dir, ctx.actAs); out.push({ label: `Brücke nach ${DIR_NAMES[o.dir]}`, cost: o.cost, reason: chk.ok ? '' : chk.reason, run: () => handlers.onBuildBridge(unit, o.dir) }); }
+  for (const o of bridgeOptions(state, unit)) { const chk = canBuildBridge(state, unit, o.dir, ctx.actAs); out.push({ label: tl('Brücke nach {dir}', { dir: tl(DIR_NAMES[o.dir]) }), cost: o.cost, reason: chk.ok ? '' : chk.reason, run: () => handlers.onBuildBridge(unit, o.dir) }); }
   if (!unit.carry && !UNITS[unit.type].abilities.includes('water') && !UNITS[unit.type].abilities.includes('air') && state.techs[ctx.actAs].includes(ROAD.tech) && !roadAt(state, unit.q, unit.r)) {
     const chk = canBuildRoad(state, ctx.actAs, unit.q, unit.r, true);
     const spent = unit.mp <= 0 && unit.hasMoved;
     if (chk.reason !== 'Städte sind schon angebunden') out.push({ label: 'Weg bauen', cost: ROAD.cost, reason: spent ? 'Keine Bewegung mehr' : chk.ok ? '' : chk.reason, run: () => handlers.onBuildRoad(unit.q, unit.r, unit) });
   }
   const dirTo = (q, r) => DIRS.findIndex(([dq, dr]) => unit.q + dq === q && unit.r + dr === r);
-  for (const [q, r] of unit.cargo ? unloadOptions(state, unit) : []) out.push({ label: `Absetzen nach ${DIR_NAMES[dirTo(q, r)]}`, run: () => handlers.onUnloadCargo(unit, q, r) });
+  for (const [q, r] of unit.cargo ? unloadOptions(state, unit) : []) out.push({ label: tl('Absetzen nach {dir}', { dir: tl(DIR_NAMES[dirTo(q, r)]) }), run: () => handlers.onUnloadCargo(unit, q, r) });
   for (const u of loadOptions(state, unit)) out.push({ label: `${UNITS[u.type].name} aufnehmen`, run: () => handlers.onLoadCargo(unit, u.id) });
   for (const [q, r] of destroyableBridges(state, unit)) out.push({ label: 'Brücke einreißen', run: () => handlers.onDestroyBridge(unit, q, r) });
   return out;
@@ -985,7 +1016,7 @@ export function showCityPanel(state, city, ctx) {
   const view = cityView(state, ctx.viewer, city);
   if (view && !view.live) return showRememberedCity(state, view);
   const mine = city.owner === ctx.actAs && ctx.myTurn;
-  const ownerName = city.owner ? (tribeName(state, city.owner) || NAMES[city.owner]) : 'Neutral';
+  const ownerName = city.owner ? (tribeName(state, city.owner) || NAMES[city.owner]) : tl('Neutral');
   const income = city.owner ? cityIncome(state, city) : 0;
   const occupied = state.units.some(u => u.q === city.q && u.r === city.r);
 
@@ -994,35 +1025,35 @@ export function showCityPanel(state, city, ctx) {
   const res = tiles.filter(([q, r]) => resourceAt(state, q, r)).length;
 
   // Wie bei Mini Metro: Infos als Schild an der Stadt, Werkzeuge als Reihe unten.
-  const name = city.isCapital ? 'Hauptstadt' : 'Stadt';
+  const name = tl(city.isCapital ? 'Hauptstadt' : 'Stadt');
   const rewards = Object.entries(city.rewards || {}).sort((a, b) => a[0] - b[0]).map(([, id]) => CITY_REWARDS[id].name);
   setAnchor('city', city.q, city.r, `
-    <div class="at-head">${city.owner ? `<span class="dot" style="background:${hex(playerColor(state, city.owner))}"></span>` : ''}<b>${name}</b><span class="at-lvl">Stufe ${city.pop}</span></div>
-    <span class="at-hexes" aria-label="Stufe ${city.pop} von ${MAX_POP}">${Array.from({ length: MAX_POP }, (_, i) => `<span class="${i < city.pop ? 'on' : ''}"></span>`).join('')}</span>
-    <div class="at-stats">${city.owner ? `<span class="at-inc">+${income} pro Runde</span>` : `<span>${esc(ownerName)}</span>`}<span>${tiles.length} Felder</span></div>
+    <div class="at-head">${city.owner ? `<span class="dot" style="background:${hex(playerColor(state, city.owner))}"></span>` : ''}<b>${name}</b><span class="at-lvl">${tl('Stufe {n}', { n: city.pop })}</span></div>
+    <span class="at-hexes" aria-label="${tl('Stufe {n} von {max}', { n: city.pop, max: MAX_POP })}">${Array.from({ length: MAX_POP }, (_, i) => `<span class="${i < city.pop ? 'on' : ''}"></span>`).join('')}</span>
+    <div class="at-stats">${city.owner ? `<span class="at-inc">${tl('+{n} pro Runde', { n: income })}</span>` : `<span>${esc(ownerName)}</span>`}<span>${tl('{n} Felder', { n: tiles.length })}</span></div>
     ${rewards.length ? `<div class="at-sub">${rewards.map(esc).join(', ')}</div>` : ''}`);
   const tiles2 = [];
   let cap = '';
   if (city.owner && city.owner === ctx.actAs) {
     const lvl = pendingLevel(city);
-    if (lvl && mine) tiles2.push(`<button class="btn primary tool-tile" data-reward-open><b>Stufe ${lvl}</b><span class="tt-foot"><span class="tt-why">Belohnung wählen</span></span></button>`);
+    if (lvl && mine) tiles2.push(`<button class="btn primary tool-tile" data-reward-open><b>${tl('Stufe {n}', { n: lvl })}</b><span class="tt-foot"><span class="tt-why">${tl('Belohnung wählen')}</span></span></button>`);
     const can = buildOptionsCount(state, city, ctx);
-    tiles2.push(`<button class="btn tool-tile tt-main" data-build-open><b>Ausbauen</b><span class="tt-foot"><span class="tt-why">${can ? `${can} ${can === 1 ? 'Möglichkeit' : 'Möglichkeiten'}` : 'Gebiet ansehen'}</span></span></button>`);
-    const popReason = popReasonFor(state, city, ctx);
-    tiles2.push(`<button class="btn tool-tile" data-buypop ${popReason ? 'disabled' : ''} title="${popReason || 'Mehr Sterne pro Runde, neue Stufe mit Belohnung'}"><b>Bevölkerung +1</b><span class="tt-foot">${popReason ? `<span class="tt-why">${popReason}</span>` : `<span class="tt-cost">${popCost(city, state)}</span>`}</span></button>`);
+    tiles2.push(`<button class="btn tool-tile tt-main" data-build-open><b>${tl('Ausbauen')}</b><span class="tt-foot"><span class="tt-why">${can ? tl(can === 1 ? '{n} Möglichkeit' : '{n} Möglichkeiten', { n: can }) : tl('Gebiet ansehen')}</span></span></button>`);
+    const popReason = tl(popReasonFor(state, city, ctx));
+    tiles2.push(`<button class="btn tool-tile" data-buypop ${popReason ? 'disabled' : ''} title="${popReason || tl('Mehr Sterne pro Runde, neue Stufe mit Belohnung')}"><b>${tl('Bevölkerung +1')}</b><span class="tt-foot">${popReason ? `<span class="tt-why">${popReason}</span>` : `<span class="tt-cost">${popCost(city, state)}</span>`}</span></button>`);
     tiles2.push('<span class="tb-sep" aria-hidden="true"></span>');
     const unlocked = UNIT_ORDER.filter(t => !UNITS[t].reward && (!UNITS[t].tech || state.techs[city.owner].includes(UNITS[t].tech)));
     for (const t of unlocked) {
       const u = UNITS[t];
-      const reason = trainReason(state, city, t, ctx);
+      const reason = tl(trainReason(state, city, t, ctx));
       const atk = attackOf(state, { type: t, owner: city.owner });
       const mv = maxMove(state, city.owner, t);
-      tiles2.push(`<button class="btn tool-tile" data-train="${t}" ${reason ? 'disabled' : ''} title="${reason ? reason + ': ' : ''}${u.name}, Angriff ${atk}, Verteidigung ${u.def}, Bewegung ${mv}, Reichweite ${u.range}, Leben ${u.hp}">
+      tiles2.push(`<button class="btn tool-tile" data-train="${t}" ${reason ? 'disabled' : ''} title="${reason ? reason + ': ' : ''}${u.name}, ${tl('Angriff {atk}, Verteidigung {def}, Bewegung {mv}, Reichweite {range}, Leben {hp}', { atk: fmtMp(atk), def: u.def, mv, range: u.range, hp: u.hp })}">
         <b>${u.name}</b><span class="tt-stats">${stat('sword', atk)}${stat('shield', u.def)}${stat('boot', mv)}${u.range > 1 ? stat('bow', u.range) : ''}</span>
         <span class="tt-foot"><span class="tt-cost">${unitCost(state, city.owner, t)}</span></span></button>`);
     }
     if (occupied) cap = 'Einheit in der Stadt – zum Ausbilden zuerst wegziehen.';
-    else if (city.trained) cap = `Diese Runde schon ausgebildet${cityPorts(state, city).length && !city.trainedShip ? ' – ein Schiff geht noch' : ''}.`;
+    else if (city.trained) cap = cityPorts(state, city).length && !city.trainedShip ? 'Diese Runde schon ausgebildet – ein Schiff geht noch.' : 'Diese Runde schon ausgebildet.';
     else if (city.trainedShip) cap = 'Schiff gebaut – eine Landeinheit geht noch.';
     else if (!ctx.myTurn) cap = 'Nicht dein Zug.';
   } else {
@@ -1032,10 +1063,10 @@ export function showCityPanel(state, city, ctx) {
   const u0 = unitAt(state, city.q, city.r);
   panel(`
     <div class="tb-cap">
-      <span>${cap ? esc(cap) : ''}</span>
-      ${u0 ? `<button class="btn ghost small" data-open-unit="${esc(u0.id)}">${u0.owner === ctx.actAs ? 'Einheit wählen' : 'Einheit ansehen'}: ${UNITS[u0.carry || u0.type].name}</button>` : ''}
-      ${city.owner !== ctx.actAs ? '<button class="btn ghost small" data-build-open>Gebiet ansehen</button>' : ''}
-      <button class="btn ghost small" data-close>Schließen</button>
+      <span>${cap ? esc(tl(cap)) : ''}</span>
+      ${u0 ? `<button class="btn ghost small" data-open-unit="${esc(u0.id)}">${tl(u0.owner === ctx.actAs ? 'Einheit wählen' : 'Einheit ansehen')}: ${UNITS[u0.carry || u0.type].name}</button>` : ''}
+      ${city.owner !== ctx.actAs ? `<button class="btn ghost small" data-build-open>${tl('Gebiet ansehen')}</button>` : ''}
+      <button class="btn ghost small" data-close>${tl('Schließen')}</button>
     </div>
     ${tiles2.length ? `<div class="tb-row">${tiles2.join('')}</div>` : ''}
   `, 'toolbar');
@@ -1055,22 +1086,22 @@ export function showCityPanel(state, city, ctx) {
 }
 
 function showRememberedCity(state, view) {
-  const ownerName = view.owner ? (tribeName(state, view.owner) || NAMES[view.owner]) : 'Neutral';
+  const ownerName = view.owner ? (tribeName(state, view.owner) || NAMES[view.owner]) : tl('Neutral');
   panel(`
     <div class="panel-head">
       <div>
-        <div class="panel-title">Stadt${view.isCapital ? ' · Hauptstadt' : ''}</div>
+        <div class="panel-title">${tl('Stadt')}${view.isCapital ? ' · ' + tl('Hauptstadt') : ''}</div>
         <div class="panel-sub owner-line">${view.owner ? `<span class="dot" style="background:${hex(playerColor(state, view.owner))}"></span>` : ''}${ownerName}</div>
       </div>
       <div class="panel-head-right">
-        <button class="btn icon-btn panel-close" data-close>Schließen</button>
+        <button class="btn icon-btn panel-close" data-close>${tl('Schließen')}</button>
       </div>
     </div>
     <div class="stat-row">
-      <div class="stat">Stufe<b>${view.pop}/${MAX_POP}</b></div>
-      <div class="stat">Mauer<b>${view.wall ? 'ja' : 'nein'}</b></div>
+      <div class="stat">${tl('Stufe')}<b>${view.pop}/${MAX_POP}</b></div>
+      <div class="stat">${tl('Mauer')}<b>${tl(view.wall ? 'ja' : 'nein')}</b></div>
     </div>
-    <div class="hint">Im Nebel – so hast du die Stadt zuletzt gesehen. Schick eine Einheit oder einen Spion hin, um den aktuellen Stand zu sehen.</div>
+    <div class="hint">${tl('Im Nebel – so hast du die Stadt zuletzt gesehen. Schick eine Einheit oder einen Spion hin, um den aktuellen Stand zu sehen.')}</div>
   `);
   wirePanel($('panel'));
 }
@@ -1079,8 +1110,8 @@ function showRememberedCity(state, view) {
 export function showReward(state, city, ctx) {
   const lvl = pendingLevel(city);
   if (!lvl) return false;
-  $('reward-title').textContent = `${city.isCapital ? 'Hauptstadt' : 'Stadt'} erreicht Stufe ${lvl}`;
-  $('reward-text').textContent = 'Wähle eine Belohnung.';
+  $('reward-title').textContent = tl(city.isCapital ? 'Hauptstadt erreicht Stufe {n}' : 'Stadt erreicht Stufe {n}', { n: lvl });
+  $('reward-text').textContent = tl('Wähle eine Belohnung.');
   const box = $('reward-options');
   box.innerHTML = '';
   rewardOptions(city).forEach((id, i) => {
@@ -1089,7 +1120,7 @@ export function showReward(state, city, ctx) {
     b.className = 'btn big reward-opt' + (i === 0 ? ' primary' : '');
     b.innerHTML = `<span>${def.name}</span><span class="sub">${def.desc}</span>`;
     const chk = canChooseReward(state, city, id, city.owner);
-    if (!chk.ok) { b.disabled = true; b.title = chk.reason; b.querySelector('.sub').textContent += ` · ${chk.reason}`; }
+    if (!chk.ok) { b.disabled = true; b.title = tl(chk.reason); b.querySelector('.sub').textContent += ` · ${tl(chk.reason)}`; }
     b.addEventListener('click', () => {
       $('reward-overlay').classList.add('hidden');
       handlers.onChooseReward(city, id);
@@ -1105,8 +1136,9 @@ export function isRewardOpen() {
 }
 
 export function showHandover(name, onGo) {
-  $('handover-title').textContent = `${name} ist am Zug`;
-  $('handover-text').textContent = 'Gib das Gerät weiter. Die Karte wird erst angezeigt, wenn du bereit bist.';
+  $('handover-title').textContent = tl('{name} ist am Zug', { name });
+  $('handover-text').textContent = tl('Gib das Gerät weiter. Die Karte wird erst angezeigt, wenn du bereit bist.');
+  $('handoverGo').textContent = tl('Bereit');
   const btn = $('handoverGo');
   btn.onclick = () => { $('handover-overlay').classList.add('hidden'); onGo && onGo(); };
   $('handover-overlay').classList.remove('hidden');
@@ -1129,7 +1161,7 @@ const IMP_EFFECT = {
   watchtower: 'Sicht 3 Felder, Einheiten darauf und daneben verteidigen anderthalbfach',
   fishhut: '+1 Stern, +1 je Fischgrund daneben'
 };
-const impEffect = id => IMPROVEMENTS[id].monument ? `+3 Bevölkerung, 200 Punkte (einmalig je Stamm)` : IMP_EFFECT[id] || '';
+const impEffect = id => tl(IMPROVEMENTS[id].monument ? '+3 Bevölkerung, 200 Punkte (einmalig je Stamm)' : IMP_EFFECT[id] || '');
 
 const build = { open: false, city: null, sel: null, state: null, ctx: null, opts: [] };
 
@@ -1147,21 +1179,21 @@ function tileOptions(state, city, q, r, ctx) {
     let reason = '';
     const known = !d.tech || state.techs[owner].includes(d.tech);
     if (!known) reason = 'Forschung: ' + TECHS[d.tech].name;
-    else if (!chk.ok) reason = chk.reason;
-    else if (state.stars[owner] < improvementCost(state, owner, id)) reason = 'Zu wenig Sterne';
-    else if (!ctx.myTurn) reason = 'Nicht dein Zug';
+    else if (!chk.ok) reason = tl(chk.reason);
+    else if (state.stars[owner] < improvementCost(state, owner, id)) reason = tl('Zu wenig Sterne');
+    else if (!ctx.myTurn) reason = tl('Nicht dein Zug');
     // Belegte Felder: keine Liste aller Gebäude, nur der Grund oben.
     if (!chk.ok && (chk.reason === 'Bereits bebaut' || chk.reason === 'Ressource wird genutzt')) continue;
     // Echter Gewinn an genau diesem Feld (inkl. Nachbarn wie Windmühle neben Farm).
     const pv = known && chk.ok ? improvePreview(state, city, id, q, r) : null;
-    out.push({ kind: 'imp', id, name: d.name, cost: d.monument ? 0 : improvementCost(state, owner, id), reason, known,
+    out.push({ kind: 'imp', id, name: d.name, tech: known ? null : TECHS[d.tech].name, cost: d.monument ? 0 : improvementCost(state, owner, id), reason: known ? reason : tl('Forschung: {tech}', { tech: TECHS[d.tech].name }), known,
       effect: impEffect(id), gain: pv ? pv.gain : null, changed: pv ? pv.changed : [], after: pv ? pv.after : null });
   }
   if (TERRAIN[tile].walkable && !roadAt(state, q, r)) {
     const known = state.techs[owner].includes(ROAD.tech);
     const chk = canBuildRoad(state, owner, q, r);
-    const reason = !known ? 'Forschung: ' + TECHS[ROAD.tech].name : !chk.ok ? chk.reason : !ctx.myTurn ? 'Nicht dein Zug' : '';
-    out.push({ kind: 'road', id: 'road', name: 'Weg', cost: ROAD.cost, reason, known, effect: 'Schritt von Weg zu Weg kostet halbe Bewegung' });
+    const reason = !known ? tl('Forschung: {tech}', { tech: TECHS[ROAD.tech].name }) : !chk.ok ? tl(chk.reason) : !ctx.myTurn ? tl('Nicht dein Zug') : '';
+    out.push({ kind: 'road', id: 'road', name: tl('Weg'), tech: known ? null : TECHS[ROAD.tech].name, cost: ROAD.cost, reason, known, effect: tl('Schritt von Weg zu Weg kostet halbe Bewegung') });
   }
   return out.sort((a, b) => (a.reason ? 1 : 0) - (b.reason ? 1 : 0) || (b.known ? 1 : 0) - (a.known ? 1 : 0));
 }
@@ -1179,7 +1211,7 @@ function openBuild(state, city, ctx) {
   $('build-overlay').classList.remove('hidden');
   // Echte 3D-Ansicht des Stadtgebiets; ohne WebGL bleibt die Wabenkarte.
   const box = $('build-map');
-  box.innerHTML = '<canvas class="b3-canvas" aria-hidden="true"></canvas><div class="b3-tags"></div><div class="b3-hint">Ziehen dreht die Ansicht, Rad oder zwei Finger zoomen</div>';
+  box.innerHTML = `<canvas class="b3-canvas" aria-hidden="true"></canvas><div class="b3-tags"></div><div class="b3-hint">${tl('Ziehen dreht die Ansicht, Rad oder zwei Finger zoomen')}</div>`;
   box.classList.add('b3');
   box.style.width = ''; box.style.height = '';
   const radius = Math.max(1, ...cityTiles(state, city).map(([q, r]) => hexDistance(q, r, city.q, city.r)));
@@ -1239,7 +1271,7 @@ function renderBuild(state, city, ctx) {
     const pick = info.find(t => t.can) || info.find(t => !cityAt(state, t.q, t.r)) || info[0];
     build.sel = pick ? pick.key : null;
   }
-  $('build-title').textContent = `${city.isCapital ? 'Hauptstadt' : 'Stadt'} ${mineCity ? 'ausbauen' : '· Gebiet'}`;
+  $('build-title').textContent = tl(mineCity ? (city.isCapital ? 'Hauptstadt ausbauen' : 'Stadt ausbauen') : (city.isCapital ? 'Hauptstadt · Gebiet' : 'Stadt · Gebiet'));
   build.income = mineCity ? incomeFor(state, city.owner) : 0;
   $('build-stars').innerHTML = mineCity ? buildHead() : '';
 
@@ -1263,11 +1295,11 @@ function renderBuild(state, city, ctx) {
     const res = resourceAt(state, t.q, t.r);
     const isCity = !!cityAt(state, t.q, t.r);
     const unit = unitAt(state, t.q, t.r);
-    const main = isCity ? (city.isCapital ? 'Hauptstadt' : 'Stadt') : imp ? IMPROVEMENTS[imp].name : res ? RESOURCES[res].name : '';
-    const tags = [roadAt(state, t.q, t.r) && !isCity ? 'Weg' : '', unit && !isCity ? 'Einheit' : ''].filter(Boolean).join(', ');
+    const main = isCity ? tl(city.isCapital ? 'Hauptstadt' : 'Stadt') : imp ? IMPROVEMENTS[imp].name : res ? RESOURCES[res].name : '';
+    const tags = [roadAt(state, t.q, t.r) && !isCity ? tl('Weg') : '', unit && !isCity ? tl('Einheit') : ''].filter(Boolean).join(', ');
     const yld = isCity ? 0 : tileYield(state, city, t.q, t.r);
     const cls = ['bhex', t.key === build.sel ? 'sel' : '', t.can ? 'can' : '', imp ? 'built' : '', isCity ? 'city' : ''].filter(Boolean).join(' ');
-    const label = [TERRAIN[tile].name, main, tags, yld ? `bringt ${yld}` : '', t.can ? 'baubar' : ''].filter(Boolean).join(', ');
+    const label = [TERRAIN[tile].name, main, tags, yld ? tl('bringt {n}', { n: yld }) : '', t.can ? tl('baubar') : ''].filter(Boolean).join(', ');
     return `<button class="${cls}" data-hex="${t.key}" aria-label="${label}" aria-pressed="${t.key === build.sel}"
       style="left:${(t.x - minX) * size}px;top:${(t.z - minZ) * size}px;width:${w}px;height:${h}px">
       <span class="hx-in" style="background:${hex(TERRAIN[tile].color)}">
@@ -1275,7 +1307,7 @@ function renderBuild(state, city, ctx) {
         ${main ? `<span class="hx-m${imp ? ' imp' : res ? ' res' : ''}">${main}</span>` : ''}
         ${tags ? `<span class="hx-g">${tags}</span>` : ''}
         ${yld ? `<span class="hx-y">+${yld}</span>` : ''}
-        ${isCity && mineCity ? `<span class="hx-g">Stufe ${city.pop}</span>` : ''}
+        ${isCity && mineCity ? `<span class="hx-g">${tl('Stufe {n}', { n: city.pop })}</span>` : ''}
       </span>
       <span class="hx-gain" aria-hidden="true"></span>
     </button>`;
@@ -1299,11 +1331,11 @@ function renderBuild3d(state, city, ctx, info) {
     const isCity = !!cityAt(state, t.q, t.r);
     const yld = isCity ? 0 : tileYield(state, city, t.q, t.r);
     const unit = unitAt(state, t.q, t.r);
-    const main = isCity ? (city.isCapital ? 'Hauptstadt' : 'Stadt') : imp ? IMPROVEMENTS[imp].name : res ? RESOURCES[res].name : '';
+    const main = isCity ? tl(city.isCapital ? 'Hauptstadt' : 'Stadt') : imp ? IMPROVEMENTS[imp].name : res ? RESOURCES[res].name : '';
     const tile = TERRAIN[terrainAt(state, t.q, t.r)].name;
-    const label = [tile, main, unit && !isCity ? 'Einheit' : '', yld ? `bringt ${yld}` : '', t.can ? 'baubar' : ''].filter(Boolean).join(', ');
+    const label = [tile, main, unit && !isCity ? tl('Einheit') : '', yld ? tl('bringt {n}', { n: yld }) : '', t.can ? tl('baubar') : ''].filter(Boolean).join(', ');
     const cls = ['b3-tag', t.key === build.sel ? 'sel' : '', t.can ? 'can' : '', main ? 'named' : 'blank', isCity ? 'city' : ''].filter(Boolean).join(' ');
-    return `<button class="${cls}" data-hex="${t.key}" aria-label="${esc(label)}" aria-pressed="${t.key === build.sel}">${main ? `<span class="b3-m">${esc(main)}</span>` : ''}${yld ? `<span class="b3-y">+${yld}</span>` : ''}${isCity && mineCity ? `<span class="b3-y">Stufe ${city.pop}</span>` : ''}<span class="hx-gain" aria-hidden="true"></span></button>`;
+    return `<button class="${cls}" data-hex="${t.key}" aria-label="${esc(label)}" aria-pressed="${t.key === build.sel}">${main ? `<span class="b3-m">${esc(main)}</span>` : ''}${yld ? `<span class="b3-y">+${yld}</span>` : ''}${isCity && mineCity ? `<span class="b3-y">${tl('Stufe {n}', { n: city.pop })}</span>` : ''}<span class="hx-gain" aria-hidden="true"></span></button>`;
   }).join('');
   tags.querySelectorAll('[data-hex]').forEach(b => b.addEventListener('click', () => selectBuildHex(b.dataset.hex)));
   placeTags();
@@ -1324,27 +1356,29 @@ function renderBuildDetail(state, city, ctx, t) {
   const res = resourceAt(state, t.q, t.r);
   const lines = [];
   const isCity = !!cityAt(state, t.q, t.r);
-  if (isCity) lines.push(`Stufe ${city.pop}, ${stars(cityIncome(state, city))} pro Runde. Gebaut wird auf den Feldern drumherum, hier bildest du Einheiten aus.`);
+  if (isCity) lines.push(tl('Stufe {n}, {stars} pro Runde. Gebaut wird auf den Feldern drumherum, hier bildest du Einheiten aus.', { n: city.pop, stars: stars(cityIncome(state, city)) }));
   if (imp) {
     const inc = improvementIncome(state, city.owner, imp, t.q, t.r);
     const extra = IMPROVEMENTS[imp].adjacent || IMPROVEMENTS[imp].monument || !inc ? ' ' + impEffect(imp) : '';
-    lines.push(`<b>${IMPROVEMENTS[imp].name}</b> steht hier${inc ? ` und bringt +${inc} ${inc === 1 ? 'Stern' : 'Sterne'} pro Runde` : ''}.${extra}`);
+    const name = `<b>${IMPROVEMENTS[imp].name}</b>`;
+    lines.push((inc ? tl(inc === 1 ? '{name} steht hier und bringt +{n} Stern pro Runde.' : '{name} steht hier und bringt +{n} Sterne pro Runde.', { name, n: inc }) : tl('{name} steht hier.', { name })) + extra);
   }
-  if (res) lines.push(`<b>${RESOURCES[res].name}</b>: Rohstoff, bringt der Stadt schon Ertrag. Darauf lässt sich nichts bauen.`);
-  if (roadAt(state, t.q, t.r) && !cityAt(state, t.q, t.r)) lines.push('Hier verläuft ein Weg.');
+  if (res) lines.push(tl('{name}: Rohstoff, bringt der Stadt schon Ertrag. Darauf lässt sich nichts bauen.', { name: `<b>${RESOURCES[res].name}</b>` }));
+  if (roadAt(state, t.q, t.r) && !cityAt(state, t.q, t.r)) lines.push(tl('Hier verläuft ein Weg.'));
   const unit = unitAt(state, t.q, t.r);
-  if (unit && !cityAt(state, t.q, t.r)) lines.push(`Hier steht ${UNITS[unit.type].name} – zum Bauen muss das Feld frei sein.`);
+  if (unit && !cityAt(state, t.q, t.r)) lines.push(tl('Hier steht {name} – zum Bauen muss das Feld frei sein.', { name: UNITS[unit.type].name }));
   const mineCity = city.owner === ctx.actAs;
   let opts = '';
   if (mineCity && isCity) {
     // Ausbilden direkt im Bau-Fenster (gleiche Regeln wie im Stadtmenü).
     const types = UNIT_ORDER.filter(ty => !UNITS[ty].reward && (!UNITS[ty].tech || state.techs[city.owner].includes(UNITS[ty].tech)));
-    build.opts = types.map(ty => ({ kind: 'train', id: ty, reason: trainReason(state, city, ty, ctx) }));
-    opts = `<div class="bsec">Einheiten ausbilden</div><div class="bopts">${types.map((ty, i) => {
+    build.opts = types.map(ty => ({ kind: 'train', id: ty, reason: tl(trainReason(state, city, ty, ctx)) }));
+    opts = `<div class="bsec">${tl('Einheiten ausbilden')}</div><div class="bopts">${types.map((ty, i) => {
       const u = UNITS[ty], reason = build.opts[i].reason;
+      const vals = { atk: fmtMp(attackOf(state, { type: ty, owner: city.owner })), def: u.def, mv: maxMove(state, city.owner, ty), range: u.range, hp: u.hp };
       return `<button class="btn bopt" data-opt="${i}" ${reason ? 'disabled' : ''}>
         <span class="bo-key">${i < 9 ? i + 1 : ''}</span>
-        <span class="bo-main"><b>${u.name}</b><span class="sub">${reason ? reason + ', ' : ''}Angriff ${attackOf(state, { type: ty, owner: city.owner })}, Verteidigung ${u.def}, Bewegung ${maxMove(state, city.owner, ty)}${u.range > 1 ? ', Reichweite ' + u.range : ''}, Leben ${u.hp}</span></span>
+        <span class="bo-main"><b>${u.name}</b><span class="sub">${reason ? reason + ', ' : ''}${tl(u.range > 1 ? 'Angriff {atk}, Verteidigung {def}, Bewegung {mv}, Reichweite {range}, Leben {hp}' : 'Angriff {atk}, Verteidigung {def}, Bewegung {mv}, Leben {hp}', vals)}</span></span>
         <span class="cost">${stars(unitCost(state, city.owner, ty))}</span>
       </button>`;
     }).join('')}</div>`;
@@ -1355,17 +1389,17 @@ function renderBuildDetail(state, city, ctx, t) {
     opts = `<div class="bopts">${ready.map((o, i) => `
       <button class="btn bopt" data-opt="${i}" ${o.reason ? 'disabled' : ''}>
         <span class="bo-key">${i < 9 ? i + 1 : ''}</span>
-        <span class="bo-main"><b>${o.name}${o.gain ? ` <span class="bo-gain">+${o.gain} pro Runde</span>` : ''}</b><span class="sub">${o.reason ? o.reason + ', ' : ''}${o.effect}${o.changed && o.changed.length ? `, dazu ${neighbourText(state, o.changed)}` : ''}</span></span>
-        <span class="cost">${o.cost ? stars(o.cost) : 'frei'}</span>
+        <span class="bo-main"><b>${o.name}${o.gain ? ` <span class="bo-gain">${tl('+{n} pro Runde', { n: o.gain })}</span>` : ''}</b><span class="sub">${o.reason ? o.reason + ', ' : ''}${o.effect}${o.changed && o.changed.length ? ', ' + tl('dazu {what}', { what: neighbourText(state, o.changed) }) : ''}</span></span>
+        <span class="cost">${o.cost ? stars(o.cost) : tl('frei')}</span>
       </button>`).join('')}</div>`;
-    if (!ready.length) opts += '<div class="hint">Noch nichts erforscht, was hier gebaut werden kann.</div>';
-    if (later.length) opts += `<div class="blater"><span>Nach Forschung möglich:</span> ${later.map(o => `<span class="blater-chip" title="${o.effect}">${o.name} <i>${o.reason.replace('Forschung: ', '')}</i></span>`).join('')}</div>`;
+    if (!ready.length) opts += `<div class="hint">${tl('Noch nichts erforscht, was hier gebaut werden kann.')}</div>`;
+    if (later.length) opts += `<div class="blater"><span>${tl('Nach Forschung möglich:')}</span> ${later.map(o => `<span class="blater-chip" title="${o.effect}">${o.name} <i>${o.tech || o.reason}</i></span>`).join('')}</div>`;
   } else if (mineCity && !cityAt(state, t.q, t.r) && !imp && !res) {
-    opts = '<div class="hint">Auf diesem Gelände gibt es nichts zu bauen.</div>';
+    opts = `<div class="hint">${tl('Auf diesem Gelände gibt es nichts zu bauen.')}</div>`;
   } else if (!mineCity) {
-    opts = '<div class="hint">Nicht deine Stadt.</div>';
+    opts = `<div class="hint">${tl('Nicht deine Stadt.')}</div>`;
   }
-  box.innerHTML = `<h3>${isCity ? (city.isCapital ? 'Hauptstadt' : 'Stadt') : TERRAIN[tile].name}</h3>${lines.map(l => `<p>${l}</p>`).join('')}${opts}`;
+  box.innerHTML = `<h3>${isCity ? tl(city.isCapital ? 'Hauptstadt' : 'Stadt') : TERRAIN[tile].name}</h3>${lines.map(l => `<p>${l}</p>`).join('')}${opts}`;
   box.querySelectorAll('[data-opt]').forEach(b => {
     b.addEventListener('click', () => doBuildOpt(Number(b.dataset.opt)));
     // Vorschau: profitierende Nachbarfelder hervorheben, Einkommen danach zeigen.
@@ -1377,17 +1411,20 @@ function renderBuildDetail(state, city, ctx, t) {
   });
 }
 
-const stars = n => `${n} ${n === 1 ? 'Stern' : 'Sterne'}`;
+const stars = n => tl(n === 1 ? '{n} Stern' : '{n} Sterne', { n });
 
 function buildHead(after = null) {
   const st = build.state, owner = build.city.owner;
-  return `${stars(num(st.stars[owner]))}<span class="bh-inc">, Einkommen ${build.income}${after != null && after !== build.income ? `, danach <b>${after}</b>` : ''} pro Runde</span>`;
+  const inc = after != null && after !== build.income
+    ? tl('Einkommen {n}, danach <b>{after}</b> pro Runde', { n: build.income, after })
+    : tl('Einkommen {n} pro Runde', { n: build.income });
+  return `${stars(num(st.stars[owner]))}<span class="bh-inc">, ${inc}</span>`;
 }
 
 function neighbourText(state, changed) {
   return changed.map(c => {
     const imp = improvementAt(state, c.q, c.r);
-    return `${imp ? IMPROVEMENTS[imp].name : 'Nachbarfeld'} daneben ${c.delta > 0 ? '+' : ''}${c.delta}`;
+    return tl('{name} daneben {delta}', { name: imp ? IMPROVEMENTS[imp].name : tl('Nachbarfeld'), delta: `${c.delta > 0 ? '+' : ''}${c.delta}` });
   }).join(', ');
 }
 
@@ -1638,7 +1675,7 @@ function renderTechDetail(state, ctx) {
   const box = $('tech-detail');
   if (!box) return;
   if (!selectedTech || !TECHS[selectedTech]) {
-    box.innerHTML = '<div class="hint">Tippe auf eine Technologie, um Details zu sehen und sie zu erforschen.</div>';
+    box.innerHTML = `<div class="hint">${tl('Tippe auf eine Technologie, um Details zu sehen und sie zu erforschen.')}</div>`;
     return;
   }
   const id = selectedTech, t = TECHS[id];
@@ -1646,19 +1683,19 @@ function renderTechDetail(state, ctx) {
   const cost = techCost(state, id, ctx.actAs);
   const unlocks = techUnlocks(id);
   let reason = '';
-  if (status === 'done') reason = 'Bereits erforscht';
-  else if (status === 'locked') reason = `Benötigt zuerst: ${TECHS[t.req].name}`;
-  else if (status === 'poor') reason = `Zu wenig Sterne (${num(state.stars[ctx.actAs])} von ${cost})`;
-  else if (!ctx.myTurn) reason = 'Nicht dein Zug';
+  if (status === 'done') reason = tl('Bereits erforscht');
+  else if (status === 'locked') reason = tl('Benötigt zuerst: {tech}', { tech: TECHS[t.req].name });
+  else if (status === 'poor') reason = tl('Zu wenig Sterne ({n} von {cost})', { n: num(state.stars[ctx.actAs]), cost });
+  else if (!ctx.myTurn) reason = tl('Nicht dein Zug');
   box.innerHTML = `
     <div class="td-head">
       <span class="td-dot" style="background:${BRANCH_COLOR[branchOf(id)]}"></span>
       <b>${t.name}</b>
-      <span class="td-tier">Stufe ${t.tier}</span>
+      <span class="td-tier">${tl('Stufe {n}', { n: t.tier })}</span>
     </div>
     <div class="td-desc">${esc(t.desc)}</div>
-    ${unlocks.length ? `<div class="td-unlock">Schaltet frei: ${unlocks.map(esc).join(', ')}</div>` : ''}
-    <button class="btn primary td-buy" ${reason ? 'disabled' : ''}>${status === 'done' ? 'Erforscht' : `Erforschen · ${cost} Sterne`}</button>
+    ${unlocks.length ? `<div class="td-unlock">${tl('Schaltet frei:')} ${unlocks.map(esc).join(', ')}</div>` : ''}
+    <button class="btn primary td-buy" ${reason ? 'disabled' : ''}>${status === 'done' ? tl('Erforscht') : tl('Erforschen · {n} Sterne', { n: cost })}</button>
     ${reason && status !== 'done' ? `<div class="hint">${esc(reason)}</div>` : ''}`;
   const buy = box.querySelector('.td-buy');
   if (buy && !reason) buy.addEventListener('click', () => handlers.onResearch(id));
@@ -1679,7 +1716,7 @@ export function openTech(state, ctx, keepView = false) {
   const overlay = $('tech-overlay');
   overlay.classList.remove('hidden');
   const stars = state.stars[ctx.actAs];
-  $('tech-stars').textContent = stars + ' Sterne';
+  $('tech-stars').textContent = tl('{n} Sterne', { n: num(stars) });
   const tree = $('tech-tree');
   const svg = $('tech-lines');
   const nodes = $('tech-nodes');
@@ -1754,8 +1791,8 @@ export function openTech(state, ctx, keepView = false) {
     btn.style.setProperty('--branch', BRANCH_COLOR[branchOf(id)]);
     btn.dataset.tech = id;
     const cost = techCost(state, id, ctx.actAs);
-    btn.innerHTML = `<span class="tn-in"><span class="tn-name" lang="de">${techLabel(t.name)}</span><span class="tn-cost">${status === 'done' ? CHECK_ICON : cost}</span></span>`;
-    btn.setAttribute('aria-label', `${t.name}, ${status === 'done' ? 'erforscht' : status === 'locked' ? 'gesperrt, ' + cost + ' Sterne' : cost + ' Sterne'}`);
+    btn.innerHTML = `<span class="tn-in"><span class="tn-name" lang="${getLang()}">${techLabel(t.name)}</span><span class="tn-cost">${status === 'done' ? CHECK_ICON : cost}</span></span>`;
+    btn.setAttribute('aria-label', `${t.name}, ${status === 'done' ? tl('erforscht') : status === 'locked' ? tl('gesperrt, {n} Sterne', { n: cost }) : tl('{n} Sterne', { n: cost })}`);
     nodes.appendChild(btn);
   }
   renderTechDetail(state, ctx);
@@ -1799,12 +1836,12 @@ export function hideMenu() {
 
 export function showWinner(state, ctx) {
   const winner = state.winner;
-  $('winner-title').textContent = (tribeName(state, winner) || NAMES[winner]) + ' gewinnt!';
-  let text = state.endReason === 'score' ? 'Höchste Punktzahl nach ' + state.turnLimit + ' Runden.'
-    : state.endReason === 'mission' ? `Mission geschafft – ${state.missionStars} von 3 Sternen.` : 'Alle anderen Städte wurden erobert.';
-  if (ctx.mode === 'bot') text = (winner === 'player_1' ? 'Du hast gewonnen. ' : 'Die KI hat gewonnen. ') + text;
-  else if (ctx.mode === 'online') text = (winner === ctx.myRole ? 'Du hast gewonnen. ' : 'Dein Gegner hat gewonnen. ') + text;
-  $('winner-text').textContent = text + ` · Runde ${state.round}`;
+  $('winner-title').textContent = tl('{name} gewinnt!', { name: tribeName(state, winner) || NAMES[winner] });
+  let text = state.endReason === 'score' ? tl('Höchste Punktzahl nach {n} Runden.', { n: state.turnLimit })
+    : state.endReason === 'mission' ? tl('Mission geschafft – {n} von 3 Sternen.', { n: state.missionStars }) : tl('Alle anderen Städte wurden erobert.');
+  if (ctx.mode === 'bot') text = tl(winner === 'player_1' ? 'Du hast gewonnen.' : 'Die KI hat gewonnen.') + ' ' + text;
+  else if (ctx.mode === 'online') text = tl(winner === ctx.myRole ? 'Du hast gewonnen.' : 'Dein Gegner hat gewonnen.') + ' ' + text;
+  $('winner-text').textContent = text + ' · ' + tl('Runde {n}', { n: state.round });
   $('winnerEasier').classList.add('hidden');
   $('winnerHarder').classList.add('hidden');
   $('winnerRetry').classList.toggle('hidden', ctx.mode !== 'bot');
@@ -1815,16 +1852,16 @@ export function showWinner(state, ctx) {
 
 // Mission, Herausforderung und Lektion starten beim Wiederholen sich selbst neu.
 function retryLabel(state) {
-  if (state.mission) return 'Mission wiederholen';
-  if (state.daily || state.weekly) return 'Herausforderung neu starten';
-  if (state.tutorial && state.tutorial.lesson) return 'Lektion wiederholen';
-  return 'Revanche (neue Karte)';
+  if (state.mission) return tl('Mission wiederholen');
+  if (state.daily || state.weekly) return tl('Herausforderung neu starten');
+  if (state.tutorial && state.tutorial.lesson) return tl('Lektion wiederholen');
+  return tl('Revanche (neue Karte)');
 }
 
 // Nach drei Siegen in Folge auf einer Stufe: schwerere Stufe anbieten.
 export function offerHarder(level, label) {
   const b = $('winnerHarder');
-  b.textContent = `Drei Siege in Folge – nächstes Spiel auf ${label}`;
+  b.textContent = tl('Drei Siege in Folge – nächstes Spiel auf {level}', { level: tl(label) });
   b.dataset.level = level;
   b.classList.remove('hidden');
 }
@@ -1844,8 +1881,8 @@ const TIPS = [
 export function showCoach(hint, onRun, onClose) {
   const box = $('coach');
   if (!hint) { box.classList.add('hidden'); return; }
-  box.innerHTML = `<div class="co-head">Tipp der KI</div><div class="co-text">${esc(hint.text)}</div>${hint.why ? `<div class="co-why">${esc(hint.why)}</div>` : ''}
-    <div class="co-acts">${hint.runnable ? '<button class="btn primary small" data-co-run>Ausführen</button>' : ''}<button class="btn ghost small" data-co-close>Schließen</button></div>`;
+  box.innerHTML = `<div class="co-head">${tl('Tipp der KI')}</div><div class="co-text">${esc(tl(hint.text))}</div>${hint.why ? `<div class="co-why">${esc(tl(hint.why))}</div>` : ''}
+    <div class="co-acts">${hint.runnable ? `<button class="btn primary small" data-co-run>${tl('Ausführen')}</button>` : ''}<button class="btn ghost small" data-co-close>${tl('Schließen')}</button></div>`;
   box.classList.remove('hidden');
   box.querySelector('[data-co-run]')?.addEventListener('click', onRun);
   box.querySelector('[data-co-close]').addEventListener('click', onClose);
@@ -1859,8 +1896,8 @@ export function setReplay(info) {
   const slider = $('rpSlider');
   slider.max = String(info.count - 1);
   slider.value = String(info.index);
-  $('rpLabel').textContent = `Runde ${info.round}${info.index === info.count - 1 ? ' (Ende)' : ''}`;
-  $('rpPlay').textContent = info.playing ? 'Anhalten' : info.index === info.count - 1 ? 'Von vorn abspielen' : 'Abspielen';
+  $('rpLabel').textContent = tl('Runde {n}', { n: info.round }) + (info.index === info.count - 1 ? tl(' (Ende)') : '');
+  $('rpPlay').textContent = tl(info.playing ? 'Anhalten' : info.index === info.count - 1 ? 'Von vorn abspielen' : 'Abspielen');
   bar.querySelectorAll('[data-rpspeed]').forEach(b => b.classList.toggle('active', Number(b.dataset.rpspeed) === info.speed));
 }
 
@@ -1877,18 +1914,18 @@ export function showDefeat(state, ctx, opts = {}) {
   const monuments = ((state.monumentsBuilt && state.monumentsBuilt[me]) || []).length;
   const best = Math.max(0, ...(state.history || []).map(h => h.scores[me] || 0));
   const done = [
-    `${state.round} ${state.round === 1 ? "Runde" : "Runden"} durchgehalten`,
-    `bis zu ${peak} ${peak === 1 ? 'Stadt' : 'Städte'}`,
-    kills ? `${kills} Gegner besiegt` : null,
-    b.techs ? `${b.techs} Technologien` : null,
-    b.ruins ? `${b.ruins} Ruinen erkundet` : null,
-    b.lighthouses ? `${b.lighthouses} Leuchttürme` : null,
-    monuments ? `${monuments} Monumente` : null,
-    best ? `Bestwert ${best} Punkte` : null
+    tl(state.round === 1 ? '{n} Runde durchgehalten' : '{n} Runden durchgehalten', { n: state.round }),
+    tl(peak === 1 ? 'bis zu {n} Stadt' : 'bis zu {n} Städte', { n: peak }),
+    kills ? tl('{n} Gegner besiegt', { n: kills }) : null,
+    b.techs ? tl(b.techs === 1 ? '{n} Technologie' : '{n} Technologien', { n: b.techs }) : null,
+    b.ruins ? tl(b.ruins === 1 ? '{n} Ruine erkundet' : '{n} Ruinen erkundet', { n: b.ruins }) : null,
+    b.lighthouses ? tl(b.lighthouses === 1 ? '{n} Leuchtturm' : '{n} Leuchttürme', { n: b.lighthouses }) : null,
+    monuments ? tl(monuments === 1 ? '{n} Monument' : '{n} Monumente', { n: monuments }) : null,
+    best ? tl('Bestwert {n} Punkte', { n: best }) : null
   ].filter(Boolean);
-  $('winner-title').textContent = 'Diesmal hat es nicht gereicht';
+  $('winner-title').textContent = tl('Diesmal hat es nicht gereicht');
   $('winner-text').innerHTML = `<div class="achieve">${done.map(d => `<span>${esc(d)}</span>`).join('')}</div>
-    <p class="tip"><b>Tipp:</b> ${esc(TIPS[(state.round + kills) % TIPS.length])}</p>`;
+    <p class="tip"><b>${tl('Tipp:')}</b> ${esc(tl(TIPS[(state.round + kills) % TIPS.length]))}</p>`;
   $('winner-stats').innerHTML = statsHtml(state, ctx || {});
   $('winnerEasier').classList.toggle('hidden', !opts.easier);
   $('winnerRetry').classList.toggle('hidden', !opts.retry);
@@ -1907,15 +1944,15 @@ function statsHtml(state, ctx) {
     const sc = state.finalScores ? state.finalScores[player] : b.score;
     return `<tr class="${player === me ? 'me' : ''}">
       <td class="num">${i + 1}.</td>
-      <td><span class="dot" style="background:${hex(playerColor(state, player))}"></span>${esc(playerLabel(state, player))}${player === me ? ' (du)' : ''}</td>
+      <td><span class="dot" style="background:${hex(playerColor(state, player))}"></span>${esc(playerLabel(state, player))}${player === me ? tl(' (du)') : ''}</td>
       <td class="num">${num(sc)}</td><td class="num">${b.cities}</td><td class="num">${b.pop}</td>
       <td class="num">${b.techs}</td><td class="num">${b.units}</td><td class="num">${b.ruins}</td><td class="num">${b.lighthouses}</td>
     </tr>`;
   }).join('');
   return `${chartSvg(state)}
     <div class="stats-scroll"><table class="stats-table">
-      <thead><tr><th class="num">#</th><th>Stamm</th><th class="num">Punkte</th><th class="num">Städte</th>
-      <th class="num">Bev.</th><th class="num">Techs</th><th class="num">Einh.</th><th class="num">Ruinen</th><th class="num">Leuchtt.</th></tr></thead>
+      <thead><tr><th class="num">#</th><th>${tl('Stamm')}</th><th class="num">${tl('Punkte')}</th><th class="num">${tl('Städte')}</th>
+      <th class="num">${tl('Bev.')}</th><th class="num">${tl('Techs')}</th><th class="num">${tl('Einh.')}</th><th class="num">${tl('Ruinen')}</th><th class="num">${tl('Leuchtt.')}</th></tr></thead>
       <tbody>${rows}</tbody></table></div>`;
 }
 
@@ -1938,17 +1975,17 @@ function chartSvg(state) {
     const pts = hist.map(h => `${x(h.round).toFixed(1)},${y(h.scores[p] || 0).toFixed(1)}`).join(' ');
     return `<polyline points="${pts}" fill="none" stroke="${hex(playerColor(state, p))}" stroke-width="2" stroke-linejoin="round"/>`;
   }).join('');
-  const axis = `<text x="${padL}" y="${H - 6}" font-size="10" style="fill:var(--muted)">Runde ${r0}</text>
-    <text x="${W - padR}" y="${H - 6}" font-size="10" style="fill:var(--muted)" text-anchor="end">Runde ${r1}</text>`;
-  return `<div class="chart-cap">Punkteverlauf</div>
-    <svg class="score-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Punkteverlauf aller Stämme">${grid}${lines}${axis}</svg>`;
+  const axis = `<text x="${padL}" y="${H - 6}" font-size="10" style="fill:var(--muted)">${tl('Runde {n}', { n: r0 })}</text>
+    <text x="${W - padR}" y="${H - 6}" font-size="10" style="fill:var(--muted)" text-anchor="end">${tl('Runde {n}', { n: r1 })}</text>`;
+  return `<div class="chart-cap">${tl('Punkteverlauf')}</div>
+    <svg class="score-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tl('Punkteverlauf aller Stämme')}">${grid}${lines}${axis}</svg>`;
 }
 
 // Menü einer laufenden Online-Partie: Aufgeben, freie Plätze und Abwesende.
 export function renderOnlineActions(acts) {
   const box = $('online-actions');
   if (!box) return;
-  box.innerHTML = acts.map((a, i) => `<button class="btn small${a.resign ? ' ghost' : ''}" data-online-act="${i}">${esc(a.label)}</button>`).join('');
+  box.innerHTML = acts.map((a, i) => `<button class="btn small${a.resign ? ' ghost' : ''}" data-online-act="${i}">${esc(tl(a.label))}</button>`).join('');
   box.classList.toggle('hidden', !acts.length);
   box.querySelectorAll('[data-online-act]').forEach(b => b.addEventListener('click', () => handlers.onOnlineAction?.(acts[+b.dataset.onlineAct])));
 }
@@ -1961,7 +1998,7 @@ export function setConnecting(on) {
   const btn = document.querySelector('#menu-overlay [data-mode="online"]');
   const sub = btn && btn.querySelector('.sub');
   if (sub) {
-    if (on) { if (!sub.dataset.text) sub.dataset.text = sub.textContent; sub.textContent = 'Verbinde …'; }
+    if (on) { if (!sub.dataset.text) sub.dataset.text = sub.textContent; sub.textContent = tl('Verbinde …'); }
     else if (sub.dataset.text) sub.textContent = sub.dataset.text;
   }
   if (btn) btn.setAttribute('aria-busy', on ? 'true' : 'false');
@@ -1975,22 +2012,22 @@ export function renderMyMatches(list) {
   if (!list || !list.length) { box.classList.add('hidden'); return; }
   const ago = iso => {
     const h = Math.floor((Date.now() - Date.parse(iso)) / 3600000);
-    return h < 1 ? 'gerade eben' : h < 48 ? `vor ${h} Std.` : `vor ${Math.floor(h / 24)} Tagen`;
+    return h < 1 ? tl('gerade eben') : h < 48 ? tl('vor {n} Std.', { n: h }) : tl('vor {n} Tagen', { n: Math.floor(h / 24) });
   };
-  const state = m => m.abandoned ? 'abgebrochen'
-    : m.winner ? (m.winner === m.me ? 'gewonnen' : 'verloren')
-    : m.waiting ? 'wartet auf Mitspieler'
-    : (m.ai || []).includes(m.me) ? 'KI spielt für dich'
-    : m.myTurn ? 'Du bist am Zug'
-    : `${m.turnName} ist dran`;
+  const state = m => m.abandoned ? tl('abgebrochen')
+    : m.winner ? tl(m.winner === m.me ? 'gewonnen' : 'verloren')
+    : m.waiting ? tl('wartet auf Mitspieler')
+    : (m.ai || []).includes(m.me) ? tl('KI spielt für dich')
+    : m.myTurn ? tl('Du bist am Zug')
+    : tl('{name} ist dran', { name: m.turnName });
   // Wer am Zug ist zuerst, dann laufende, dann beendete Partien.
   const rank = m => m.myTurn ? 0 : m.open ? 1 : 2;
   const rows = [...list].sort((a, b) => rank(a) - rank(b)).map(m =>
     `<button class="match-row${m.myTurn ? ' my-turn' : ''}" data-match="${esc(m.id)}">
-      <span class="match-what">Runde ${num(m.round)} · ${esc(ago(m.last_move_at))}</span>
+      <span class="match-what">${tl('Runde {n}', { n: num(m.round) })} · ${esc(ago(m.last_move_at))}</span>
       <span class="match-state">${esc(state(m))}</span>
     </button>`).join('');
-  box.innerHTML = `<h3 class="menu-h">Deine Online-Partien</h3><div class="my-matches-list">${rows}</div>`;
+  box.innerHTML = `<h3 class="menu-h">${tl('Deine Online-Partien')}</h3><div class="my-matches-list">${rows}</div>`;
   box.classList.remove('hidden');
   box.querySelectorAll('[data-match]').forEach(b => b.addEventListener('click', () => handlers.onOpenMatch?.(b.dataset.match)));
 }
@@ -1999,7 +2036,7 @@ export function setContinue(info) {
   const btn = $('continueBtn');
   if (!btn) return;
   if (!info) { btn.classList.add('hidden'); return; }
-  btn.textContent = `Weiterspielen (${info.label}, Runde ${info.round})`;
+  btn.textContent = tl('Weiterspielen ({mode}, Runde {n})', { mode: tl(info.label), n: info.round });
   btn.classList.remove('hidden');
 }
 
@@ -2008,13 +2045,11 @@ export function hideWinner() {
 }
 
 export function showConfirm(text, onYes, opts = {}) {
-  $('confirm-text').textContent = text;
+  $('confirm-text').textContent = tl(text);
   handlers._confirmYes = onYes;
   handlers._confirmNo = opts.onNo || null;
-  if (!$('confirmYes').dataset.label) $('confirmYes').dataset.label = $('confirmYes').textContent;
-  if (!$('confirmNo').dataset.label) $('confirmNo').dataset.label = $('confirmNo').textContent;
-  $('confirmYes').textContent = opts.yes || $('confirmYes').dataset.label;
-  $('confirmNo').textContent = opts.no || $('confirmNo').dataset.label;
+  $('confirmYes').textContent = tl(opts.yes || 'Ja');
+  $('confirmNo').textContent = tl(opts.no || 'Abbrechen');
   $('confirm-overlay').classList.remove('hidden');
 }
 
@@ -2088,7 +2123,7 @@ function bindDialogs() {
   }, true);
 }
 
-const fmtMp = n => String(n).replace('.', ',');
+const fmtMp = n => decimal(n);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Zahlen aus dem Spielstand (online von Mitspielern) nie als Text ins HTML.
 const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
@@ -2110,75 +2145,75 @@ export function showOverview(state, ctx) {
   const unlocked = (state.monumentsUnlocked && state.monumentsUnlocked[actAs]) || [];
   const others = playersOf(state).filter(p => p !== actAs && alive(state, p));
   const perk = tribeOf(state, actAs)?.perk;
-  const tabs = [['staedte', `Städte ${myCities.length}`], ['armee', `Armee ${myUnits.length}`], ['diplomatie', 'Diplomatie'], ['monumente', `Monumente ${built.length}/${Object.keys(MONUMENTS).length}`]];
+  const tabs = [['staedte', `${tl('Städte')} ${myCities.length}`], ['armee', `${tl('Armee')} ${myUnits.length}`], ['diplomatie', tl('Diplomatie')], ['monumente', `${tl('Monumente')} ${built.length}/${Object.keys(MONUMENTS).length}`]];
   if (!tabs.some(t => t[0] === overviewTab)) overviewTab = 'staedte';
 
   let body = '';
   if (overviewTab === 'staedte') {
     const threatened = new Set(ctx.myTurn ? threatenedCities(state, actAs).map(c => c.q + ',' + c.r) : []);
-    body = myCities.length ? `<table class="ov-table"><thead><tr><th>Stadt</th><th>Stufe</th><th class="num">Einkommen</th><th class="num">Felder</th><th>Jetzt</th></tr></thead><tbody>${myCities.map(c => {
+    body = myCities.length ? `<table class="ov-table"><thead><tr><th>${tl('Stadt')}</th><th>${tl('Stufe')}</th><th class="num">${tl('Einkommen')}</th><th class="num">${tl('Felder')}</th><th>${tl('Jetzt')}</th></tr></thead><tbody>${myCities.map(c => {
       const todo = [];
-      if (pendingLevel(c)) todo.push('<span class="ov-tag good">Belohnung wählen</span>');
-      if (threatened.has(c.q + ',' + c.r)) todo.push('<span class="ov-tag bad">bedroht</span>');
-      if (ctx.myTurn && UNIT_ORDER.some(t => !UNITS[t].reward && canTrain(state, c, t, actAs).ok)) todo.push('<span class="ov-tag">kann ausbilden</span>');
-      return `<tr data-city="${c.q},${c.r}" tabindex="0"><td><b>${c.isCapital ? 'Hauptstadt' : 'Stadt'}</b></td>
-        <td><span class="ov-hexes" aria-label="Stufe ${c.pop}">${Array.from({ length: MAX_POP }, (_, i) => `<span class="${i < c.pop ? 'on' : ''}"></span>`).join('')}</span></td>
+      if (pendingLevel(c)) todo.push(`<span class="ov-tag good">${tl('Belohnung wählen')}</span>`);
+      if (threatened.has(c.q + ',' + c.r)) todo.push(`<span class="ov-tag bad">${tl('bedroht')}</span>`);
+      if (ctx.myTurn && UNIT_ORDER.some(t => !UNITS[t].reward && canTrain(state, c, t, actAs).ok)) todo.push(`<span class="ov-tag">${tl('kann ausbilden')}</span>`);
+      return `<tr data-city="${c.q},${c.r}" tabindex="0"><td><b>${tl(c.isCapital ? 'Hauptstadt' : 'Stadt')}</b></td>
+        <td><span class="ov-hexes" aria-label="${tl('Stufe {n}', { n: c.pop })}">${Array.from({ length: MAX_POP }, (_, i) => `<span class="${i < c.pop ? 'on' : ''}"></span>`).join('')}</span></td>
         <td class="num ov-inc">+${cityIncome(state, c)}</td><td class="num">${cityTiles(state, c).length}</td><td>${todo.join(' ') || '<span class="ov-none">–</span>'}</td></tr>`;
-    }).join('')}</tbody></table>` : '<div class="hint">Du besitzt keine Städte.</div>';
+    }).join('')}</tbody></table>` : `<div class="hint">${tl('Du besitzt keine Städte.')}</div>`;
   } else if (overviewTab === 'armee') {
     const order = u => (unitStatus(u, actAs) === 'aktiv' ? 0 : 1);
-    body = myUnits.length ? `<table class="ov-table"><thead><tr><th>Einheit</th><th>Werte</th><th>Status</th></tr></thead><tbody>${myUnits.slice().sort((a, b) => order(a) - order(b)).map(u => {
+    body = myUnits.length ? `<table class="ov-table"><thead><tr><th>${tl('Einheit')}</th><th>${tl('Werte')}</th><th>${tl('Status')}</th></tr></thead><tbody>${myUnits.slice().sort((a, b) => order(a) - order(b)).map(u => {
       const def = UNITS[u.type];
       const st = unitStatus(u, actAs);
-      return `<tr data-unit="${esc(u.id)}" tabindex="0" class="${st === 'aktiv' ? '' : 'ov-dim'}"><td><b>${def.name}</b>${u.vet ? ' <span class="ov-tag good">Veteran</span>' : ''}</td>
+      return `<tr data-unit="${esc(u.id)}" tabindex="0" class="${st === 'aktiv' ? '' : 'ov-dim'}"><td><b>${def.name}</b>${u.vet ? ` <span class="ov-tag good">${tl('Veteran')}</span>` : ''}</td>
         <td><span class="ov-stats">${stat('heart', `${u.hp}/${hpCap(u)}`)}${stat('sword', fmtMp(attackOf(state, u)))}${stat('shield', defenseOf(state, u))}</span></td>
-        <td>${st === 'aktiv' ? '<span class="ov-tag">bereit</span>' : esc(st)}</td></tr>`;
-    }).join('')}</tbody></table>` : '<div class="hint">Du hast keine Einheiten.</div>';
+        <td>${st === 'aktiv' ? `<span class="ov-tag">${tl('bereit')}</span>` : esc(tl(st))}</td></tr>`;
+    }).join('')}</tbody></table>` : `<div class="hint">${tl('Du hast keine Einheiten.')}</div>`;
   } else if (overviewTab === 'diplomatie') {
     body = others.length ? others.map(p => {
       const met = hasMet(state, actAs, p);
       const peace = atPeace(state, actAs, p);
-      const name = met ? (tribeName(state, p) || NAMES[p]) : 'Unbekannter Stamm';
-      let status = !met ? 'noch nicht begegnet' : peace ? 'Frieden' : 'Krieg';
+      const name = met ? (tribeName(state, p) || NAMES[p]) : tl('Unbekannter Stamm');
+      let status = tl(!met ? 'noch nicht begegnet' : peace ? 'Frieden' : 'Krieg');
       const persona = met && state.persona && state.persona[p] && PERSONAS[state.persona[p]];
       if (persona) status = `${persona.name}, ${status}`;
-      if (pendingOffer(state, actAs, p)) status += ', Angebot gesendet';
+      if (pendingOffer(state, actAs, p)) status += ', ' + tl('Angebot gesendet');
       let action = '';
       if (met && ctx.myTurn && pendingOffer(state, p, actAs)) {
         // Eingehendes Angebot direkt hier beantworten.
-        status += ', bietet dir Frieden an';
-        action = `<button class="btn small" data-accept="${esc(p)}">Annehmen</button> <button class="btn ghost small" data-decline="${esc(p)}">Ablehnen</button>`;
+        status += ', ' + tl('bietet dir Frieden an');
+        action = `<button class="btn small" data-accept="${esc(p)}">${tl('Annehmen')}</button> <button class="btn ghost small" data-decline="${esc(p)}">${tl('Ablehnen')}</button>`;
       } else if (met && ctx.myTurn) {
-        if (peace) action = `<button class="btn ghost small" data-war="${esc(p)}">Krieg erklären</button>`;
+        if (peace) action = `<button class="btn ghost small" data-war="${esc(p)}">${tl('Krieg erklären')}</button>`;
         else {
           const chk = canOfferPeace(state, actAs, p);
-          action = `<button class="btn ghost small" data-peace="${esc(p)}" ${chk.ok ? '' : 'disabled'} title="${esc(chk.reason || 'Frieden anbieten')}">Frieden anbieten</button>`;
-          if (!chk.ok) status += `, ${chk.reason}`;
+          action = `<button class="btn ghost small" data-peace="${esc(p)}" ${chk.ok ? '' : 'disabled'} title="${esc(tl(chk.reason || 'Frieden anbieten'))}">${tl('Frieden anbieten')}</button>`;
+          if (!chk.ok) status += `, ${tl(chk.reason)}`;
         }
       }
       return `<div class="dip-row"><span><span class="dip-name"><span class="dot" style="background:${met ? hex(playerColor(state, p)) : 'var(--faint)'}"></span>${esc(name)}</span>
         <span class="dip-state ${peace ? 'peace' : ''}">${esc(status)}</span></span>${action}</div>`;
-    }).join('') : '<div class="hint">Keine anderen Stämme mehr im Spiel.</div>';
+    }).join('') : `<div class="hint">${tl('Keine anderen Stämme mehr im Spiel.')}</div>`;
   } else {
     body = `<div class="ov-mons">${Object.entries(MONUMENTS).map(([id, m]) => {
       const [have, need] = monumentProgress(state, actAs, id);
       const done = built.includes(id), ready = unlocked.includes(id) && !done;
-      const label = done ? 'errichtet' : ready ? 'bereit – über Ausbauen in einer Stadt errichten' : `${Math.min(have, need)} von ${need}: ${m.goal}`;
+      const label = done ? tl('errichtet') : ready ? tl('bereit – über Ausbauen in einer Stadt errichten') : tl('{have} von {need}: {goal}', { have: Math.min(have, need), need, goal: m.goal });
       return `<div class="ov-mon ${done ? 'done' : ready ? 'ready' : ''}"><b>${IMPROVEMENTS[id].name}</b>
         <span class="ov-bar"><span style="width:${done || ready ? 100 : Math.round(Math.min(1, have / need) * 100)}%"></span></span>
         <span class="ov-mon-sub">${esc(label)}</span></div>`;
-    }).join('')}</div><div class="hint">Jedes Monument bringt der Stadt +3 Bevölkerung und 200 Punkte.</div>`;
+    }).join('')}</div><div class="hint">${tl('Jedes Monument bringt der Stadt +3 Bevölkerung und 200 Punkte.')}</div>`;
   }
 
   menu.innerHTML = `
     <div class="ov-sum">
-      <div class="stat">Sterne<b>${num(state.stars[actAs])}</b></div>
-      <div class="stat">Einkommen<b>+${incomeFor(state, actAs)}</b></div>
-      <div class="stat">Runde<b>${num(state.round)}${state.turnLimit ? '/' + num(state.turnLimit) : ''}</b></div>
-      <div class="stat">Punkte<b>${score(state, actAs)}</b></div>
+      <div class="stat">${tl('Sterne')}<b>${num(state.stars[actAs])}</b></div>
+      <div class="stat">${tl('Einkommen')}<b>+${incomeFor(state, actAs)}</b></div>
+      <div class="stat">${tl('Runde')}<b>${num(state.round)}${state.turnLimit ? '/' + num(state.turnLimit) : ''}</b></div>
+      <div class="stat">${tl('Punkte')}<b>${score(state, actAs)}</b></div>
     </div>
     ${perk ? `<div class="hint ov-perk"><b>${esc(perk.name)}:</b> ${esc(perk.desc)}</div>` : ''}
-    ${ctx.hasReport ? '<button class="btn ghost small ov-report" data-report>Letzten Rundenbericht zeigen (B)</button>' : ''}
+    ${ctx.hasReport ? `<button class="btn ghost small ov-report" data-report>${tl('Letzten Rundenbericht zeigen (B)')}</button>` : ''}
     <div class="ov-tabs" role="tablist">${tabs.map(([id, label]) => `<button class="ov-tab${id === overviewTab ? ' active' : ''}" role="tab" aria-selected="${id === overviewTab}" data-ovtab="${id}">${label}</button>`).join('')}</div>
     <div class="ov-body">${body}</div>`;
   menu.querySelectorAll('[data-ovtab]').forEach(b => b.addEventListener('click', () => { overviewTab = b.dataset.ovtab; showOverview(state, ctx); }));

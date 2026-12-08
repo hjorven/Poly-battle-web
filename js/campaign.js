@@ -2,6 +2,7 @@
 // 1 Stern = Ziel erreicht, 2 bzw. 3 Sterne = schneller als die Vorgaben.
 
 import * as R from './rules.js';
+import { localize } from './i18n.js';
 
 const ME = 'player_1';
 const mine = st => st.cities.filter(c => c.owner === ME);
@@ -117,6 +118,9 @@ export const MISSIONS = [
     starHint: 'Sterne: keine Stadt verlieren, mindestens 2 Wachtürme'
   }
 ];
+
+// Anzeigetexte in der gewählten Sprache (i18n.js).
+localize(MISSIONS, ['title', 'story', 'goal', 'starHint']);
 
 // Mission für den Start vorbereiten: Start-Hauptstadt merken, Sonderregeln.
 export function prepareMission(state, m) {
