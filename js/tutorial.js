@@ -17,6 +17,7 @@
 import * as R from './rules.js';
 import { DIRS, hk, hexDistance, inBounds } from './hex.js';
 import { MAP_W, MAP_H } from './config.js';
+import { localize } from './i18n.js';
 
 const ME = 'player_1';
 
@@ -329,6 +330,10 @@ export const LESSONS = [
     ]
   }
 ];
+
+// Titel, Kurztext und Lernziele in der gewählten Sprache (i18n.js). Die Texte
+// der Schritte übersetzt ui.showTutor bei der Anzeige.
+localize(LESSONS, ['title', 'blurb', 'learn']);
 
 export function lessonById(id) {
   return LESSONS.find(l => l.id === id) || null;

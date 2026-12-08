@@ -14,6 +14,10 @@ import * as AP from './admin-panel.js';
 import * as L from './actionlog.js';
 import { checkName } from './names.js';
 import { NAMES, UNITS, TECHS, IMPROVEMENTS, CITY_REWARDS, AI_LEVELS, PERSONAS } from './config.js';
+// Übersetzen (i18n.js). Die meisten Meldungen laufen als deutscher Text über
+// ui.toast/ui.setStatus/ui.showConfirm und werden dort übersetzt; tl nur für
+// zusammengesetzte Texte.
+import { t as tl, getLang, applyI18n } from './i18n.js';
 
 const app = {
   mode: null,
@@ -80,7 +84,7 @@ function statusText() {
     if (!app.hasOpponent) return `Warte auf Mitspieler (${app.seated || 1}/${app.humanSeats || 2} da) – teile den Link (im Menü auf „Link zum Spiel kopieren“).`;
     if (myTurn()) return `Du bist am Zug (${needName(st, app.myRole)})`;
     if (R.isBot(st, st.turn)) return `KI zieht (${needName(st, st.turn)}) …`;
-    return `Gegner ist am Zug (${needName(st, st.turn)}${sinceText()})`;
+    return tl('Gegner ist am Zug ({name}{since})', { name: needName(st, st.turn), since: sinceText() });
   }
   if (app.mode === 'bot') return myTurn() ? 'Du bist am Zug' : 'Die KI denkt nach …';
   return `Am Zug: ${needName(st, st.turn)}`;
@@ -92,7 +96,7 @@ function sinceText() {
   if (!t) return '';
   const h = Math.floor((Date.now() - t) / 3600000);
   if (h < 1) return '';
-  return h < 48 ? `, seit ${h} Std.` : `, seit ${Math.floor(h / 24)} Tagen`;
+  return h < 48 ? tl(', seit {n} Std.', { n: h }) : tl(', seit {n} Tagen', { n: Math.floor(h / 24) });
 }
 
 function refresh() {
@@ -149,7 +153,8 @@ function showNews() {
   if (st.round <= 1 || !R.alive(st, p)) return;
   const name = pl => needName(st, pl);
   const ACC = { archer: 'Bogenschützen', giant: 'Riesen' };
-  const unitName = t => ACC[t] || UNITS[t].name;
+  // Deutsche Sonderformen nur auf Deutsch, sonst der normale Name.
+  const unitName = t => (getLang() === 'de' && ACC[t]) || UNITS[t].name;
   const mine = all.filter(e => e.victim === p);
   const sections = [];
 
@@ -168,9 +173,9 @@ function showNews() {
   }
   for (const [foe, f] of byFoe) {
     const parts = [];
-    if (f.lost.length) parts.push(`${f.lost.length === 1 ? 'eine Einheit' : f.lost.length + ' Einheiten'} besiegt (${f.lost.join(', ')})`);
-    if (f.conv.length) parts.push(`${f.conv.join(', ')} bekehrt`);
-    if (f.hits) parts.push(`${f.hits === 1 ? 'einmal' : f.hits + '-mal'} angegriffen (−${f.dmg} Leben)`);
+    if (f.lost.length) parts.push(tl(f.lost.length === 1 ? 'eine Einheit besiegt ({list})' : '{n} Einheiten besiegt ({list})', { n: f.lost.length, list: f.lost.join(', ') }));
+    if (f.conv.length) parts.push(tl('{list} bekehrt', { list: f.conv.join(', ') }));
+    if (f.hits) parts.push(tl(f.hits === 1 ? 'einmal angegriffen (−{dmg} Leben)' : '{n}-mal angegriffen (−{dmg} Leben)', { n: f.hits, dmg: f.dmg }));
     against.push({ tone: f.lost.length || f.conv.length ? 'bad' : 'warn', text: `${name(foe)}: ${parts.join(', ')}`, q: f.at[0], r: f.at[1] });
   }
   if (against.length) sections.push({ title: 'Gegen dich', lines: against });
@@ -181,7 +186,7 @@ function showNews() {
   for (const e of all.filter(e => e.victim !== p)) {
     if (e.kind === 'eliminated') world.push({ tone: 'info', text: `${name(e.victim)} wurde von ${name(e.by)} besiegt` });
     else if (e.kind === 'cityLost' && known.has(e.q + ',' + e.r)) {
-      world.push({ tone: 'info', text: `${name(e.by)} hat eine Stadt von ${e.victim ? name(e.victim) : 'neutral'} erobert`, q: e.q, r: e.r });
+      world.push({ tone: 'info', text: e.victim ? `${name(e.by)} hat eine Stadt von ${name(e.victim)} erobert` : `${name(e.by)} hat eine neutrale Stadt erobert`, q: e.q, r: e.r });
     } else if (e.kind === 'war' && e.victim) world.push({ tone: 'info', text: `${name(e.by)} hat ${name(e.victim)} den Krieg erklärt` });
   }
   if (world.length) sections.push({ title: 'In der Welt', lines: world.slice(0, 4) });
@@ -198,7 +203,7 @@ function showNews() {
   if (ready.length) status.push({ tone: 'good', text: `Monument bereit: ${IMPROVEMENTS[ready[0]].name}` });
   if (!against.length && !world.length && !status.length) return;
   app.lastReport = {
-    head: `Runde ${st.round} · +${R.incomeFor(st, p)} Sterne · Platz ${place} von ${rank.length}${rank[0] && rank[0].player !== p ? ` · vorn: ${name(rank[0].player)}` : ''}`,
+    head: tl('Runde {n} · +{inc} Sterne · Platz {place} von {count}', { n: st.round, inc: R.incomeFor(st, p), place, count: rank.length }) + (rank[0] && rank[0].player !== p ? ' · ' + tl('vorn: {name}', { name: name(rank[0].player) }) : ''),
     sections: status.length ? [...sections, { title: 'Bei dir', lines: status }] : sections
   };
   ui.showNews(app.lastReport);
@@ -330,7 +335,7 @@ function updateSelection() {
         const res = R.battleResults(st, u, foe);
         const range = Math.max(...[u.q - tq, u.r - tr, u.q - tq + u.r - tr].map(Math.abs));
         const back = res.damage >= foe.hp ? 0 : (R.rangeOf(st, foe) >= range && !UNITS[foe.type].abilities.includes('stiff') ? res.retaliation : 0);
-        hint = `Nochmal tippen zum Angreifen · ${res.damage >= foe.hp ? 'besiegt ' + UNITS[foe.type].name : res.damage + ' Schaden'}${back ? ' · Gegenschlag ' + back : ''}`;
+        hint = [tl('Nochmal tippen zum Angreifen'), res.damage >= foe.hp ? tl('besiegt {name}', { name: UNITS[foe.type].name }) : tl('{n} Schaden', { n: res.damage }), back ? tl('Gegenschlag {n}', { n: back }) : null].filter(Boolean).join(' · ');
         // Kampfvorschau als Schild am Ziel: beide Einheiten vorher und nachher.
         duel = { q: tq, r: tr, foe, damage: Math.min(res.damage, foe.hp), back };
       } else hint = 'Ziel gewählt – nochmal tippen zum Ziehen';
@@ -517,12 +522,12 @@ function profileCodeDialog() {
 
 function downloadProfileCode() {
   const name = P.loadProfile().name;
-  const text = `Poly Battle – Profil-Code${name ? ' von ' + name : ''}\n\n${net.profileCode()}\n\n` +
-    `Im Spiel unter Profil → Profil-Code eingeben, um Profil und Online-Partien auf einem anderen Gerät zu nutzen.\n` +
-    `Geheim halten: Wer den Code kennt, spielt als du.\n`;
+  const text = `Poly Battle – ${name ? tl('Profil-Code von {name}', { name }) : tl('Profil-Code')}\n\n${net.profileCode()}\n\n` +
+    tl('Im Spiel unter Profil → Profil-Code eingeben, um Profil und Online-Partien auf einem anderen Gerät zu nutzen.') + '\n' +
+    tl('Geheim halten: Wer den Code kennt, spielt als du.') + '\n';
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-  a.download = 'poly-battle-profil-code.txt';
+  a.download = getLang() === 'de' ? 'poly-battle-profil-code.txt' : 'poly-battle-profile-code.txt';
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -540,6 +545,7 @@ function renewProfileCode() {
 }
 
 async function showBoard(kind) {
+  app.boardKind = kind;
   const period = kind === 'daily' ? P.dateKey() : P.weekKey();
   // Schnell zwischen Tag und Woche gewechselt: nur die letzte Antwort zeigen.
   const ask = app.boardAsk = (app.boardAsk || 0) + 1;
@@ -1580,7 +1586,7 @@ function missionTick() {
   const s = K.missionStatus(st);
   if (!s) { ui.showMission(null); return; }
   const m = s.mission;
-  const par = m.par ? ` · 2 Sterne bis Runde ${m.par[0]}, 3 bis Runde ${m.par[1]}` : ' · ' + (m.starHint || 'Sterne für 3 bzw. 5 Städte am Ende');
+  const par = ' · ' + (m.par ? tl('2 Sterne bis Runde {a}, 3 bis Runde {b}', { a: m.par[0], b: m.par[1] }) : (m.starHint || tl('Sterne für 3 bzw. 5 Städte am Ende')));
   ui.showMission(`<b>${esc2(m.title)}</b>: ${esc2(m.goal)} (${Math.min(s.have, s.need)}/${s.need})${par}`, s.have / s.need);
   // Die letzte Eroberung beendet die Partie schon in den Regeln (checkWinner):
   // Dann zählt die Mission trotzdem, Überlebensmissionen gelten als geschafft.
@@ -1985,7 +1991,7 @@ function onlineActions() {
 function onOnlineAction(act) {
   const text = act.resign
     ? 'Wirklich aufgeben? Dein Stamm wird ab sofort von der KI gespielt, das lässt sich nicht rückgängig machen.'
-    : act.label + '? Das lässt sich nicht rückgängig machen.';
+    : tl('{action}? Das lässt sich nicht rückgängig machen.', { action: tl(act.label) });
   ui.showConfirm(text, () => handToAi(act.role), { yes: act.resign ? 'Aufgeben' : 'An die KI geben' });
 }
 
@@ -2038,10 +2044,10 @@ function notifyTurn() {
   // Im Hintergrund: Tab-Titel blinkt, dazu eine Mitteilung, wenn erlaubt.
   let on = false;
   clearInterval(app.titleBlink);
-  app.titleBlink = setInterval(() => { on = !on; document.title = on ? 'Du bist am Zug – Poly Battle' : BASE_TITLE; }, 1000);
+  app.titleBlink = setInterval(() => { on = !on; document.title = on ? tl('Du bist am Zug – Poly Battle') : BASE_TITLE; }, 1000);
   try {
     if (P.notifyEnabled() && 'Notification' in window && Notification.permission === 'granted') {
-      const n = new Notification('Poly Battle', { body: `Du bist am Zug (Runde ${app.state.round})`, tag: 'pb-turn' });
+      const n = new Notification('Poly Battle', { body: tl('Du bist am Zug (Runde {n})', { n: app.state.round }), tag: 'pb-turn' });
       n.onclick = () => { window.focus(); n.close(); };
     }
   } catch (e) { /* manche Browser erlauben Mitteilungen nur für installierte Web-Apps */ }
@@ -2055,7 +2061,7 @@ async function copyLink() {
     await navigator.clipboard.writeText(location.href);
     ui.toast('Link kopiert!', 'good');
   } catch (e) {
-    prompt('Link zum Teilen:', location.href);
+    prompt(tl('Link zum Teilen:'), location.href);
   }
 }
 
@@ -2075,6 +2081,9 @@ function storageWorks() {
 
 function boot() {
   window.pbBooted = true;
+  // Feste Texte in index.html in der gewählten Sprache (Standard: Englisch).
+  document.documentElement.lang = getLang();
+  applyI18n();
   registerOffline();
   if (!storageWorks()) document.getElementById('storage-warn')?.classList.remove('hidden');
   const canvas = document.getElementById('gameCanvas');
@@ -2205,11 +2214,13 @@ function boot() {
       if (!st) return;
       const me = app.mode === 'online' ? app.myRole : app.mode === 'bot' ? 'player_1' : null;
       const won = st.winner && st.winner === me;
-      const headline = me ? (won ? 'Sieg!' : 'Besiegt') : `${needName(st, st.winner)} gewinnt`;
+      const headline = me ? tl(won ? 'Sieg!' : 'Besiegt') : tl('{name} gewinnt', { name: needName(st, st.winner) });
       const pts = me ? (st.finalScores && st.finalScores[me] != null ? st.finalScores[me] : R.score(st, me)) : null;
+      const day = st.daily ? (getLang() === 'de' ? st.daily.split('-').reverse().join('.') : st.daily) : '';
       const text = me
-        ? (won ? `Ich habe Poly Battle als ${needName(st, me)} in Runde ${st.round} gewonnen` : `Ich habe als ${needName(st, me)} ${st.round} Runden in Poly Battle durchgehalten`) + ` – ${pts} Punkte${st.daily ? ` in der Tagesherausforderung ${st.daily.split('-').reverse().join('.')}` : ''}. Schaffst du mehr?`
-        : `${needName(st, st.winner)} hat Poly Battle in Runde ${st.round} gewonnen.`;
+        ? tl(won ? 'Ich habe Poly Battle als {name} in Runde {n} gewonnen' : 'Ich habe als {name} {n} Runden in Poly Battle durchgehalten', { name: needName(st, me), n: st.round }) +
+          ' – ' + (st.daily ? tl('{pts} Punkte in der Tagesherausforderung {day}', { pts, day }) : tl('{n} Punkte', { n: pts })) + '. ' + tl('Schaffst du mehr?')
+        : tl('{name} hat Poly Battle in Runde {n} gewonnen.', { name: needName(st, st.winner), n: st.round });
       let photo = null;
       try { photo = render.snapshotMap(st, 2160, 1240); } catch (e) { photo = null; }
       // Danach wieder die normale Sicht (mit Nebel, außer in der Kartenansicht).
@@ -2243,6 +2254,7 @@ function boot() {
     onContinue: continueGame,
     onMode: mode => mode === 'online' ? startOnline() : mode === 'tutorial' ? ui.showLearn(T.LESSONS, T.doneLessons()) : mode === 'daily' ? startDaily() : mode === 'weekly' ? startWeekly() : mode.startsWith('mission:') ? startMission(mode.slice(8)) : startLocal(mode),
     onTutor,
+    onLanguage,
     onLesson: startLesson,
     onOnlineAction,
     onOpenMatch: openMatch
@@ -2291,6 +2303,20 @@ function boot() {
   window.addEventListener('online', retryScores);
 
   window.__pb = { app, notifyTurn, project: render.project, R, botStep, sync: () => { render.syncBoard(app.state, viewer()); refresh(); }, cam: render.debugCamera, tutor: () => tutor.last };
+}
+
+// Sprache gewechselt (Menü): alles Gezeichnete neu aufbauen.
+function onLanguage() {
+  ui.setSoundIcon(isMuted());
+  if (!document.getElementById('menu-overlay').classList.contains('hidden')) {
+    showMenu();
+    if (document.querySelector('[data-mtab="board"].active')) showBoard(app.boardKind || 'daily');
+  }
+  if (!app.state) { ui.setStatus(statusText()); return; }
+  refresh();
+  showReplay();
+  if (ui.isTechOpen()) ui.openTech(app.state, ctx(), true);
+  if (ui.isOverviewOpen()) ui.showOverview(app.state, overviewCtx());
 }
 
 // Offline spielen: der Service Worker hält die Dateien des Spiels vor.

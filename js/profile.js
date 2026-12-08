@@ -2,6 +2,7 @@
 // und die Tagesherausforderung. Liegt nur im Browser (localStorage).
 
 import { TRIBE_POOL, MAP_TYPES, TECHS, WEEKLY_RULES } from './config.js';
+import { localize, t as tr } from './i18n.js';
 
 const KEY = 'pb_profile_v1';
 
@@ -103,7 +104,7 @@ const TITLES = [[1, 'Häuptling'], [3, 'Fürst'], [5, 'König'], [8, 'Kaiser'], 
 export function titleOf(level) {
   let t = TITLES[0][1];
   for (const [min, name] of TITLES) if (level >= min) t = name;
-  return t;
+  return tr(t);
 }
 
 // Fortschritt innerhalb der aktuellen Stufe (0–1).
@@ -140,6 +141,8 @@ export const ACHIEVEMENTS = {
   selfmade: { name: 'Aus eigener Kraft', desc: 'Gewinne auf Schwer, ohne einen Tipp zu benutzen.', check: r => r.won && r.vsAi && r.aiLevel === 'hard' && !r.coached }
 };
 
+localize(ACHIEVEMENTS, ['name', 'desc']);
+
 // --- Kosmetik -------------------------------------------------------------------
 // Freigeschaltet über Stufe oder Erfolg; im Spiel für eigene Städte/Einheiten.
 
@@ -173,6 +176,9 @@ export const COSMETICS = {
   }
 };
 
+localize(COSMETICS, ['label']);
+for (const c of Object.values(COSMETICS)) localize(c.items, ['name']);
+
 export function cosmeticUnlocked(profile, cat, id) {
   const item = COSMETICS[cat] && COSMETICS[cat].items[id];
   if (!item) return false;
@@ -186,8 +192,8 @@ export function cosmeticUnlocked(profile, cat, id) {
 export function cosmeticHint(cat, id) {
   const need = COSMETICS[cat].items[id].need;
   if (!need) return '';
-  if (need.level) return `ab Stufe ${need.level}`;
-  return `Erfolg „${ACHIEVEMENTS[need.ach].name}“`;
+  if (need.level) return tr('ab Stufe {n}', { n: need.level });
+  return tr('Erfolg „{name}“', { name: ACHIEVEMENTS[need.ach].name });
 }
 
 // Gewähltes Aussehen, nur freigeschaltete Teile.
