@@ -21,7 +21,7 @@ EXCLUDE = {
 }
 
 # Files to always include at root level
-ROOT_FILES = {"index.html", "datenschutz.html", "sw.js", "manifest.webmanifest"}
+ROOT_FILES = {"index.html", "datenschutz.html", "sw.js", "manifest.webmanifest", "_headers"}
 
 # URLs to adjust for custom domain
 URL_BASE_REPLACEMENTS = [

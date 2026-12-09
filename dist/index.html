@@ -29,17 +29,17 @@
     };
     try { window.pbView(localStorage.getItem('pb_view') || 'auto'); } catch (e) { window.pbView('auto'); }
   </script>
-  <link rel="stylesheet" href="">
+  <link rel="stylesheet" href="css/style.css">
   <!-- Als App auf dem Home-Bildschirm: eigenes Symbol, ohne Browserleiste. -->
-  <link rel="manifest" href="">
-  <link rel="apple-touch-icon" href="">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Poly Battle">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111813" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,6 89,28 89,72 50,94 11,72 11,28' fill='%2318181b'/></svg>">
   <script type="importmap">
     {
       "imports": {
@@ -50,7 +50,7 @@
   </script>
   <!-- Three.js 0.160.0 und supabase-js 2.45.4 liegen im Repository (vendor/):
        das Spiel startet auch, wenn ein CDN gesperrt ist oder ausfällt. -->
-  <script src="" defer></script>
+  <script src="vendor/supabase/supabase.js" defer></script>
 </head>
 <body>
 
@@ -114,7 +114,7 @@
         <div class="menu-brand">
           <h1 class="wordmark">Poly Battle</h1>
           <p class="tagline">Rundenbasierte Eroberung im Stil von Battle of Polytopia</p>
-          <p class="menu-legal"><a href="" target="_blank" rel="noopener">Datenschutz und Namen melden</a></p>
+          <p class="menu-legal"><a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz und Namen melden</a></p>
         </div>
         <div id="profile-card"></div>
       </div>
@@ -438,7 +438,7 @@
     </div>
   </div>
 
-  <script type="module" src=""></script>
+  <script type="module" src="js/main.js"></script>
   <script>
     // Lädt das Spiel nicht (Skript blockiert, Browser zu alt), statt einer
     // toten Seite sagen, was los ist. main.js setzt pbBooted beim Start.
