@@ -1,6 +1,10 @@
 {
   "name": "jorven-poly-battle",
   "compatibility_date": "2026-12-02",
+  // Cloudflare baut vor jedem Deploy neu: dist/ entsteht aus den Quelldateien
+  "build": {
+    "command": "python3 build-dist.py"
+  },
   "assets": {
     "directory": "./dist"
   },
@@ -9,5 +13,10 @@
       "pattern": "poly.jorven.de",
       "custom_domain": true
     }
-  ]
+  ],
+  // Nur poly.jorven.de, keine *.workers.dev-Adresse und keine Vorschau-URLs
+  "workers_dev": false,
+  "preview_urls": false,
+  // Ohne diesen Block scheitern die Branch-Vorschau-Builds ("wrangler preview")
+  "previews": {}
 }
