@@ -1,8 +1,9 @@
+// @ts-check
 // Vor dem ersten Zeichnen (klassisches Skript, synchron im <head>): Darstellung
 // und Handy-Ansicht setzen, damit nichts aufblitzt. Eigene Datei statt
 // Inline-Skript, damit die Content-Security-Policy ohne 'unsafe-inline' auskommt.
 // Darstellung vor dem ersten Zeichnen setzen (kein Aufblitzen): System, Hell oder Dunkel.
-try { var t = localStorage.getItem('pb_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+try { var t = localStorage.getItem('pb_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { /* ohne Browserspeicher: Systemeinstellung */ }
 // Handy-Ansicht: entscheidet das Gerät, nicht die Fensterbreite oder Drehung. So bleiben
 // PC (auch im schmalen Fenster) und Tablet unverändert, ein Handy quer bleibt Handy.
 // Erkennung: Handy-Browser laut Kennung oder Touch-Gerät mit kurzer Bildschirmseite unter 600 px.

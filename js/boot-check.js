@@ -1,3 +1,4 @@
+// @ts-check
 // Hinweis, falls das Spiel nicht startet (Skript blockiert, Browser zu alt).
 // Eigene Datei statt Inline-Skript (Content-Security-Policy ohne 'unsafe-inline').
 // Lädt das Spiel nicht (Skript blockiert, Browser zu alt), statt einer
