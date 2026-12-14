@@ -6,7 +6,7 @@ import { toWorld, forEachHex, hk } from './hex.js';
 import { cityTiles, playerColor, tribeName, ranking, scoreBreakdown } from './rules.js';
 
 const W = 1080, H = 1350;
-const GAME_URL = 'hjorven.github.io/Poly-battle-web';
+const GAME_URL = 'poly.jorven.de';
 const css = c => '#' + c.toString(16).padStart(6, '0');
 const nameOf = (state, p) => tribeName(state, p) || NAMES[p];
 
