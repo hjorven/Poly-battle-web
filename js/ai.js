@@ -1,3 +1,4 @@
+// @ts-check
 import * as R from './rules.js';
 import { UNITS, IMPROVEMENTS, TECHS, BRIDGE, ROAD, MAP_W, MAP_H, VISION } from './config.js';
 import { hexDistance, hk, forEachHex, neighbors as hexNeighbors } from './hex.js';
@@ -899,23 +900,8 @@ export function botStep(state, player) {
   return planStep(knownState(state, player), player);
 }
 
-function planStep(state, player) {
-  stepCtx = { state };
-  const mine = state.units.filter(u => u.owner === player);
-  const easy = state.aiLevel === 'easy' && R.isBot(state, player);
-
-  const reward = rewardStep(state, player);
-  if (reward) return reward;
-
-  // Krieg und Frieden nur für KI-Stämme: Der Tipp für Menschen (gleiche
-  // Planung) soll auch im Frieden Züge vorschlagen statt einer Kriegserklärung.
-  if (R.isBot(state, player)) {
-    const war = warStep(state, player);
-    if (war) return war;
-    const peace = peaceStep(state, player);
-    if (peace) return peace;
-  }
-
+// Bester Angriff (Waldläufer ziehen vorher in Deckung), sonst null.
+function attackStep(state, player, mine, easy) {
   let bestAttack = null;
   for (const u of mine) {
     if (u.acted) continue;
@@ -946,13 +932,10 @@ function planStep(state, player) {
     if (cover) return cover;
     return bestAttack;
   }
+  return null;
+}
 
-  const defend = defendStep(state, player);
-  if (defend) return defend;
-
-  const settle = settleStep(state, player);
-  if (settle) return settle;
-
+function upgradeStep(state, player, mine) {
   // Aufrüsten, wenn genug Sterne übrig sind (Einheit steht noch im eigenen Gebiet).
   // Reiter nur zum Ritter, solange die Reiterei unter ihrem Anteil bleibt.
   for (const u of mine) {
@@ -961,18 +944,11 @@ function planStep(state, player) {
       return { kind: 'upgrade', unit: u };
     }
   }
+  return null;
+}
 
-  const spyTrain = spyTrainStep(state, player);
-  if (spyTrain) return spyTrain;
-  const balloonTrain = balloonTrainStep(state, player);
-  if (balloonTrain) return balloonTrain;
-
-  // Händler und Baumeister investieren jede zweite Runde zuerst in Gebäude.
-  const persona = R.personaOf(state, player);
-  if ((persona === 'builder' || persona === 'merchant') && state.round % 2 === 0) {
-    const early = bestBuilding(state, player);
-    if (early) return early;
-  }
+// Einheiten ausbilden: Sondereinheiten nach Lage, dann Wunschliste und Flotte.
+function trainStep(state, player, mine, persona) {
   const targets = targetCities(state, player);
   const unlocked = R.unlockedUnits(state, player);
   const order = [
@@ -1040,21 +1016,11 @@ function planStep(state, player) {
       if (fleet < cap && R.canTrain(state, c, naval, player).ok) return { kind: 'train', city: c, type: naval };
     }
   }
+  return null;
+}
 
-  for (const u of mine) {
-    if (u.mp <= 0) continue;
-    const r = ruinStep(state, u);
-    if (r) return r;
-  }
-  for (const u of mine) {
-    if (u.acted) continue;
-    const c = campStep(state, u);
-    if (c) return c;
-  }
-
-  const bridge = bridgeStep(state, player);
-  if (bridge) return bridge;
-
+// Einheiten bewegen (Bannerträger zuletzt).
+function moveStep(state, player, mine) {
   for (const u of mine) {
     if (u.acted && u.mp <= 0) continue;
     // Bannerträger ziehen zuletzt, wenn die Kämpfer schon stehen.
@@ -1094,17 +1060,22 @@ function planStep(state, player) {
     const mv = bannerMove(state, u);
     if (mv) return { kind: 'move', unit: u, q: mv.q, r: mv.r };
   }
+  return null;
+}
 
+// Städte wachsen lassen, wenn genug Sterne übrig sind.
+function growStep(state, player) {
   for (const c of R.citiesFor(state, player)) {
-    const cost = R.popCost(c, state);
+    const cost = R.popCost(c);
     if (c.pop < 5 && state.stars[player] >= cost + 3 && R.canBuyPop(state, c, player).ok) {
       return { kind: 'buyPop', city: c };
     }
   }
+  return null;
+}
 
-  const build = bestBuilding(state, player);
-  if (build) return build;
-
+// Forschen in fester Reihenfolge (Küste und Persönlichkeit verschieben sie).
+function researchStep(state, player, persona, easy) {
   const techOrder = [
     'organization', 'hunting', 'archery', 'farming', 'riding', 'roads',
     'climbing', 'mining', 'shields', 'forestry', 'mathematics', 'meditation',
@@ -1130,6 +1101,77 @@ function planStep(state, player) {
       return { kind: 'research', tech: t };
     }
   }
+  return null;
+}
+
+function planStep(state, player) {
+  stepCtx = { state };
+  const mine = state.units.filter(u => u.owner === player);
+  const easy = state.aiLevel === 'easy' && R.isBot(state, player);
+
+  const reward = rewardStep(state, player);
+  if (reward) return reward;
+
+  // Krieg und Frieden nur für KI-Stämme: Der Tipp für Menschen (gleiche
+  // Planung) soll auch im Frieden Züge vorschlagen statt einer Kriegserklärung.
+  if (R.isBot(state, player)) {
+    const war = warStep(state, player);
+    if (war) return war;
+    const peace = peaceStep(state, player);
+    if (peace) return peace;
+  }
+
+  const attack = attackStep(state, player, mine, easy);
+  if (attack) return attack;
+
+  const defend = defendStep(state, player);
+  if (defend) return defend;
+
+  const settle = settleStep(state, player);
+  if (settle) return settle;
+
+  const upgrade = upgradeStep(state, player, mine);
+  if (upgrade) return upgrade;
+
+  const spyTrain = spyTrainStep(state, player);
+  if (spyTrain) return spyTrain;
+  const balloonTrain = balloonTrainStep(state, player);
+  if (balloonTrain) return balloonTrain;
+
+  // Händler und Baumeister investieren jede zweite Runde zuerst in Gebäude.
+  const persona = R.personaOf(state, player);
+  if ((persona === 'builder' || persona === 'merchant') && state.round % 2 === 0) {
+    const early = bestBuilding(state, player);
+    if (early) return early;
+  }
+  const train = trainStep(state, player, mine, persona);
+  if (train) return train;
+
+  for (const u of mine) {
+    if (u.mp <= 0) continue;
+    const r = ruinStep(state, u);
+    if (r) return r;
+  }
+  for (const u of mine) {
+    if (u.acted) continue;
+    const c = campStep(state, u);
+    if (c) return c;
+  }
+
+  const bridge = bridgeStep(state, player);
+  if (bridge) return bridge;
+
+  const move = moveStep(state, player, mine);
+  if (move) return move;
+
+  const grow = growStep(state, player);
+  if (grow) return grow;
+
+  const build = bestBuilding(state, player);
+  if (build) return build;
+
+  const research = researchStep(state, player, persona, easy);
+  if (research) return research;
 
   const road = roadStep(state, player);
   if (road) return road;

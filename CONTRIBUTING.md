@@ -25,7 +25,7 @@ npm run serve   # http://localhost:8080
 npm test
 ```
 
-There is no build step; `npm install` only fetches Playwright for the browser tests. Code changes are visible after reloading the page.
+There is no build step; `npm install` only fetches the dev tools (Playwright for the browser tests, ESLint, TypeScript). `npm run lint` and `npm run typecheck` check the code; the type check uses JSDoc comments and `// @ts-check` at the top of a file, the game state types are in `types/state.js`. `js/ui.js` is not type-checked yet. Code changes are visible after reloading the page.
 
 `main` is deployed to [poly.jorven.de](https://poly.jorven.de/) automatically on every push, so nothing goes to `main` without a pull request. The deploy build only runs `build-dist.py`, which copies the public files to `dist/`. If you add a new top-level file or folder the game needs, add it to `build-dist.py` as well, and new game files to the `CORE` list in `sw.js`.
 

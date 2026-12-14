@@ -1,12 +1,12 @@
 import {
   UNITS, UNIT_ORDER, TECHS, NAMES, MAX_POP,
   TRIBES, TRIBE_POOL, ABILITY_INFO, TERRAIN, RESOURCES, IMPROVEMENTS, STARS_OPTIONS, MONUMENTS, ROAD, PERSONAS,
-  CITY_REWARDS, GAME_MODES, BRIDGE, MAP_SIZES, MAP_TYPES
+  CITY_REWARDS, GAME_MODES, MAP_SIZES, MAP_TYPES
 } from './config.js';
 import {
-  cityIncome, techCost, tribeName, playerColor, maxHp, maxMove, attackOf, popCost, monumentReady, canBuildRoad, roadAt,
-  terrainAt, defenceBonus, attackPreview, canImprove, resourceAt, improvementAt, cityTiles, canBuyPop,
-  canAttackNow, canFound, canTrain, pendingLevel, rewardOptions, canChooseReward, score, scoreBreakdown, ranking,
+  cityIncome, techCost, tribeName, playerColor, maxMove, attackOf, popCost, monumentReady, canBuildRoad, roadAt,
+  terrainAt, defenceBonus, canImprove, resourceAt, improvementAt, cityTiles, canBuyPop,
+  canFound, canTrain, pendingLevel, rewardOptions, canChooseReward, score, scoreBreakdown, ranking,
   bridgeOptions, canBuildBridge, destroyableBridges, disbandRefund, unitOptions, cityView, canRegenerate,
   hpCap, unitCost, tribeOf, cityAt, unitAt, cityPorts, improvementIncome, tradeOption, hireOption, incomeFor, tileYield, improvePreview, monumentProgress, threatenedCities, loadOptions, unloadOptions, upgradeOption, improvementCost, defenseOf, players as playersOf, alive, atPeace, hasMet, canOfferPeace, pendingOffer
 } from './rules.js';
@@ -990,9 +990,6 @@ export function showCityPanel(state, city, ctx) {
   const occupied = state.units.some(u => u.q === city.q && u.r === city.r);
 
   const tiles = cityTiles(state, city);
-  const built = tiles.filter(([q, r]) => improvementAt(state, q, r)).length;
-  const res = tiles.filter(([q, r]) => resourceAt(state, q, r)).length;
-
   // Wie bei Mini Metro: Infos als Schild an der Stadt, Werkzeuge als Reihe unten.
   const name = city.isCapital ? 'Hauptstadt' : 'Stadt';
   const rewards = Object.entries(city.rewards || {}).sort((a, b) => a[0] - b[0]).map(([, id]) => CITY_REWARDS[id].name);
@@ -1009,7 +1006,7 @@ export function showCityPanel(state, city, ctx) {
     const can = buildOptionsCount(state, city, ctx);
     tiles2.push(`<button class="btn tool-tile tt-main" data-build-open><b>Ausbauen</b><span class="tt-foot"><span class="tt-why">${can ? `${can} ${can === 1 ? 'Möglichkeit' : 'Möglichkeiten'}` : 'Gebiet ansehen'}</span></span></button>`);
     const popReason = popReasonFor(state, city, ctx);
-    tiles2.push(`<button class="btn tool-tile" data-buypop ${popReason ? 'disabled' : ''} title="${popReason || 'Mehr Sterne pro Runde, neue Stufe mit Belohnung'}"><b>Bevölkerung +1</b><span class="tt-foot">${popReason ? `<span class="tt-why">${popReason}</span>` : `<span class="tt-cost">${popCost(city, state)}</span>`}</span></button>`);
+    tiles2.push(`<button class="btn tool-tile" data-buypop ${popReason ? 'disabled' : ''} title="${popReason || 'Mehr Sterne pro Runde, neue Stufe mit Belohnung'}"><b>Bevölkerung +1</b><span class="tt-foot">${popReason ? `<span class="tt-why">${popReason}</span>` : `<span class="tt-cost">${popCost(city)}</span>`}</span></button>`);
     tiles2.push('<span class="tb-sep" aria-hidden="true"></span>');
     const unlocked = UNIT_ORDER.filter(t => !UNITS[t].reward && (!UNITS[t].tech || state.techs[city.owner].includes(UNITS[t].tech)));
     for (const t of unlocked) {
@@ -1076,7 +1073,7 @@ function showRememberedCity(state, view) {
 }
 
 // Auswahl-Dialog für die Belohnung einer aufgestiegenen Stadt.
-export function showReward(state, city, ctx) {
+export function showReward(state, city, _ctx) {
   const lvl = pendingLevel(city);
   if (!lvl) return false;
   $('reward-title').textContent = `${city.isCapital ? 'Hauptstadt' : 'Stadt'} erreicht Stufe ${lvl}`;

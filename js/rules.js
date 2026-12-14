@@ -1,13 +1,19 @@
+// @ts-check
 import {
   MAP_W, MAP_H, MAX_POP, START_STARS, BASE_CITY_POP,
   TERRAIN, UNITS, TECHS, UNIT_ORDER, COLORS, VISION, ACCELERATOR,
   DEF_BONUS, researchCost, TRIBES, TRIBE_POOL, tribeColor, hasAbility,
-  RESOURCES, IMPROVEMENTS, CITY_REWARDS, REWARD_CHOICES, RUIN_REWARDS, RUIN_STARS,
+  RESOURCES, IMPROVEMENTS, REWARD_CHOICES, RUIN_REWARDS, RUIN_STARS,
   AI_LEVELS, SCORE, BRIDGE, DISBAND_REFUND, setMapSize, MAP_SIZES, MAP_TYPES,
   PERK_DISCOUNT, VETERAN_KILLS, VETERAN_HP, LIGHTHOUSE, TECH_BONUS, MONUMENTS, MONUMENT_POP, ROAD, BOUNTY, UPGRADES, PERSONAS,
   LANDSCAPE, BANNER_ATK, RANGER_FOREST_ATK, MERC, own
 } from './config.js';
 import { hk, inBounds, neighbors, hexDistance, forEachHex, DIRS } from './hex.js';
+
+/** @typedef {import('../types/state.js').GameState} GameState */
+/** @typedef {import('../types/state.js').Unit} Unit */
+/** @typedef {import('../types/state.js').City} City */
+/** @typedef {import('../types/state.js').PlayerId} PlayerId */
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -220,18 +226,22 @@ export function playerColor(state, player) {
   return COLORS[player] ?? COLORS.neutral;
 }
 
+/** @param {GameState} state @param {PlayerId} player @returns {boolean} */
 export function alive(state, player) {
   return state.cities.some(c => c.owner === player);
 }
 
+/** @param {GameState} state @param {number} q @param {number} r @returns {string} */
 export function terrainAt(state, q, r) {
   return state.terrain[idx(q, r)];
 }
 
+/** @param {GameState} state @param {number} q @param {number} r @returns {Unit | undefined} */
 export function unitAt(state, q, r) {
   return state.units.find(u => u.q === q && u.r === r) || null;
 }
 
+/** @param {GameState} state @param {number} q @param {number} r @returns {City | undefined} */
 export function cityAt(state, q, r) {
   return state.cities.find(c => c.q === q && c.r === r) || null;
 }
@@ -398,6 +408,7 @@ export function incomeFor(state, player) {
   return s;
 }
 
+/** @param {GameState} state @param {PlayerId} player @returns {boolean} */
 export function isBot(state, player) {
   return !!state.ai && state.ai.includes(player);
 }
@@ -787,6 +798,7 @@ export function startTurn(state) {
   updateExplored(state, p);
 }
 
+/** @param {GameState} state */
 export function endTurn(state) {
   if (state.winner) return;
   const list = players(state);
@@ -1003,6 +1015,7 @@ export function takeNews(state, player) {
   return takeReport(state, player).filter(e => e.victim === player);
 }
 
+/** @param {GameState} state @param {Unit} attacker @param {Unit} defender */
 export function attack(state, attacker, defender) {
   const events = [];
   // Regelprüfung auch hier, damit KI, Online-Gegner oder Konsole keine
@@ -1121,6 +1134,7 @@ function addKill(u) {
 
 const isCoord = (q, r) => Number.isInteger(q) && Number.isInteger(r);
 
+/** @param {GameState} state @param {Unit} unit @param {number} q @param {number} r */
 export function moveUnit(state, unit, q, r) {
   if (!isCoord(q, r)) return { ok: false };
   const reach = reachableMap(state, unit);
@@ -1165,6 +1179,7 @@ export function moveUnit(state, unit, q, r) {
   return { ok: true, events };
 }
 
+/** @param {GameState} state */
 export function checkWinner(state) {
   const list = players(state);
   const aliveList = list.filter(p => alive(state, p));
@@ -1294,14 +1309,14 @@ export function canBuyPop(state, city, player) {
   // die eigene Garnison darf in der Stadt stehen bleiben.
   const occupant = unitAt(state, city.q, city.r);
   if (occupant && occupant.owner !== player) return { ok: false, reason: 'Stadt belagert' };
-  if (state.stars[player] < popCost(city, state)) return { ok: false, reason: 'Zu wenig Sterne' };
+  if (state.stars[player] < popCost(city)) return { ok: false, reason: 'Zu wenig Sterne' };
   return { ok: true };
 }
 
 export function buyPop(state, city, player) {
   const chk = canBuyPop(state, city, player);
   if (!chk.ok) return chk;
-  state.stars[player] -= popCost(city, state);
+  state.stars[player] -= popCost(city);
   growCity(state, city, 1);
   return { ok: true };
 }
@@ -1857,6 +1872,7 @@ function diamondAngle(x, y) {
   return x < 0 ? -2 - y / (-x - y) : -1 + x / (x - y);
 }
 
+/** @returns {GameState} */
 export function createGame(seed = Date.now(), playerCount = 4, opts = null) {
   const o = opts && typeof opts === 'object' ? opts : { tribe: opts };
   const tribe = o.tribe;
@@ -2097,6 +2113,7 @@ export function chooseReward(state, city, id, player) {
   if (!chk.ok) return chk;
   const lvl = city.pending.shift();
   city.rewards[lvl] = id;
+  /** @type {Array<Object>} */
   const events = [{ kind: 'reward', city, reward: id, level: lvl }];
   if (id === 'resources') state.stars[player] += 5;
   else if (id === 'explorer') revealAround(state, player, city.q, city.r, 4);

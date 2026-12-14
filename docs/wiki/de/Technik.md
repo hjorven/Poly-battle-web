@@ -7,8 +7,10 @@ Poly Battle ist reines HTML, CSS und JavaScript (ES-Module) ohne Build-Schritt f
 ## Starten
 
 ```bash
-npm install          # einmalig: Playwright für die Browser-Tests
+npm install          # einmalig: Playwright, ESLint und TypeScript
 npm run serve        # statischer Server auf http://localhost:8080
+npm run lint         # ESLint (eslint.config.js)
+npm run typecheck    # Typprüfung über JSDoc und // @ts-check (tsconfig.json, types/)
 npm test             # Logiktests
 npm run coverage     # Logiktests mit Testabdeckung (c8, Bericht in coverage/index.html)
 npm run test:browser # das echte Spiel in Chromium: Menü, Stadt, Einheit, Forschung, Übersicht, Kampf, Zufallstest
@@ -29,6 +31,7 @@ npm run screenshots  # Screenshots unter docs/ neu aufnehmen (docs/*.png)
 | `js/rules.js` | Spielregeln als reine Funktionen auf dem Spielstand |
 | `js/ai.js` | KI: `botStep` wählt einen Schritt, `applyStep` führt ihn aus |
 | `js/render.js` | Three.js-Szene: Gelände, Einheiten, Städte, Animationen; zweiter kleiner Renderer für die 3D-Ansicht im Bau-Fenster |
+| `js/model-units.js`, `js/model-buildings.js`, `js/model-kit.js` | 3D-Modelle der Einheiten, Gebäude und Städte sowie der gemeinsame Baukasten (Geometrie- und Material-Cache, Farben, Grundformen) |
 | `js/ui.js` | Kärtchen oben, Schild am Objekt und Werkzeugreihe, Bau-Fenster, Forschung, Rundenbericht, Menüs |
 | `js/main.js` | Verkabelung: Eingaben, Zugablauf, KI-Schleife, Speichern |
 | `js/net.js` | Online-Partien, Profile und Bestenliste über Supabase |
@@ -62,7 +65,7 @@ Angelehnt an Mini Metro: Die Karte bleibt frei, die Bedienung liegt in schwebend
 
 ## 3D-Modelle
 
-Es gibt keine Modelldateien. `js/render.js` baut jede Einheit, jedes Gebäude, jeden Rohstoff und jede Landmarke aus Three.js-Grundformen (`box`, `cyl`, `cone`, `ico`) mit flach schattierten Lambert-Materialien:
+Es gibt keine Modelldateien. `js/model-units.js` (Einheiten), `js/model-buildings.js` (Gebäude und Städte) und `js/render.js` (Rohstoffe, Landmarken, Wege, Brücken) bauen alles aus Three.js-Grundformen (`box`, `cyl`, `cone`, `ico`) mit flach schattierten Lambert-Materialien:
 
 - `unitBody(type, color)` baut jeden Einheitentyp. Personen entstehen mit `person()`: Beine, Rumpf, Kopf und zwei Arme, deren Hand-Gruppen aufrecht bleiben, damit dort angehängte Waffen in der Hand sitzen.
 - `buildingNode(type)`, `improvementNode(type)`, `resourceNode(type)` und die Knoten für Ruinen, Lager, Leuchttürme, Wege und Brücken bauen den Rest der Karte.

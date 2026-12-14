@@ -1,3 +1,4 @@
+// @ts-check
 import * as R from './rules.js';
 import { hexDistance } from './hex.js';
 import * as render from './render.js';
@@ -910,6 +911,7 @@ async function doHire(unit) {
   unit = liveUnit(unit);
   if (!unit) return;
   const log = L.entry.hire(unit);
+  /** @type {any} */
   const res = R.hireMercenary(app.state, unit, actAs());
   if (!res.ok) { ui.toast(res.reason, 'warn'); sfx('error'); return; }
   L.logAction(app.state, log);
@@ -1079,6 +1081,7 @@ async function playBotStep(step, player) {
   const seen = (q, r) => R.isVisible(app.state, human, q, r);
   const visibleBefore = botStepVisible(step);
   if (step.kind === 'move' && visibleBefore) render.setMovePath(step.unit.id, R.pathTo(app.state, step.unit, step.q, step.r));
+  /** @type {any} */
   const res = applyStep(app.state, step, player) || {};
   const visible = visibleBefore || botStepVisible(step);
   if (!visible && step.kind !== 'war') {
@@ -2073,18 +2076,9 @@ function storageWorks() {
   }
 }
 
-function boot() {
-  window.pbBooted = true;
-  registerOffline();
-  if (!storageWorks()) document.getElementById('storage-warn')?.classList.remove('hidden');
-  const canvas = document.getElementById('gameCanvas');
-  const ok = render.initRender(canvas, { onPick: onHexPick });
-  if (!ok) {
-    ui.setStatus('WebGL steht nicht zur Verfügung – 3D-Ansicht nicht möglich.');
-    return;
-  }
-
-  ui.initUI({
+// Aktionen der Oberfläche (Knöpfe, Dialoge, Tastenkürzel) für ui.initUI.
+function uiHandlers() {
+  return {
     onOpenTech: () => { if (app.state) ui.openTech(app.state, ctx()); },
     onResearch: doResearch,
     onEndTurn: doEndTurn,
@@ -2246,7 +2240,21 @@ function boot() {
     onLesson: startLesson,
     onOnlineAction,
     onOpenMatch: openMatch
-  });
+  };
+}
+
+function boot() {
+  window.pbBooted = true;
+  registerOffline();
+  if (!storageWorks()) document.getElementById('storage-warn')?.classList.remove('hidden');
+  const canvas = document.getElementById('gameCanvas');
+  const ok = render.initRender(canvas, { onPick: onHexPick });
+  if (!ok) {
+    ui.setStatus('WebGL steht nicht zur Verfügung – 3D-Ansicht nicht möglich.');
+    return;
+  }
+
+  ui.initUI(uiHandlers());
 
   document.getElementById('copyLinkBtn').addEventListener('click', copyLink);
   ui.setSoundIcon(isMuted());

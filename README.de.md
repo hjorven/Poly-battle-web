@@ -29,7 +29,7 @@ Ein rundenbasiertes Strategiespiel auf einer Sechseck-Karte in Low-Poly-3D, ange
 
 ## Das Schwierige
 
-Die 3D-Modelle. Das Spiel hat keine Modelldateien: Jede Einheit, jedes Gebäude und jede Landmarke wird in [`js/render.js`](js/render.js) zusammengesetzt, meist aus Three.js-Quadern, -Zylindern, -Kegeln und -Ikosaedern. Ein Ritter ist ein Pferd aus acht Quadern, ein Reiter, dessen Hände aufrecht bleiben, wie auch immer die Arme schwingen, damit Lanze und Schild richtig sitzen, und eine Satteldecke in Teamfarbe. `unitBody()` baut so jeden Einheitentyp. Schwierig war, eine Karte voller solcher Modelle auf Handys flüssig zu halten: Geometrien werden nach Maßen zwischengespeichert (`geo()`), Materialien pro Farbe geteilt (`mat()`), und die Schattenkarte wird nur bei Bewegung in jedem Bild neu berechnet, sonst in jedem vierten.
+Die 3D-Modelle. Das Spiel hat keine Modelldateien: Jede Einheit, jedes Gebäude und jede Landmarke wird in [`js/model-units.js`](js/model-units.js) und [`js/model-buildings.js`](js/model-buildings.js) zusammengesetzt, meist aus Three.js-Quadern, -Zylindern, -Kegeln und -Ikosaedern. Ein Ritter ist ein Pferd aus acht Quadern, ein Reiter, dessen Hände aufrecht bleiben, wie auch immer die Arme schwingen, damit Lanze und Schild richtig sitzen, und eine Satteldecke in Teamfarbe. `unitBody()` baut so jeden Einheitentyp. Schwierig war, eine Karte voller solcher Modelle auf Handys flüssig zu halten: Geometrien werden nach Maßen zwischengespeichert (`geo()`), Materialien pro Farbe geteilt (`mat()`), und die Schattenkarte wird nur bei Bewegung in jedem Bild neu berechnet, sonst in jedem vierten.
 
 ## Technik
 
@@ -74,7 +74,8 @@ Poly-battle-web/
 │   ├── config.js          Spieldaten und Balancing (Einheiten, Stämme, Technologien)
 │   ├── rules.js           Spielregeln als reine Funktionen auf dem Spielstand
 │   ├── ai.js              KI-Gegner und Tipp-Knopf
-│   ├── render.js          Three.js-Szene und alle 3D-Modelle
+│   ├── render.js          Three.js-Szene, Gelände, Animationen
+│   ├── model-*.js         3D-Modelle von Einheiten, Gebäuden und Städten
 │   ├── ui.js              Kärtchen, Schilder, Werkzeugreihe, Bau-Fenster, Menüs
 │   ├── main.js            Eingabe, Zugablauf, Speichern
 │   └── net.js             Online-Partien, Profile, Bestenliste

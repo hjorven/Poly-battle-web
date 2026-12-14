@@ -1,3 +1,4 @@
+// @ts-check
 // Ergebnisbild zum Teilen: ganze Karte ohne Nebel, Rangliste und Punkteverlauf
 // in einem PNG (2160 × 2700, Format 4:5 – passt gut in Chats und Stories).
 

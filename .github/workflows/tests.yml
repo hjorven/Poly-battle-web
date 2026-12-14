@@ -1,4 +1,4 @@
-# Bei jedem Pull Request und jedem Push auf main: Logik-, Browser- und Datenbank-Tests.
+# Bei jedem Pull Request und jedem Push auf main: Lint, Typprüfung, Logik-, Browser- und Datenbank-Tests.
 name: Tests
 
 on:
@@ -17,6 +17,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Typprüfung (TypeScript über JSDoc)
+        run: npm run typecheck
       # Logiktests mit Abdeckungsmessung (c8, Einstellungen in .c8rc.json).
       # Sinkt die Abdeckung unter die Grenzwerte, schlägt der Schritt fehl.
       - name: Logiktests mit Testabdeckung

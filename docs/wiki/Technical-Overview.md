@@ -7,7 +7,9 @@ Poly Battle is plain HTML, CSS and JavaScript (ES modules) with no build step fo
 ## Getting started
 
 ```bash
-npm install          # once: Playwright for the browser tests
+npm install          # once: Playwright, ESLint and TypeScript
+npm run lint         # ESLint (eslint.config.js)
+npm run typecheck    # type check via JSDoc and // @ts-check (tsconfig.json, types/)
 npm run serve        # static server at http://localhost:8080
 npm test             # logic tests
 npm run coverage     # logic tests with coverage (c8, report in coverage/index.html)
@@ -29,6 +31,7 @@ npm run screenshots  # retake the screenshots under docs/ (docs/*.png)
 | `js/rules.js` | game rules as pure functions on the game state |
 | `js/ai.js` | AI: `botStep` picks a step, `applyStep` carries it out |
 | `js/render.js` | Three.js scene: terrain, units, cities, animations; a second small renderer for the 3D view in the build window |
+| `js/model-units.js`, `js/model-buildings.js`, `js/model-kit.js` | 3D models of units, buildings and cities, and the shared kit (geometry and material cache, colours, basic shapes) |
 | `js/ui.js` | top cards, sign on the object and toolbar, build window, research, turn report, menus |
 | `js/main.js` | wiring: input, turn flow, AI loop, saving |
 | `js/net.js` | online matches, profiles and leaderboard via Supabase |
@@ -64,7 +67,7 @@ The game interface is German only; code comments are German as well.
 
 ## 3D models
 
-There are no model files. `js/render.js` builds every unit, building, resource and landmark from Three.js primitives (`box`, `cyl`, `cone`, `ico`) with flat-shaded Lambert materials:
+There are no model files. `js/model-units.js` (units), `js/model-buildings.js` (buildings and cities) and `js/render.js` (resources, landmarks, roads, bridges) build everything from Three.js primitives (`box`, `cyl`, `cone`, `ico`) with flat-shaded Lambert materials:
 
 - `unitBody(type, color)` builds every unit type. People are made by `person()`: legs, torso, head and two arms whose hand groups stay upright, so weapons attached there sit in the hand.
 - `buildingNode(type)`, `improvementNode(type)`, `resourceNode(type)` and the nodes for ruins, camps, lighthouses, roads and bridges build the rest of the map.

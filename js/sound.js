@@ -1,3 +1,4 @@
+// @ts-check
 // Kleine Soundeffekte, direkt mit WebAudio erzeugt (keine Dateien nötig).
 // Stummschaltung wird pro Browser gemerkt.
 

@@ -1,3 +1,4 @@
+// @ts-check
 // Spielerprofil über alle Partien: Erfahrung und Stufe, Erfolge, Statistik
 // und die Tagesherausforderung. Liegt nur im Browser (localStorage).
 
@@ -231,7 +232,7 @@ export function weekKey(d = new Date()) {
   const day = t.getUTCDay() || 7;
   t.setUTCDate(t.getUTCDate() + 4 - day);
   const y = t.getUTCFullYear();
-  const week = Math.ceil(((t - Date.UTC(y, 0, 1)) / 86400000 + 1) / 7);
+  const week = Math.ceil(((t.getTime() - Date.UTC(y, 0, 1)) / 86400000 + 1) / 7);
   return `${y}-W${String(week).padStart(2, '0')}`;
 }
 
