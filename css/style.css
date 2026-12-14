@@ -944,6 +944,18 @@ body.adm-picking #gameCanvas { cursor: crosshair; }
 .match-row .match-what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .match-row .match-state { color: var(--muted); white-space: nowrap; }
 .match-row.my-turn .match-state { color: var(--primary); font-weight: 700; }
+.invite-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border: 1px solid var(--border); background: var(--panel); font-size: 14px; }
+.invite-box b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; letter-spacing: 0.12em; color: var(--text); user-select: all; }
+.invite-box .btn[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); }
+.join-box { display: grid; gap: 6px; border: 1px solid var(--border); background: var(--panel); padding: 8px 12px 10px; }
+.join-box .menu-h { margin: 0; }
+.join-form { display: flex; gap: 6px; }
+.join-form input { flex: 1; min-width: 0; min-height: 40px; padding: 6px 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; }
+.join-form .btn { min-height: 40px; }
+.join-box #openListBtn { min-height: 38px; }
+.open-matches:empty { display: none; }
+.open-matches .muted { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.open-matches .my-matches-list { border: 1px solid var(--border); }
 .play-tribe .tribe-pick { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0; }
 .play-tribe .tribe-opt { min-height: 44px; padding: 6px 9px; gap: 1px; }
 .play-tribe .tribe-opt .tribe-name { font-size: 13px; }

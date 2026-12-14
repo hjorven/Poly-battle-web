@@ -114,6 +114,7 @@
             <p id="storage-warn" class="storage-warn hidden" role="status">Spielstand kann nicht gespeichert werden: Dieser Browser erlaubt keinen Speicher (zum Beispiel privates Fenster oder gesperrte Website-Daten). Nach dem Neuladen ist die Partie weg.</p>
             <button id="continueBtn" class="btn primary big mode-wide hidden">Weiterspielen</button>
             <button id="copyLinkBtn" class="btn big mode-wide hidden">Link zum Spiel kopieren</button>
+            <div id="invite-box" class="invite-box hidden"><span>Partie-Code <b id="inviteCode"></b></span><button id="listBtn" class="btn ghost hidden" aria-pressed="false">In offene Partien stellen</button></div>
             <div id="online-actions" class="online-actions hidden"></div>
             <div id="welcome" class="welcome hidden">
               <div class="welcome-text"><b>Neu hier?</b> Die erste Partie ist kurz: kleine Karte, ein leichter Gegner.</div>
@@ -132,6 +133,15 @@
             </div>
             <button class="btn big mode-wide quick-btn" data-mode="quick">Schnelle Partie<span class="sub">Kleine Karte, ein Gegner</span></button>
             <div id="my-matches" class="my-matches hidden" aria-live="polite"></div>
+            <div class="join-box">
+              <h3 class="menu-h">Online mitspielen</h3>
+              <form id="join-form" class="join-form">
+                <input id="joinCode" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Partie-Code" aria-label="Partie-Code">
+                <button class="btn" type="submit">Beitreten</button>
+              </form>
+              <button id="openListBtn" class="btn ghost mode-wide">Offene Partien anzeigen</button>
+              <div id="open-matches" class="open-matches" aria-live="polite"></div>
+            </div>
           </div>
           <div class="play-tribe">
             <h3 class="menu-h">Dein Stamm <span class="menu-h-sub">gegen KI und online</span></h3>

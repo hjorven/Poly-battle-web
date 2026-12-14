@@ -55,7 +55,8 @@ function ctx() {
     myRole: app.myRole,
     actAs: app.mode === 'hotseat' ? (app.state ? app.state.turn : 'player_1') : (app.myRole || 'player_1'),
     viewer: viewer(),
-    myTurn: myTurn()
+    myTurn: myTurn(),
+    rematch: !!app.rematchId
   };
 }
 
@@ -80,7 +81,9 @@ function statusText() {
     if (st.abandoned) return 'Partie beendet: alle Menschen haben aufgegeben.';
     if (!app.myRole) return `Zuschauer · Am Zug: ${needName(st, st.turn)}`;
     if (R.isBot(st, app.myRole)) return `Dein Stamm wird von der KI gespielt · Am Zug: ${needName(st, st.turn)}`;
-    if (!app.hasOpponent) return `Warte auf Mitspieler (${app.seated || 1}/${app.humanSeats || 2} da) – teile den Link (im Menü auf „Link zum Spiel kopieren“).`;
+    if (!app.hasOpponent) return app.code
+      ? `Warte auf Mitspieler (${app.seated || 1}/${app.humanSeats || 2} da) – Partie-Code ${app.code} oder Link im Menü teilen.`
+      : `Warte auf Mitspieler (${app.seated || 1}/${app.humanSeats || 2} da) – teile den Link (im Menü auf „Link zum Spiel kopieren“).`;
     if (myTurn()) return `Du bist am Zug (${needName(st, app.myRole)})`;
     if (R.isBot(st, st.turn)) return `KI zieht (${needName(st, st.turn)}) …`;
     return `Gegner ist am Zug (${needName(st, st.turn)}${sinceText()})`;
@@ -1913,6 +1916,7 @@ function enterLocal() {
   ui.hideMenu();
   ui.hideWinner();
   document.getElementById('copyLinkBtn').classList.add('hidden');
+  ui.setInvite({ code: null, canList: false, listed: false });
   render.syncBoard(app.state, viewer());
   focusHome();
   refresh();
@@ -1970,7 +1974,19 @@ async function startOnline() {
   app.pending = null;
   app.busy = false;
   app.lastReport = null;
-  const hashId = location.hash.slice(1);
+  let hashId = location.hash.slice(1);
+  app.code = null;
+  app.rematchId = null;
+  app.listed = false;
+
+  // Kurzer Einladungscode (#K7M2QX) statt der langen ID.
+  if (/^[A-Za-z0-9]{6}$/.test(hashId)) {
+    const res = await connecting(gen, () => net.codeLookup(hashId));
+    if (stale()) return;
+    if (res.error || !res.id) { ui.toast(res.error || I18N.t('Partie-Code {a} gehört zu keiner Partie.', { a: hashId.toUpperCase() }), 'warn'); history.replaceState(null, '', location.pathname + location.search); leaveOnline(); showMenu(); return; }
+    hashId = res.id;
+    history.replaceState(null, '', location.pathname + location.search + '#' + hashId);
+  }
 
   if (hashId) {
     app.gameId = hashId;
@@ -1983,6 +1999,9 @@ async function startOnline() {
     if (!validState(match.game_state)) { ui.toast('Dieses Spiel ist beschädigt und kann nicht geladen werden.', 'warn'); leaveOnline(); showMenu(); return; }
     adopt(match.game_state);
     app.myRole = role;
+    app.code = match.code || null;
+    app.rematchId = match.rematch || null;
+    app.listed = !!match.listed;
     app.lastMoveAt = match.last_move_at || null;
     app.hasOpponent = allSeated(match);
     ui.hideMenu();
@@ -2007,6 +2026,7 @@ async function startOnline() {
     if (error) { ui.toast(error, 'warn'); leaveOnline(); showMenu(); return; }
     adopt(match.game_state);
     app.myRole = 'player_1';
+    app.code = match.code || null;
     app.lastMoveAt = match.last_move_at || null;
     app.hasOpponent = allSeated(match);
     app.gameId = match.id;
@@ -2015,14 +2035,22 @@ async function startOnline() {
     render.syncBoard(app.state, viewer());
     focusHome();
     refresh();
-    ui.toast('Spiel erstellt – teile den Link!', 'good');
+    ui.toast(app.code ? I18N.t('Spiel erstellt – teile den Link oder den Partie-Code {a}!', { a: app.code }) : 'Spiel erstellt – teile den Link!', 'good');
   }
   document.getElementById('copyLinkBtn').classList.remove('hidden');
+  ui.setInvite({ code: app.code, canList: app.myRole === 'player_1' && !app.hasOpponent && !!app.code, listed: app.listed });
 
   app.channel = net.subscribe(app.gameId, match => {
     if (!app.online || app.gen !== gen) return;
     if (match.last_move_at) app.lastMoveAt = match.last_move_at;
     if (match.game_state && allSeated(match)) app.hasOpponent = true;
+    if (app.hasOpponent) ui.setInvite({ code: app.code, canList: false, listed: false });
+    // Ein Mitspieler hat die Revanche angelegt.
+    if (match.rematch && match.rematch !== app.rematchId) {
+      app.rematchId = match.rematch;
+      ui.setRematch(true);
+      if (app.myRole) ui.toast('Revanche angeboten – im Ergebnis auf „Zur Revanche“ tippen.', 'good');
+    }
     // Nur echte Neuerungen übernehmen. Das Echo des eigenen Zuges (gleiche
     // rev) würde den Stand durch eine identische Kopie ersetzen und offene
     // Panels/Dialoge auf verwaiste Objekte zeigen lassen.
@@ -2149,14 +2177,26 @@ async function loadMyMatches() {
   const res = await net.myMatches();
   if (ask !== app.matchesAsk) return;
   if (res.error || !Array.isArray(res.data)) { ui.renderMyMatches([]); return; }
-  ui.renderMyMatches(res.data.map(m => ({
+  const list = res.data.map(m => ({
     ...m,
     me: m.role,
     open: !m.winner && !m.abandoned,
     waiting: (m.humans || []).some(h => !(m.joined || []).includes(h)),
     myTurn: !m.winner && !m.abandoned && m.turn === m.role && !(m.ai || []).includes(m.role) && (m.humans || []).every(h => (m.joined || []).includes(h)),
     turnName: m.turn ? (R.tribeName({ tribes: m.tribes || {} }, m.turn) || NAMES[m.turn]) : ''
-  })));
+  }));
+  ui.renderMyMatches(list);
+  setTurnBadge(list.filter(m => m.myTurn).length);
+}
+
+// Zahl am App-Symbol (installierte Web-App): Partien, in denen du dran bist.
+function setTurnBadge(n) {
+  app.turnBadge = Math.max(0, n);
+  try {
+    const nav = /** @type {any} */ (navigator);
+    if (app.turnBadge && nav.setAppBadge) nav.setAppBadge(app.turnBadge).catch(() => {});
+    else if (nav.clearAppBadge) nav.clearAppBadge().catch(() => {});
+  } catch (e) { /* nicht unterstützt */ }
 }
 
 function openMatch(id) {
@@ -2186,6 +2226,7 @@ const BASE_TITLE = document.title;
 function notifyTurn() {
   sfx('promote');
   if (!document.hidden) { ui.toast('Du bist am Zug', 'good'); return; }
+  setTurnBadge((app.turnBadge || 0) + 1);
   // Im Hintergrund: Tab-Titel blinkt, dazu eine Mitteilung, wenn erlaubt.
   let on = false;
   clearInterval(app.titleBlink);
@@ -2198,15 +2239,67 @@ function notifyTurn() {
   } catch (e) { /* manche Browser erlauben Mitteilungen nur für installierte Web-Apps */ }
 }
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && app.titleBlink) { clearInterval(app.titleBlink); app.titleBlink = null; document.title = BASE_TITLE; }
+  // Zurück im Tab: die Markierung für diese Partie wieder abziehen.
+  if (!document.hidden && app.titleBlink) { clearInterval(app.titleBlink); app.titleBlink = null; document.title = BASE_TITLE; setTurnBadge((app.turnBadge || 1) - 1); }
 });
 
+// Revanche nach einer Online-Partie: gleiche Einstellungen, so viele
+// menschliche Plätze wie besetzt waren, neue Karte. Gibt es schon eine
+// Revanche, tritt der Server uns ihr bei.
+async function onlineRematch() {
+  const st = app.state;
+  const oldId = app.gameId;
+  const humans = Math.max(2, (app.joined || []).length || st.players.length - (st.ai || []).length);
+  const bots = Math.max(0, st.players.length - humans);
+  const state = R.createGame(Math.floor(Math.random() * 2 ** 31), humans + bots, {
+    tribe: ui.getTribe(), stars: ui.getSettings().stars, turnLimit: st.turnLimit, aiLevel: st.aiLevel,
+    mapSize: st.mapSize, mapType: st.mapType,
+    ai: Array.from({ length: bots }, (_, k) => 'player_' + (k + humans + 1))
+  });
+  const gen = app.gen;
+  const res = await connecting(gen, () => net.rematch(oldId, state));
+  if (app.gen !== gen) return;
+  if (res.error) { ui.toast(res.error, 'warn'); return; }
+  history.replaceState(null, '', location.pathname + location.search + '#' + res.match.id);
+  await startOnline();
+  if (res.role === 'player_1' && app.online) ui.toast('Revanche angelegt – deine Mitspieler sehen sie im Ergebnis der alten Partie.', 'good');
+}
+
+// Partie in die Liste offener Partien stellen oder herausnehmen.
+async function toggleListed() {
+  if (!app.online || !app.gameId) return;
+  const want = !app.listed;
+  const res = await net.setListed(app.gameId, want);
+  if (res.error) { ui.toast(res.error, 'warn'); return; }
+  app.listed = !!res.data;
+  ui.setInvite({ code: app.code, canList: true, listed: app.listed });
+  ui.toast(app.listed ? 'Partie steht in der Liste offener Partien.' : 'Partie aus der Liste genommen.', 'good');
+}
+
+// Offene Partien anzeigen (nur auf Knopfdruck: sonst ginge beim Öffnen des
+// Menüs eine Anfrage an den Server).
+async function showOpenMatches() {
+  ui.renderOpenMatches(null);
+  const res = await net.openMatches();
+  if (res.error || !Array.isArray(res.data)) { ui.renderOpenMatches([], res.error || 'Keine Verbindung zum Server.'); return; }
+  ui.renderOpenMatches(res.data);
+}
+
+function joinByCode(code) {
+  const c = String(code || '').toUpperCase().replace(/[\s-]/g, '');
+  if (!/^[A-Z0-9]{6}$/.test(c)) { ui.toast('Ein Partie-Code hat 6 Zeichen.', 'warn'); return; }
+  history.replaceState(null, '', location.pathname + location.search + '#' + c);
+  startOnline();
+}
+
 async function copyLink() {
+  // Kurzer Link mit Code, wenn die Partie einen hat.
+  const link = app.code ? location.origin + location.pathname + '#' + app.code : location.href;
   try {
-    await navigator.clipboard.writeText(location.href);
+    await navigator.clipboard.writeText(link);
     ui.toast('Link kopiert!', 'good');
   } catch (e) {
-    prompt('Link zum Teilen:', location.href);
+    prompt('Link zum Teilen:', link);
   }
 }
 
@@ -2369,6 +2462,7 @@ function uiHandlers() {
       const st = app.state;
       ui.hideWinner();
       if (!st) return showMenu();
+      if (app.mode === 'online' && app.myRole && (st.winner || st.abandoned)) return onlineRematch();
       // Dieselbe Mission, Herausforderung oder Lektion noch einmal statt einer freien Partie.
       if (st.mission) return startMission(st.mission);
       if (st.daily) return startDaily();
@@ -2392,7 +2486,10 @@ function uiHandlers() {
     onTutor,
     onLesson: startLesson,
     onOnlineAction,
-    onOpenMatch: openMatch
+    onOpenMatch: openMatch,
+    onOpenList: showOpenMatches,
+    onJoinCode: joinByCode,
+    onToggleListed: toggleListed
   };
 }
 

@@ -93,3 +93,19 @@ aufgeräumt: Einreichungen 3, alte Bestenliste 0, altes Profil 0
 Klingel fälschen: new row violates row-level security policy for table "messages"
 Klingel auf match-x lesen: 1
 Kanal chat-x lesen: 0
+jede Partie hat einen Code: true
+Code nachschlagen: true
+falscher Code: null, Unsinn: null
+Revanche laufende Partie: Die Partie läuft noch
+Revanche Fremder: Nur Mitspieler können eine Revanche starten
+Revanche falsche Größe: Die Revanche braucht gleich viele Mitspieler
+B startet Revanche: role=player_1 neu=true
+alte Partie zeigt Revanche: true
+A klickt auch Revanche: role=player_2 gleiche Partie=true
+offene Partien vorher: 0
+Fremder stellt in Liste: Nur wer die Partie angelegt hat, kann sie in die Liste stellen
+E stellt in Liste: true
+offene Partien: 1 frei=1 ohne Stand=true
+B tritt bei: player_2
+voll, nicht mehr offen: 0
+direkt Spalte ändern: permission denied for table matches
