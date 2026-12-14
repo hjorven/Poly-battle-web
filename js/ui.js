@@ -122,6 +122,9 @@ export function initUI(h) {
   $('winnerShare').addEventListener('click', () => handlers.onShare());
   $('reviewShare').addEventListener('click', () => handlers.onShare());
   $('winnerRetry').addEventListener('click', () => handlers.onRetry(false));
+  $('listBtn').addEventListener('click', () => handlers.onToggleListed());
+  $('openListBtn').addEventListener('click', () => handlers.onOpenList());
+  $('join-form').addEventListener('submit', e => { e.preventDefault(); handlers.onJoinCode($('joinCode').value); });
   $('overviewBtn').addEventListener('click', () => handlers.onOpenOverview());
   $('overviewClose').addEventListener('click', () => handlers.onCloseOverview());
   $('overview-overlay').addEventListener('click', e => {
@@ -1882,10 +1885,20 @@ export function showWinner(state, ctx) {
   $('winner-text').textContent = text + T(' · Runde {n}', { n: state.round });
   $('winnerEasier').classList.add('hidden');
   $('winnerHarder').classList.add('hidden');
-  $('winnerRetry').classList.toggle('hidden', ctx.mode !== 'bot');
-  $('winnerRetry').textContent = retryLabel(state);
+  // Online: Revanche mit denselben Mitspielern (nur wer mitgespielt hat).
+  const online = ctx.mode === 'online' && !!ctx.myRole;
+  $('winnerRetry').classList.toggle('hidden', ctx.mode !== 'bot' && !online);
+  $('winnerRetry').textContent = online ? rematchLabel(ctx.rematch) : retryLabel(state);
   $('winner-stats').innerHTML = statsHtml(state, ctx);
   $('winner-overlay').classList.remove('hidden');
+}
+
+const rematchLabel = ready => I18N.t(ready ? 'Zur Revanche (wartet auf dich)' : 'Revanche anbieten');
+
+// Ein Mitspieler hat die Revanche angelegt, während das Ergebnis offen ist.
+export function setRematch(ready) {
+  if ($('winner-overlay').classList.contains('hidden') || $('winnerRetry').classList.contains('hidden')) return;
+  $('winnerRetry').textContent = rematchLabel(ready);
 }
 
 // Mission, Herausforderung und Lektion starten beim Wiederholen sich selbst neu.
@@ -2068,6 +2081,39 @@ export function renderMyMatches(list) {
   box.innerHTML = `<h3 class="menu-h">Deine Online-Partien</h3><div class="my-matches-list">${rows}</div>`;
   box.classList.remove('hidden');
   box.querySelectorAll('[data-match]').forEach(b => b.addEventListener('click', () => handlers.onOpenMatch?.(b.dataset.match)));
+}
+
+// Einladung: Partie-Code und (für den Gastgeber, solange Plätze frei sind)
+// der Schalter für die Liste offener Partien.
+export function setInvite({ code, canList, listed }) {
+  $('invite-box').classList.toggle('hidden', !code);
+  $('inviteCode').textContent = code || '';
+  const btn = $('listBtn');
+  btn.classList.toggle('hidden', !canList);
+  btn.setAttribute('aria-pressed', String(!!listed));
+  btn.textContent = I18N.t(listed ? 'Aus offenen Partien nehmen' : 'In offene Partien stellen');
+}
+
+// Liste offener Partien (null = lädt).
+export function renderOpenMatches(list, error = '') {
+  const box = $('open-matches');
+  const T = I18N.t;
+  if (!list) { box.innerHTML = `<p class="muted">${esc(T('Lädt …'))}</p>`; return; }
+  if (error) { box.innerHTML = `<p class="muted">${esc(T(error))}</p>`; return; }
+  if (!list.length) { box.innerHTML = `<p class="muted">${esc(T('Gerade keine offenen Partien. Lege selbst eine an und stelle sie in die Liste.'))}</p>`; return; }
+  const size = { small: 'Kleine Karte', normal: 'Normale Karte', large: 'Große Karte' };
+  const ago = iso => {
+    const min = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 60000));
+    return min < 60 ? T('vor {n} Min.', { n: min }) : T('vor {n} Std.', { n: Math.floor(min / 60) });
+  };
+  box.innerHTML = `<div class="my-matches-list">${list.map(m => {
+    const free = Math.max(0, m.humans - m.joined);
+    return `<button class="match-row" data-open="${esc(m.id)}">
+      <span class="match-what">${esc(T(free === 1 ? '1 Platz frei' : '{n} Plätze frei', { n: free }))} · ${esc(T('{n} Spieler', { n: m.humans + m.ai }))} · ${esc(T(size[m.mapSize] || 'Normale Karte'))}</span>
+      <span class="match-state">${esc(ago(m.created_at))}</span>
+    </button>`;
+  }).join('')}</div>`;
+  box.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => handlers.onOpenMatch?.(b.dataset.open)));
 }
 
 // Knopf „Rückgängig“ für die letzte Bewegung.

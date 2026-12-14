@@ -218,6 +218,31 @@ export async function myMatches() {
   return res;
 }
 
+// --- Mitspieler: Codes, Revanche, offene Partien (…_mitspieler.sql) ---------------
+
+// Kurzer Einladungscode (6 Zeichen) -> Partie-ID. Unbekannt: { id: null }.
+export async function codeLookup(code) {
+  const res = await rpc('pb_code_lookup', { p_code: code });
+  if (res.error) return res;
+  return { id: res.data || null };
+}
+
+// Revanche nach einer beendeten Online-Partie. Gab es schon eine, tritt man
+// ihr bei (dann ist die Rolle nicht player_1).
+export async function rematch(oldId, state) {
+  const sb = getClient();
+  if (!sb) return { error: 'Multiplayer-Bibliothek nicht geladen.' };
+  const { data, error } = await callRpc(sb, 'pb_rematch', { p_id: oldId, p_token: getToken(), p_state: state }, SAVE_TIMEOUT);
+  if (isNetErr(error)) return { error: 'Revanche: ' + OFFLINE };
+  if (error || !data || !data.match) return { error: 'Revanche nicht möglich: ' + (error ? error.message : 'keine Antwort') };
+  markOnline();
+  return { match: parseState(data.match), role: data.role || null };
+}
+
+export const setListed = (id, on) => rpc('pb_set_listed', { p_id: id, p_token: getToken(), p_on: on });
+// Liste offener Partien: schickt keine Kennung mit.
+export const openMatches = () => rpc('pb_open_matches', {});
+
 // --- Profile und Bestenliste (siehe supabase/migrations/…profiles_leaderboard) ---
 
 async function rpc(fn, args) {

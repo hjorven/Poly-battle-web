@@ -26,7 +26,7 @@
 <main>
   <a class="back" href="./">Back to the game</a> · <a href="datenschutz.html" lang="de" hreflang="de">Deutsch</a>
   <h1>Privacy</h1>
-  <p class="stand">As of 13 December 2026 · This is a translation; the <a href="datenschutz.html" lang="de" hreflang="de">German version</a> is the binding one.</p>
+  <p class="stand">As of 14 December 2026 · This is a translation; the <a href="datenschutz.html" lang="de" hreflang="de">German version</a> is the binding one.</p>
 
   <p>Poly Battle is a private hobby project without advertising, without income and without tracking. The source code is open on <a href="https://github.com/hjorven/Poly-battle-web">GitHub</a>. This page explains which data arises when you play, where it is stored and for how long.</p>
 
@@ -51,9 +51,10 @@
   <p>For online games, profile names and the leaderboard, the game uses the service Supabase (<a href="https://supabase.com">supabase.com</a>) as a processor. The database is located in Frankfurt am Main (region <code>eu-central-1</code>); however, Supabase also has locations outside the EU, for example in the USA, and may access it from there in individual cases. The data processing agreement (Data Processing Addendum with EU standard contractual clauses) is part of Supabase’s terms of service. Details: <a href="https://supabase.com/privacy">Supabase privacy policy</a>. Data is only sent if you use one of these features:</p>
   <ul>
     <li><b>Online games:</b> the game state and, for each seat, a checksum (SHA-256) of your player ID, never the ID itself. Games are deleted when nobody has moved for 30 days, and open games without other players after just 7 days. Good to know: in online games, the fog only applies to what is displayed. Your fellow players receive the whole game state and, with some technical skill, could also see what lies in the fog.</li>
+    <li><b>Game code, open games, rematch:</b> Every online game has a short code that lets people join it. If you put a game in the list of open games, anyone who opens the list only sees the number of seats, the map size and when it was created, no names and no game state. The list is only requested when you press the button. For a rematch, the old game remembers which new game belongs to it.</li>
     <li><b>Profile and name:</b> As soon as you choose a name in your profile, the name and profile (level, achievements, statistics, chosen looks) are stored. Every finished game with a name saves the profile again. Profiles are deleted 365 days after the last change, profiles without progress (level 1) after just 180 days.</li>
     <li><b>Leaderboard:</b> results of the daily and weekly challenge together with the game’s move log. An automatic checker (GitHub Actions) replays the game before the result counts. Visible to everyone in the leaderboard: name, points, tribe and turn. Submitted results including the move log are deleted after 30 days (the log itself right after the check), leaderboard entries after 90 days.</li>
-    <li><b>Protection against abuse:</b> When choosing a name, creating an online game and submitting a result, a checksum of your IP address (for IPv6, of the network) is stored to slow down mass requests. The checksum is salted with a secret value; the address cannot easily be calculated back from it. It is deleted after one day.</li>
+    <li><b>Protection against abuse:</b> When choosing a name, creating an online game, looking up a game code and submitting a result, a checksum of your IP address (for IPv6, of the network) is stored to slow down mass requests. The checksum is salted with a secret value; the address cannot easily be calculated back from it. It is deleted after one day.</li>
   </ul>
   <p>As with any server, Supabase processes your IP address with every request in order to be able to respond. The legal basis is providing the game features you use (Art. 6(1)(b) GDPR) and, for abuse protection, our legitimate interest in a fair leaderboard (Art. 6(1)(f) GDPR).</p>
 

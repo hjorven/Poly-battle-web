@@ -21,15 +21,17 @@ Zwischen den Zügen erscheint ein Übergabe-Bildschirm, damit niemand die Karte 
 
 ## Online
 
-1. **Online** wählen – das Spiel legt eine Partie an und zeigt einen Link.
-2. Link teilen. Wer ihn öffnet, setzt sich auf einen freien Platz.
+1. **Online** wählen – das Spiel legt eine Partie an und zeigt einen Link und einen sechsstelligen **Partie-Code** (ohne verwechselbare Zeichen wie 0/O oder 1/I).
+2. Link oder Code teilen. Wer den Link öffnet oder den Code im Menü unter „Online mitspielen“ eingibt, setzt sich auf einen freien Platz. Wer die Partie angelegt hat, kann sie zusätzlich „In offene Partien stellen“: Dann sieht sie jeder unter „Offene Partien anzeigen“ (nur Plätze, Kartengröße und Alter, keine Namen).
 3. Wer am Zug ist, spielt; die anderen sehen die Züge, sobald sie gespeichert sind.
 
 Sind alle Plätze besetzt, sehen nur noch die Mitspieler die Partie. Zuschauen geht erst nach dem Ende, sonst ließe sich der Nebel mit einem zweiten Fenster umgehen.
 
 KI-Gegner in Online-Partien rechnet das Gerät des Spielers, der gerade seinen Zug beendet hat. Schließt er den Tab, bevor die KI fertig ist, rechnet nach zwei Minuten das Gerät eines anderen Mitspielers weiter.
 
-**Deine Online-Partien** stehen im Menü unter „Spielen“, wer am Zug ist zuerst. Mit dem Profil-Code siehst du sie auch auf einem anderen Gerät.
+**Deine Online-Partien** stehen im Menü unter „Spielen“, wer am Zug ist zuerst. Mit dem Profil-Code siehst du sie auch auf einem anderen Gerät. Als installierte Web-App zeigt das App-Symbol, in wie vielen Partien du dran bist.
+
+**Revanche:** Nach dem Ende legt „Revanche anbieten“ eine neue Partie mit gleich vielen Mitspielern und neuer Karte an. Die anderen sehen im Ergebnis der alten Partie „Zur Revanche“ und landen mit einem Tipp in derselben neuen Partie.
 
 **Aufgeben und Abwesende:** Im Menü einer laufenden Partie gibt „Aufgeben“ deinen Stamm an die KI, die Partie läuft für die anderen weiter. Kommt ein Mitspieler nicht mehr, kannst du einen nie besetzten Platz sofort mit der KI füllen und den Stamm eines Spielers, der seit 24 Stunden nicht gezogen hat, an die KI geben. Partien, die 30 Tage ruhen, werden gelöscht.
 

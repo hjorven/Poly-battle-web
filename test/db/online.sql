@@ -207,3 +207,26 @@ select set_config('realtime.topic', 'match-x', false) is not null as h \gset
 select 'Klingel auf match-x lesen: ' || (select count(*) from realtime.messages);
 select set_config('realtime.topic', 'chat-x', false) is not null as h \gset
 select 'Kanal chat-x lesen: ' || (select count(*) from realtime.messages);
+-- Mitspieler: Codes, Revanche, offene Partien
+reset role;
+select 'jede Partie hat einen Code: ' || (count(*) filter (where code ~ '^[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{6}$') = count(*)) from public.matches;
+select code as c3 from public.matches where id = :'m3' \gset
+set role anon;
+select 'Code nachschlagen: ' || (public.pb_code_lookup(lower(substr(:'c3', 1, 3)) || '-' || substr(:'c3', 4)) = :'m3'::uuid);
+select 'falscher Code: ' || coalesce(public.pb_code_lookup('ZZZZZZ')::text, 'null') || ', Unsinn: ' || coalesce(public.pb_code_lookup('x; drop')::text, 'null');
+select 'Revanche laufende Partie: ' || pg_temp.fails($$select public.pb_rematch('$$ || :'mid' || $$', 'AAAAAAAAAAAAAAAAAAAA', '$$ || :'st' || $$')$$);
+select 'Revanche Fremder: ' || pg_temp.fails($$select public.pb_rematch('$$ || :'m3' || $$', 'CCCCCCCCCCCCCCCCCCCC', '$$ || :'st' || $$')$$);
+select 'Revanche falsche Größe: ' || pg_temp.fails($$select public.pb_rematch('$$ || :'m3' || $$', 'BBBBBBBBBBBBBBBBBBBB', jsonb_set('$$ || :'st' || $$'::jsonb, '{ai}', '["player_2"]'))$$);
+select public.pb_rematch(:'m3', 'BBBBBBBBBBBBBBBBBBBB', :'st'::jsonb) as rm \gset
+select 'B startet Revanche: role=' || ((:'rm'::jsonb)->>'role') || ' neu=' || ((:'rm'::jsonb)->'match'->>'id' <> :'m3');
+select 'alte Partie zeigt Revanche: ' || (public.pb_get_match(:'m3', 'AAAAAAAAAAAAAAAAAAAA')->'match'->>'rematch' = (:'rm'::jsonb)->'match'->>'id');
+select 'A klickt auch Revanche: role=' || (public.pb_rematch(:'m3', 'AAAAAAAAAAAAAAAAAAAA', :'st'::jsonb)->>'role') || ' gleiche Partie=' || (public.pb_get_match(:'m3', 'AAAAAAAAAAAAAAAAAAAA')->'match'->>'rematch' = (:'rm'::jsonb)->'match'->>'id');
+select 'offene Partien vorher: ' || jsonb_array_length(public.pb_open_matches());
+select public.create_match(:'st'::jsonb, 'EEEEEEEEEEEEEEEEEEEE')->>'id' as m9 \gset
+select 'Fremder stellt in Liste: ' || pg_temp.fails($$select public.pb_set_listed('$$ || :'m9' || $$', 'BBBBBBBBBBBBBBBBBBBB', true)$$);
+select 'E stellt in Liste: ' || public.pb_set_listed(:'m9', 'EEEEEEEEEEEEEEEEEEEE', true);
+select 'offene Partien: ' || jsonb_array_length(public.pb_open_matches()) || ' frei=' || ((public.pb_open_matches()->0->>'humans')::int - (public.pb_open_matches()->0->>'joined')::int) || ' ohne Stand=' || (public.pb_open_matches()->0->'game_state' is null);
+select 'B tritt bei: ' || (public.join_match(:'m9', 'BBBBBBBBBBBBBBBBBBBB')->>'role');
+select 'voll, nicht mehr offen: ' || jsonb_array_length(public.pb_open_matches());
+select 'direkt Spalte ändern: ' || pg_temp.fails($$update public.matches set listed = true$$);
+reset role;

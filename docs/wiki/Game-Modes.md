@@ -21,15 +21,17 @@ A handover screen appears between turns so that nobody sees the other player's m
 
 ## Online
 
-1. Choose **Online** – the game creates a match and shows a link.
-2. Share the link. Whoever opens it takes a free seat.
+1. Choose **Online** – the game creates a match and shows a link and a six-character **game code** (without easily confused characters such as 0/O or 1/I).
+2. Share the link or the code. Whoever opens the link or enters the code in the menu under “Join online” takes a free seat. Whoever created the match can also choose “List in open games”: then anyone can see it under “Show open games” (only seats, map size and age, no names).
 3. Whoever's turn it is plays; the others see the moves as soon as they are saved.
 
 Once all seats are taken, only the players can see the match. Spectating is only possible after the end, otherwise the fog could be bypassed with a second window.
 
 AI opponents in online matches are computed by the device of the player who just ended their turn. If that player closes the tab before the AI is done, another player's device takes over after two minutes.
 
-**Your online matches** are listed in the menu under **Spielen** (Play), with the ones where it is your turn first. With the profile code you can see them on another device too.
+**Your online matches** are listed in the menu under **Spielen** (Play), with the ones where it is your turn first. With the profile code you can see them on another device too. As an installed web app, the app icon shows in how many matches it is your turn.
+
+**Rematch:** after the end, “Offer a rematch” creates a new match with the same number of players and a new map. The others see “To the rematch” in the result of the old match and land in the same new match with one tap.
 
 **Resigning and absent players:** in the menu of a running match, **Aufgeben** (Resign) hands your tribe over to the AI, and the match continues for the others. If a player stops showing up, you can fill a seat that was never taken with the AI right away, and hand the tribe of a player who has not moved for 24 hours over to the AI. Matches that are idle for 30 days are deleted.
 

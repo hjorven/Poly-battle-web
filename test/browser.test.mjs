@@ -870,6 +870,57 @@ await test('Online langsam: „Verbinde …“, gesperrte Knöpfe, späte Antwor
   await page.context().close();
 });
 
+await test('Online mitspielen: offene Partien, Partie-Code eingeben, Code im Einladungsfeld, Revanche-Knopf', async () => {
+  const page = await open('pc');
+  const state = await page.evaluate(() => window.__pb.R.createGame(5, 2));
+  const calls = [];
+  await page.unroute(/supabase\.co/);
+  await page.route(/supabase\.co/, route => {
+    const url = route.request().url();
+    const body = route.request().postData() ? JSON.parse(route.request().postData()) : {};
+    const fn = (url.match(/rpc\/(\w+)/) || [])[1];
+    calls.push({ fn, body });
+    const json = v => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(v) });
+    if (fn === 'pb_open_matches') return json([{ id: 'open-1', code: 'ABCDEF', humans: 3, joined: 1, ai: 1, mapSize: 'small', round: 1, created_at: new Date(Date.now() - 5 * 60000).toISOString() }]);
+    if (fn === 'pb_code_lookup') return json(body.p_code === 'K7M2QX' ? 'id-1' : null);
+    if (fn === 'join_match') return json({ role: 'player_2', match: { id: body.p_id, code: 'K7M2QX', game_state: state, joined: ['player_1', 'player_2'], humans: ['player_1', 'player_2'], last_move_at: null } });
+    if (fn === 'pb_get_match') return json({ role: 'player_2', match: { id: body.p_id, code: 'K7M2QX', game_state: state, joined: ['player_1', 'player_2'], humans: ['player_1', 'player_2'], last_move_at: null } });
+    if (fn === 'pb_rematch') return json({ role: 'player_1', match: { id: 'id-2', code: 'NEW234', game_state: body.p_state, joined: ['player_1'], humans: ['player_1', 'player_2'], last_move_at: null } });
+    return json([]);
+  });
+  await page.click('[data-mtab="play"]');
+  assert.ok(!calls.some(c => c.fn === 'pb_open_matches'), 'Liste erst auf Knopfdruck');
+  await page.click('#openListBtn');
+  await page.waitForSelector('#open-matches [data-open="open-1"]');
+  assert.match(await page.textContent('#open-matches'), /2 Plätze frei · 4 Spieler · Kleine Karte/);
+  // Unbekannter Code: Hinweis, Menü bleibt.
+  await page.fill('#joinCode', 'zzz-zzz');
+  await page.press('#joinCode', 'Enter');
+  await page.waitForFunction(() => /keiner Partie/.test(document.getElementById('toast-area').textContent));
+  assert.strictEqual(await page.evaluate(() => location.hash), '');
+  // Code mit Kleinbuchstaben und Bindestrich: wird normalisiert, Partie öffnet.
+  await page.fill('#joinCode', 'k7m-2qx');
+  await page.press('#joinCode', 'Enter');
+  await page.waitForFunction(() => location.hash === '#id-1' && window.__pb.app.online && window.__pb.app.myRole === 'player_2');
+  assert.ok(calls.some(c => c.fn === 'pb_code_lookup' && c.body.p_code === 'K7M2QX'));
+  await page.click('#menuBtn');
+  assert.strictEqual(await page.textContent('#inviteCode'), 'K7M2QX');
+  assert.ok(await page.$eval('#listBtn', b => b.classList.contains('hidden')), 'Liste nur für den Gastgeber');
+  // Partie vorbei: Revanche anbieten legt eine neue Partie mit 2 Menschen an.
+  await page.evaluate(() => { document.getElementById('menu-overlay').classList.add('hidden'); const st = window.__pb.app.state; st.winner = 'player_1'; st.endReason = 'conquest'; window.__pb.sync(); });
+  await page.waitForSelector('#winner-overlay:not(.hidden)');
+  assert.strictEqual(await page.textContent('#winnerRetry'), 'Revanche anbieten');
+  await page.click('#winnerRetry');
+  await page.waitForFunction(() => location.hash === '#id-2');
+  const rm = calls.find(c => c.fn === 'pb_rematch');
+  assert.strictEqual(rm.body.p_id, 'id-1');
+  assert.strictEqual(rm.body.p_state.players.length - rm.body.p_state.ai.length, 2, 'zwei menschliche Plätze');
+  // Echtzeit-Kanal (WebSocket) gibt es im Test nicht: dessen Fehlermeldung ist erwartet.
+  page.errors = page.errors.filter(e => !/WebSocket connection/.test(e));
+  noErrors(page);
+  await page.context().close();
+});
+
 await test('Online: Server hängt, Bestenliste meldet nach der Zeitgrenze „Keine Verbindung“', async () => {
   const page = await open('pc');
   await page.unroute(/supabase\.co/);
