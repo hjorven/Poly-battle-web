@@ -314,6 +314,17 @@ export function cityTiles(state, city) {
   return territory(city).filter(([q, r]) => tileCity(state, q, r) === city);
 }
 
+// Land je Stamm: Stadtfelder plus Stadtgebiet (jedes Feld zählt nur einmal).
+export function landCounts(state) {
+  /** @type {Record<string, number>} */
+  const out = {};
+  for (const c of state.cities) {
+    if (!c.owner) continue;
+    out[c.owner] = (out[c.owner] || 0) + 1 + cityTiles(state, c).length;
+  }
+  return out;
+}
+
 // Ertrag eines Gebäudes: fester Wert plus Nachbarschaftsbonus (Windmühle je
 // Farm, Schmelzhütte je Mine, Markt je Gebäude) – nur eigene Nachbarfelder.
 export function improvementIncome(state, owner, type, q, r) {

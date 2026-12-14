@@ -28,7 +28,7 @@ Die Karte ist die Hauptsache; alles Weitere liegt in schwebenden Kärtchen an de
 | Wo | Was |
 |---|---|
 | oben links | deine Sterne (groß), darunter, wie viele nächste Runde dazukommen; die Runde |
-| oben Mitte | alle Stämme mit ihren Sternen; der Stamm am Zug ist grün umrandet |
+| oben Mitte | alle Stämme mit ihren Sternen; der Stamm am Zug ist grün umrandet; der farbige Balken unten im Kärtchen zeigt den Anteil am vergebenen Land |
 | oben rechts | Forschung, Übersicht, Ton, Menü, **bereit** (springt zur nächsten Einheit, die noch handeln kann) und **Zug beenden** |
 | unten rechts | Minikarte (antippen springt dorthin), darüber die Kamera-Knöpfe |
 
@@ -51,6 +51,10 @@ Die Karte ist die Hauptsache; alles Weitere liegt in schwebenden Kärtchen an de
 **Ausbauen** in der Werkzeugreihe öffnet eine 3D-Ansicht des Stadtgebiets: Ziehen dreht sie, Mausrad oder zwei Finger zoomen. Über jedem Feld steht, was dort ist und was es bringt. Orange markierte Felder kannst du sofort bebauen. Tippe ein Feld an und wähle rechts das Gebäude; jedes zeigt, wie viele Sterne es pro Runde mehr bringt – auch, wenn ein Nachbar mitprofitiert (z. B. Windmühle neben einer neuen Farm, grün markiert). Tippst du das Stadtfeld selbst an, kannst du dort auch Einheiten ausbilden. Was erst nach weiterer Forschung geht, steht klein darunter.
 
 Wächst eine Stadt auf eine neue Stufe, wählst du eine Belohnung (siehe [Städte und Gebäude](Staedte-und-Gebaeude)).
+
+## Grenzen
+
+Das Land jedes Stammes (Stadtfelder und Stadtgebiet) ist an seinen Rändern in der Stammesfarbe umrandet. Gewinnt ein Stamm Land dazu, etwa durch eine Eroberung, eine neue Stadt oder die Grenzerweiterung, rollt die neue Grenze von der Stadt aus über die Felder. Zu Beginn jeder Partie markiert ein Ring in deiner Farbe deine Hauptstadt.
 
 ## Söldnerlager
 

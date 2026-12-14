@@ -30,7 +30,7 @@ The map comes first; everything else sits in floating cards along the edges:
 | Where | What |
 |---|---|
 | top left | your stars (large), below them how many you will get next turn; the turn number |
-| top centre | all tribes with their stars; the tribe whose turn it is has a green outline |
+| top centre | all tribes with their stars; the tribe whose turn it is has a green outline; the coloured bar at the bottom of each card shows its share of the claimed land |
 | top right | research, overview, sound, menu, **bereit** (ready – jumps to the next unit that can still act) and **Zug beenden** (End turn) |
 | bottom right | minimap (tap to jump there), with the camera buttons above it |
 
@@ -53,6 +53,10 @@ The map comes first; everything else sits in floating cards along the edges:
 **Ausbauen** (Build) in the toolbar opens a 3D view of the city area: drag to rotate, mouse wheel or two fingers to zoom. Each tile shows what is there and what it yields. Tiles marked orange can be built on right away. Tap a tile and choose the building on the right; each one shows how many extra stars per turn it brings – including when a neighbour benefits too (for example a windmill next to a new farm, marked green). Tap the city tile itself to train units there as well. Things that need more research are listed in small print below.
 
 When a city grows to a new level, you choose a reward (see [Cities and Buildings](Cities-and-Buildings)).
+
+## Borders
+
+Each tribe's land (city tiles and city area) is outlined along its edges in the tribe's colour. When a tribe gains land, for example by a capture, a new city or the border expansion, the new border rolls out across the tiles from the city. At the start of every game, a ring in your colour marks your capital.
 
 ## Mercenary camps
 

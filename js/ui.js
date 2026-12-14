@@ -8,7 +8,7 @@ import {
   terrainAt, defenceBonus, canImprove, resourceAt, improvementAt, cityTiles, canBuyPop,
   canFound, canTrain, pendingLevel, rewardOptions, canChooseReward, score, scoreBreakdown, ranking,
   bridgeOptions, canBuildBridge, destroyableBridges, disbandRefund, unitOptions, cityView, canRegenerate,
-  hpCap, unitCost, tribeOf, cityAt, unitAt, cityPorts, improvementIncome, tradeOption, hireOption, incomeFor, tileYield, improvePreview, monumentProgress, threatenedCities, loadOptions, unloadOptions, upgradeOption, improvementCost, defenseOf, players as playersOf, alive, atPeace, hasMet, canOfferPeace, pendingOffer
+  hpCap, unitCost, tribeOf, cityAt, unitAt, cityPorts, improvementIncome, tradeOption, hireOption, incomeFor, tileYield, improvePreview, monumentProgress, threatenedCities, loadOptions, unloadOptions, upgradeOption, improvementCost, defenseOf, players as playersOf, alive, atPeace, hasMet, canOfferPeace, pendingOffer, landCounts
 } from './rules.js';
 import { DIRS, toWorld, hexDistance } from './hex.js';
 import { openCityView, closeCityView, cityViewPick, cityViewProject, setCityViewMarks, project, setViewInset, getShake, setShake, getGraphics, setGraphics } from './render.js';
@@ -368,7 +368,7 @@ export function toast(text, cls = '') {
   setTimeout(() => el.remove(), 2700);
 }
 
-function chip(player, state, ctx) {
+function chip(player, state, ctx, land = null) {
   const s = num(state.stars[player]);
   const cities = state.cities.filter(c => c.owner === player).length;
   const units = state.units.filter(u => u.owner === player).length;
@@ -384,8 +384,11 @@ function chip(player, state, ctx) {
       <span class="dead-tag">besiegt${e ? ` · Runde ${num(e.round)}` : ''}</span>
     </div>`;
   }
-  const meta = `${cities} ${cities === 1 ? 'Stadt' : 'Städte'}, ${units} ${units === 1 ? 'Einheit' : 'Einheiten'}${state.turnLimit ? `, ${score(state, player)} Punkte` : ''}`;
+  const share = land ? Math.round(100 * (land.by[player] || 0) / Math.max(1, land.total)) : 0;
+  const meta = `${cities} ${cities === 1 ? 'Stadt' : 'Städte'}, ${units} ${units === 1 ? 'Einheit' : 'Einheiten'}${state.turnLimit ? `, ${score(state, player)} Punkte` : ''}${land ? `, ${share} % des Landes` : ''}`;
+  // Unten im Chip: Anteil am vergebenen Land als Balken in der Stammesfarbe.
   return `<div class="chip ${active ? 'active' : ''}" title="${name}: ${s} Sterne, ${esc(meta)}">
+    ${land ? `<span class="land" style="width:${share}%;background:${hex(playerColor(state, player))}"></span>` : ''}
     <span class="dot" style="background:${hex(playerColor(state, player))}"></span>
     <span>${name}${ctx.mode === 'online' && me ? ' (du)' : ''}</span>
     <span class="stars">${s}</span>
@@ -397,7 +400,10 @@ export function updateStrip(state, ctx) {
   const players = state.players && state.players.length ? state.players : ['player_1', 'player_2'];
   // Besiegte Stämme ans Ende.
   const order = [...players.filter(p => state.cities.some(c => c.owner === p)), ...players.filter(p => !state.cities.some(c => c.owner === p))];
-  $('player-strip').innerHTML = order.map(p => chip(p, state, ctx)).join('');
+  const by = landCounts(state);
+  const total = Object.values(by).reduce((a, b) => a + b, 0);
+  const land = total ? { by, total } : null;
+  $('player-strip').innerHTML = order.map(p => chip(p, state, ctx, land)).join('');
   // Groß links: Sterne des Spielers, der hier handelt, und was nächste Runde dazukommt.
   const me = ctx.actAs && state.players.includes(ctx.actAs) ? ctx.actAs : ctx.viewer;
   const tr = $('treasury');
