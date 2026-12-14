@@ -1,3 +1,4 @@
+// @ts-check
 // Admin-/Kreativ-Werkzeuge (nur für den Entwickler, per Code freigeschaltet).
 // Reine Spiellogik auf dem Spielstand – die Oberfläche steht in admin-panel.js.
 // Jede Änderung markiert das Spiel (state.admin): keine Bestenliste.

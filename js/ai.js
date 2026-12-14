@@ -1,3 +1,4 @@
+// @ts-check
 import * as R from './rules.js';
 import { UNITS, IMPROVEMENTS, TECHS, BRIDGE, ROAD, MAP_W, MAP_H, VISION } from './config.js';
 import { hexDistance, hk, forEachHex, neighbors as hexNeighbors } from './hex.js';
@@ -1096,7 +1097,7 @@ function planStep(state, player) {
   }
 
   for (const c of R.citiesFor(state, player)) {
-    const cost = R.popCost(c, state);
+    const cost = R.popCost(c);
     if (c.pop < 5 && state.stars[player] >= cost + 3 && R.canBuyPop(state, c, player).ok) {
       return { kind: 'buyPop', city: c };
     }

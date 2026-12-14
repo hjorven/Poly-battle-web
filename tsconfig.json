@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "strict": false,
+    "skipLibCheck": true,
+    "types": [],
+    "paths": {
+      "three": [
+        "./vendor/three/three.module.min.js"
+      ],
+      "three/addons/*": [
+        "./vendor/three/addons/*"
+      ]
+    }
+  },
+  "include": [
+    "js/**/*.js",
+    "types/**/*.d.ts",
+    "types/**/*.js"
+  ]
+}
