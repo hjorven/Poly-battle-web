@@ -40,7 +40,9 @@ The map comes first; everything else sits in floating cards along the edges:
 
 **Overview:** tabs for cities (level, income and what needs doing: choose a reward, train, under threat), army, diplomacy and monuments with progress (“12 of 20 technologies”). Tapping a city or unit jumps to it.
 
-**Light or dark:** in the menu under **Spielen** (Play), game settings, **Darstellung** (Appearance): system, light or dark.
+**Light or dark:** in the menu under **Einstellungen** (Settings), **Darstellung** (Appearance): system, light or dark.
+
+**Settings:** the **Einstellungen** (Settings) tab in the menu collects sound on/off and volume, graphics quality (high, medium, low: lower resolution, no shadows, fewer effects), camera shake, fast opponent turns (the AI's animations and pauses run about three times as fast), game tips, notifications, language, view and appearance.
 
 ## Developing cities
 

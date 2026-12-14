@@ -32,7 +32,7 @@ KI-Gegner in Online-Partien rechnet das Gerät des Spielers, der gerade seinen Z
 
 **Aufgeben und Abwesende:** Im Menü einer laufenden Partie gibt „Aufgeben“ deinen Stamm an die KI, die Partie läuft für die anderen weiter. Kommt ein Mitspieler nicht mehr, kannst du einen nie besetzten Platz sofort mit der KI füllen und den Stamm eines Spielers, der seit 24 Stunden nicht gezogen hat, an die KI geben. Partien, die 30 Tage ruhen, werden gelöscht.
 
-**Wenn du dran bist:** Kommt der Zug deines Mitspielers an, hörst du einen Ton. Liegt der Tab im Hintergrund, blinkt sein Titel „Du bist am Zug“. Unter Spieleinstellungen, „Mitteilung, wenn du online am Zug bist“, kannst du zusätzlich Browser-Mitteilungen einschalten. Auf iPad und iPhone zeigt Safari Mitteilungen nur für installierte Web-Apps, dort bleiben Ton und Titel.
+**Wenn du dran bist:** Kommt der Zug deines Mitspielers an, hörst du einen Ton. Liegt der Tab im Hintergrund, blinkt sein Titel „Du bist am Zug“. Unter „Einstellungen“, „Mitteilung, wenn du online am Zug bist“, kannst du zusätzlich Browser-Mitteilungen einschalten. Auf iPad und iPhone zeigt Safari Mitteilungen nur für installierte Web-Apps, dort bleiben Ton und Titel.
 
 ## Herausforderungen und Kampagne
 

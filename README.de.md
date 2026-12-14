@@ -12,7 +12,7 @@ Ein rundenbasiertes Strategiespiel auf einer Sechseck-Karte in Low-Poly-3D, ange
 
 [English](README.md) · **Deutsch**
 
-> **Hinweis:** Das Spiel gibt es auf Deutsch und Englisch. Es folgt der Sprache des Browsers; umstellen lässt es sich im Menü unter **Spieleinstellungen → Sprache**.
+> **Hinweis:** Das Spiel gibt es auf Deutsch und Englisch. Es folgt der Sprache des Browsers; umstellen lässt es sich im Menü unter **Einstellungen → Sprache**.
 
 <p align="center">
   <img src="docs/hero.webp" alt="Gezeichnete Draufsicht auf eine Sechseck-Karte: in der Mitte eine Stadt, ihr Gebiet in Limettengrün umrandet, ringsum Felder, Wälder, Wasser und Minen" width="100%">

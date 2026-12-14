@@ -350,9 +350,26 @@ function updateSelection() {
 
 // Einheit wählen. Eine neu gewählte Einheit zeigt nur die kleine Leiste;
 // `open` öffnet direkt das Info-Menü.
+// Auswahlklang je Einheitenart: Schiffe tiefer, Luft höher, Reiter heller, Riesen dumpf.
+function unitPitch(type) {
+  const u = UNITS[type];
+  if (!u) return 1;
+  const ab = u.abilities || [];
+  if (ab.includes('water')) return 0.8;
+  if (ab.includes('air')) return 1.3;
+  if (u.hp >= 20) return 0.66;
+  if (u.move >= 3) return 1.15;
+  if (u.range >= 2) return 1.06;
+  return 1;
+}
+
 function selectUnit(id, open = false) {
   const same = app.sel && app.sel.kind === 'unit' && app.sel.id === id;
-  if (!same) app.pending = null;
+  if (!same) {
+    app.pending = null;
+    const u = app.state && R.findUnit(app.state, id);
+    if (u) sfx('select', { pitch: unitPitch(u.type) });
+  }
   app.sel = { kind: 'unit', id };
   app.panelOpen = open || (same && app.panelOpen);
 }
@@ -626,7 +643,11 @@ function announce(events) {
       ui.toast(!ev.to ? 'Stadt neutralisiert' : ev.from ? `Stadt erobert! (${needName(app.state, ev.to)})` : `Dorf eingenommen! (${needName(app.state, ev.to)})`, 'good');
       if (ev.from && R.isBot(app.state, ev.from) && ev.to === viewer()) quote(ev.from, 'loseCity');
       sfx('capture');
-      if (ev.city) render.celebrate(ev.city.q, ev.city.r, R.playerColor(app.state, ev.to), true);
+      if (ev.city) {
+        render.celebrate(ev.city.q, ev.city.r, R.playerColor(app.state, ev.to), true);
+        render.dust(ev.city.q, ev.city.r, true);
+        render.shake(ev.from ? 0.6 : 0.35);
+      }
     } else if (ev.kind === 'bounty') {
       if (ev.player === actAs()) ui.toast(`Gegner besiegt: +${ev.stars} Stern Beute`, 'good');
     } else if (ev.kind === 'provoke') {
@@ -861,6 +882,7 @@ async function doImprove(city, type, q, r) {
   ui.toast(`${def ? def.name + ' gebaut' : 'Gebäude gebaut'}`, 'good');
   sfx(def && def.monument ? 'win' : 'build');
   render.celebrate(q, r, def && def.monument ? 0xfacc15 : 0x86efac, !!(def && def.monument));
+  if (def && def.monument) render.shake(0.3);
   await render.syncBoard(app.state, viewer());
   await afterAction();
 }
@@ -1101,6 +1123,13 @@ async function playBotStep(step, player) {
     }
     return true;
   }
+  for (const e of res.events || []) {
+    if (e.kind === 'capture' && e.city && seen(e.city.q, e.city.r)) {
+      render.dust(e.city.q, e.city.r, true);
+      render.shake(e.from === human ? 0.6 : 0.3);
+      sfx('capture', { pitch: e.from === human ? 0.75 : 1 });
+    }
+  }
   if (step.kind === 'move' && (res.events || []).some(e => e.kind === 'capture' && e.from === human)) {
     ui.toast(`${needName(app.state, player)} hat eine deiner Städte erobert!`, 'warn');
   }
@@ -1120,6 +1149,11 @@ function botsToRun() {
   return app.mode === 'online' && app.botDriver;
 }
 
+// Menü-Einstellung „Gegnerzüge: Schnell“ (localStorage `pb_fast`).
+function fastBots() {
+  try { return localStorage.getItem('pb_fast') === '1'; } catch (e) { return false; }
+}
+
 async function maybeBot() {
   if (app.busy || !botsToRun()) return;
   const gen = app.gen;
@@ -1128,46 +1162,54 @@ async function maybeBot() {
   app.busy = true;
   app.sel = null;
   refresh();
-  await sleep(250);
-  if (stale()) return;
-  while (R.isBot(app.state, app.state.turn) && !app.state.winner && !humanDefeated()) {
-    const player = app.state.turn;
-    let steps = 0;
-    while (app.state.turn === player && !app.state.winner) {
-      if (stale()) return;
-      let step = null;
-      let shown = false;
-      // Admin-Panel: pausierte KI beendet ihren Zug sofort.
-      if (app.adminPauseAi) break;
-      try {
-        step = botStep(app.state, player);
-        if (!step) break;
-        shown = await playBotStep(step, player);
-      } catch (e) {
-        // Ein Fehler in einem KI-Schritt darf das Spiel nie einfrieren:
-        // Zug dieser KI beenden und weiterspielen.
-        console.error('KI-Fehler', step && step.kind, e);
-        break;
+  // Schnelle Gegnerzüge (Menü): Animationen und Pausen der KI kürzer.
+  const fast = fastBots();
+  const pause = ms => sleep(fast ? Math.round(ms * 0.35) : ms);
+  render.setTimeScale(fast ? 0.4 : 1);
+  try {
+    await pause(250);
+    if (stale()) return;
+    while (R.isBot(app.state, app.state.turn) && !app.state.winner && !humanDefeated()) {
+      const player = app.state.turn;
+      let steps = 0;
+      while (app.state.turn === player && !app.state.winner) {
+        if (stale()) return;
+        let step = null;
+        let shown = false;
+        // Admin-Panel: pausierte KI beendet ihren Zug sofort.
+        if (app.adminPauseAi) break;
+        try {
+          step = botStep(app.state, player);
+          if (!step) break;
+          shown = await playBotStep(step, player);
+        } catch (e) {
+          // Ein Fehler in einem KI-Schritt darf das Spiel nie einfrieren:
+          // Zug dieser KI beenden und weiterspielen.
+          console.error('KI-Fehler', step && step.kind, e);
+          break;
+        }
+        ui.updateStrip(app.state, ctx());
+        // Sichtbare Schritte kurz zeigen; unsichtbare nur gelegentlich dem
+        // Browser Luft lassen, damit die Seite bedienbar bleibt.
+        if (shown) await pause(260);
+        else if (steps % 8 === 0) await sleep(0);
+        if (stale()) return;
+        steps++;
+        if (steps > 220) break;
       }
-      ui.updateStrip(app.state, ctx());
-      // Sichtbare Schritte kurz zeigen; unsichtbare nur gelegentlich dem
-      // Browser Luft lassen, damit die Seite bedienbar bleibt.
-      if (shown) await sleep(260);
-      else if (steps % 8 === 0) await sleep(0);
       if (stale()) return;
-      steps++;
-      if (steps > 220) break;
+      if (app.state.turn === player && !app.state.winner) {
+        R.endTurn(app.state);
+        await render.syncBoard(app.state, viewer());
+        ui.updateStrip(app.state, ctx());
+      }
+      // Online nach jeder KI speichern: zeigt den anderen den Fortschritt und
+      // hält die Partie lebendig, auch wenn mehrere KIs lange rechnen.
+      if (app.online && R.isBot(app.state, app.state.turn) && !app.state.winner) await saveOnline();
+      if (stale()) return;
     }
-    if (stale()) return;
-    if (app.state.turn === player && !app.state.winner) {
-      R.endTurn(app.state);
-      await render.syncBoard(app.state, viewer());
-      ui.updateStrip(app.state, ctx());
-    }
-    // Online nach jeder KI speichern: zeigt den anderen den Fortschritt und
-    // hält die Partie lebendig, auch wenn mehrere KIs lange rechnen.
-    if (app.online && R.isBot(app.state, app.state.turn) && !app.state.winner) await saveOnline();
-    if (stale()) return;
+  } finally {
+    if (run === app.botRun) render.setTimeScale(1);
   }
   app.busy = false;
   persist();

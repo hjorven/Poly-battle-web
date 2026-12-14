@@ -273,20 +273,27 @@ async function runDevice(dev) {
   if (!(await page.isVisible('#menu-overlay'))) await page.evaluate(() => document.getElementById('menu-overlay').classList.remove('hidden'));
   await record(page, dev, 'Menü: Spielen');
   // Jeden Einstellungs-Knopf und jeden Stamm drücken.
-  const chips = await page.$$eval('#mpane-play [data-gamemode], #mpane-play [data-mapsize], #mpane-play [data-maptype], #mpane-play [data-ai], #mpane-play [data-bots], #mpane-play [data-humans], #mpane-play [data-onlinebots], #mpane-play [data-stars], #mpane-play [data-theme-pick]', l => l.map(e => { const a = [...e.attributes].find(x => x.name.startsWith('data-')); return `[${a.name}="${a.value}"]`; }));
+  const chips = await page.$$eval('#mpane-play [data-gamemode], #mpane-play [data-mapsize], #mpane-play [data-maptype], #mpane-play [data-ai], #mpane-play [data-bots], #mpane-play [data-humans], #mpane-play [data-onlinebots], #mpane-play [data-stars]', l => l.map(e => { const a = [...e.attributes].find(x => x.name.startsWith('data-')); return `[${a.name}="${a.value}"]`; }));
   for (const c of chips) await page.click(c, { timeout: 8000 }).catch(e => results.push({ device: dev.label, state: 'Menü: Einstellung ' + c, issues: [{ kind: 'nicht klickbar', el: c, info: e.message.split('\n')[0] }], count: 1 }));
   await record(page, dev, 'Menü: Spielen nach allen Einstellungen');
-  await page.click('[data-theme-pick="light"]').catch(() => {});
   const tribes = await page.$$eval('#tribe-pick button', l => l.length);
   for (let i = 0; i < tribes; i++) {
     await page.locator('#tribe-pick button').nth(i).click({ timeout: 2000 }).catch(() => {});
   }
   await record(page, dev, 'Menü: Stammwahl (letzter Stamm)');
-  for (const t of ['campaign', 'board', 'profile', 'help']) {
+  for (const t of ['campaign', 'board', 'profile', 'settings', 'help']) {
     await page.click(`[data-mtab="${t}"]`);
     await page.waitForTimeout(300);
-    await record(page, dev, `Menü: ${{ campaign: 'Kampagne', board: 'Bestenliste', profile: 'Profil', help: 'Anleitung' }[t]}`);
+    await record(page, dev, `Menü: ${{ campaign: 'Kampagne', board: 'Bestenliste', profile: 'Profil', settings: 'Einstellungen', help: 'Anleitung' }[t]}`);
     if (t === 'board') { await page.click('[data-board="weekly"]').catch(() => {}); await record(page, dev, 'Menü: Bestenliste Woche'); }
+    if (t === 'settings') {
+      // Jeden Knopf drücken, der nichts neu lädt (Sprache) und nichts erfragt (Mitteilung).
+      const prefs = await page.$$eval('#mpane-settings [data-mute], #mpane-settings [data-volume], #mpane-settings [data-gfx], #mpane-settings [data-shake], #mpane-settings [data-fast], #mpane-settings [data-tips], #mpane-settings [data-theme-pick]', l => l.map(e => { const a = [...e.attributes].find(x => x.name.startsWith('data-')); return `[${a.name}="${a.value}"]`; }));
+      for (const c of prefs) await page.click(c, { timeout: 8000 }).catch(e => results.push({ device: dev.label, state: 'Menü: Einstellung ' + c, issues: [{ kind: 'nicht klickbar', el: c, info: e.message.split('\n')[0] }], count: 1 }));
+      await page.click('[data-theme-pick="light"]').catch(() => {});
+      await page.click('[data-gfx="high"]').catch(() => {});
+      await record(page, dev, 'Menü: Einstellungen nach allen Knöpfen');
+    }
   }
   await page.click('[data-pname]').catch(() => {});
   await record(page, dev, 'Namen wählen');
