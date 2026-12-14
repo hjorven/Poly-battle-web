@@ -92,6 +92,7 @@
         <div class="menu-brand">
           <h1 class="wordmark">Poly Battle</h1>
           <p class="tagline">Rundenbasierte Eroberung im Stil von Battle of Polytopia</p>
+          <p class="tagline tagline-free">Kostenlos, ohne Konto, ohne Werbung</p>
           <p class="menu-legal"><a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz und Namen melden</a></p>
         </div>
         <div id="profile-card"></div>
@@ -112,6 +113,13 @@
             <button id="continueBtn" class="btn primary big mode-wide hidden">Weiterspielen</button>
             <button id="copyLinkBtn" class="btn big mode-wide hidden">Link zum Spiel kopieren</button>
             <div id="online-actions" class="online-actions hidden"></div>
+            <div id="welcome" class="welcome hidden">
+              <div class="welcome-text"><b>Neu hier?</b> Die erste Partie ist kurz: kleine Karte, ein leichter Gegner.</div>
+              <div class="welcome-actions">
+                <button class="btn primary" data-mode="first">Erste Partie starten</button>
+                <button class="btn ghost" data-mode="learn">Erst das Tutorial</button>
+              </div>
+            </div>
             <div class="mode-grid">
               <button class="btn primary big mode" data-mode="bot">Gegen KI<span class="sub">Allein gegen 1 bis 5 Stämme</span></button>
               <button class="btn big mode daily-btn" data-mode="daily" id="dailyBtn">Tagesherausforderung</button>
@@ -120,6 +128,7 @@
               <button class="btn big mode" data-mode="online">Online<span class="sub">Link teilen und gegeneinander spielen</span></button>
               <button class="btn big mode ghost" data-mode="tutorial">Tutorial<span class="sub">Lektionen von Grundlagen bis Kampf</span></button>
             </div>
+            <button class="btn big mode-wide quick-btn" data-mode="quick">Schnelle Partie<span class="sub">Kleine Karte, ein Gegner</span></button>
             <div id="my-matches" class="my-matches hidden" aria-live="polite"></div>
           </div>
           <div class="play-tribe">

@@ -925,6 +925,15 @@ body.adm-picking #gameCanvas { cursor: crosshair; }
 #menu-overlay .btn.primary.big.mode .sub { color: var(--on-primary-sub); opacity: 1; }
 #menu-overlay .btn.big.mode.ghost { border: 1px dashed var(--border-strong); }
 .mode-wide { text-align: center !important; min-height: 48px; }
+.menu-top .tagline.tagline-free { margin-top: 2px; color: var(--faint); font-size: 12px; }
+.welcome { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--primary); background: var(--panel); font-size: 13px; line-height: 1.45; }
+.welcome.hidden { display: none; }
+.welcome-text { flex: 1 1 220px; color: var(--muted); }
+.welcome-text b { color: var(--text); }
+.welcome-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.welcome-actions .btn { min-height: 40px; }
+#menu-overlay .quick-btn { display: flex; align-items: baseline; justify-content: center; gap: 8px; flex-wrap: wrap; font-weight: 700; }
+#menu-overlay .quick-btn .sub { font-size: 12px; font-weight: 500; opacity: 0.75; }
 .online-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .online-actions .btn { min-height: 36px; }
 .my-matches { border: 1px solid var(--border); background: var(--panel); }
