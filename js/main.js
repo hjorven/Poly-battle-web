@@ -137,6 +137,12 @@ function turnStartFeedback() {
   const cities = R.citiesFor(st, p);
   const home = cities.find(c => c.isCapital) || cities[0];
   if (home && st.round > 1) render.floatAt(home.q, home.r, `+${R.incomeFor(st, p)}`, '#facc15');
+  // Erster eigener Zug einer Partie: Hauptstadt und Stammesfarbe groß zeigen
+  // (nicht im Tutorial, das führt selbst).
+  if (home && st.round === 1 && !st.tutorial) {
+    render.markStart(home.q, home.r, R.playerColor(st, p));
+    ui.toast(I18N.t('Das bist du: {a}. Deine Hauptstadt ist markiert.', { a: needName(st, p) }), 'good');
+  }
   const grace = R.graceUntil(st);
   const bots = st.players.filter(o => R.isBot(st, o) && R.alive(st, o));
   if (!grace || !bots.some(o => R.graceProtects(st, o, p))) return;

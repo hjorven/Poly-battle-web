@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { HEX_SIZE, TERRAIN, COLORS, MAP_W, MAP_H, hasAbility } from './config.js';
-import { playerColor, isVisible, visibleKeys, cityView, lighthouseKeys, lighthouseFound, roadAt, onRoadNet, useMap } from './rules.js';
-import { toWorld, forEachHex, hk, DIRS } from './hex.js';
+import { playerColor, isVisible, visibleKeys, cityView, lighthouseKeys, lighthouseFound, roadAt, onRoadNet, useMap, territory, tileCity } from './rules.js';
+import { toWorld, forEachHex, hk, DIRS, hexDistance } from './hex.js';
 import { geo, mat, flameMat } from './model-kit.js';
 import { unitBody, passengerOf } from './model-units.js';
 import { buildingNode, buildCity } from './model-buildings.js';
@@ -1032,7 +1032,38 @@ export function setTutorMarker(tile) {
   tutorRing = m;
 }
 
+// Spielbeginn: großer Ring in der Stammesfarbe um die eigene Hauptstadt, der
+// sich zusammenzieht und nach ein paar Sekunden ausblendet.
+let startRing = null;
+export function markStart(q, r, color, ms = 4200) {
+  if (!initialized) return;
+  const key = hk(q, r);
+  if (!tiles.get(key)) return;
+  if (startRing) { idleGroup.remove(startRing); startRing.material.dispose(); }
+  const ringGeo = geo('startRing', () => new THREE.RingGeometry(0.8, 1.0, 6).rotateX(-Math.PI / 2).rotateY(Math.PI / 6));
+  const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  const p = toWorld(q, r);
+  m.position.set(p.x, hexTop(key) + 0.07, p.z);
+  m.renderOrder = 13;
+  m.userData.t0 = performance.now();
+  m.userData.ms = ms;
+  idleGroup.add(m);
+  startRing = m;
+  forceFrame = true;
+}
+
 function stepIdleMarkers(now) {
+  if (startRing) {
+    const k = (now - startRing.userData.t0) / startRing.userData.ms;
+    if (k >= 1) { idleGroup.remove(startRing); startRing.material.dispose(); startRing = null; }
+    else {
+      // Von groß (drei Felder) auf die Stadt zusammenziehen, dann pulsieren und verblassen.
+      const s = k < 0.3 ? 3.2 - (k / 0.3) * 2.1 : 1.1 + Math.sin(now / 200) * 0.06;
+      startRing.scale.set(s, 1, s);
+      startRing.material.opacity = Math.min(1, k * 8) * (k > 0.75 ? (1 - k) / 0.25 : 1) * 0.95;
+      forceFrame = true;
+    }
+  }
   if (tutorRing) {
     tutorRing.material.opacity = 0.55 + Math.sin(now / 220) * 0.4;
     const s = 1.02 + Math.sin(now / 220) * 0.06;
@@ -1389,11 +1420,139 @@ function clearBoard() {
   cityNodes.clear();
   for (const g of lightNodes.values()) scene.remove(g);
   lightNodes.clear();
+  clearBorders(true);
   // Laufende Animationen beenden, damit wartende Promises nicht hängen.
   const pending = tweens;
   tweens = [];
   for (const tw of pending) {
     try { tw.resolve?.(); } catch (e) { /* Knoten bereits entfernt */ }
+  }
+}
+
+// --- Gebietsgrenzen --------------------------------------------------------------
+// Jedes Feld eines Stammes bekommt an Kanten zu fremdem oder freiem Land einen
+// Streifen in der Stammesfarbe (wie die Grenze auf einer Karte). Gezeigt wird,
+// was der Betrachter kennt: erkundete Felder, Städte aus dem Gedächtnis.
+// Wechselt Land den Besitzer (Eroberung, neue Stadt, Grenzerweiterung), rollt
+// die neue Grenze von der Stadt aus wellenförmig auf.
+const BORDER_W = 0.085;
+let borderGroup = null;
+let borderOwners = null;
+let borderSig = '';
+
+function clearBorders(forget = false) {
+  if (borderGroup) {
+    scene.remove(borderGroup);
+    borderGroup.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+    borderGroup = null;
+  }
+  borderSig = '';
+  if (forget) borderOwners = null;
+}
+
+// Besitzer je Feld, so wie der Betrachter die Städte kennt.
+function knownOwners(state, cityViews) {
+  const own = new Map();
+  for (const c of state.cities) {
+    const v = cityViews.get(hk(c.q, c.r));
+    if (!v || !v.owner) continue;
+    own.set(hk(c.q, c.r), v.owner);
+    for (const [q, r] of territory(c)) if (tileCity(state, q, r) === c) own.set(hk(q, r), v.owner);
+  }
+  return own;
+}
+
+// Viereck entlang der Kante in Richtung d, BORDER_W breit nach innen.
+function pushEdge(pos, x, y, z, d) {
+  const p = toWorld(DIRS[d][0], DIRS[d][1]);
+  const a = Math.atan2(p.z, p.x);
+  const k = (HEX_A - BORDER_W) / HEX_A;
+  const R = HEX_R * 0.99;
+  const c1 = [Math.cos(a - Math.PI / 6) * R, Math.sin(a - Math.PI / 6) * R];
+  const c2 = [Math.cos(a + Math.PI / 6) * R, Math.sin(a + Math.PI / 6) * R];
+  const o1 = [x + c1[0], z + c1[1]], o2 = [x + c2[0], z + c2[1]];
+  const i1 = [x + c1[0] * k, z + c1[1] * k], i2 = [x + c2[0] * k, z + c2[1] * k];
+  pos.push(o1[0], y, o1[1], i1[0], y, i1[1], o2[0], y, o2[1]);
+  pos.push(o2[0], y, o2[1], i1[0], y, i1[1], i2[0], y, i2[1]);
+}
+
+function borderMesh(pos, color) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }));
+  m.renderOrder = 2;
+  return m;
+}
+
+function syncBorders(state, cityViews) {
+  const own = knownOwners(state, cityViews);
+  const shown = [];
+  for (const [key, o] of own) { const t = tiles.get(key); if (t && t.seen) shown.push(key + '=' + o); }
+  const sig = shown.sort().join(';');
+  if (sig === borderSig) return;
+  const prev = borderOwners;
+  clearBorders();
+  borderSig = sig;
+  borderOwners = own;
+  borderGroup = new THREE.Group();
+  scene.add(borderGroup);
+  // Neu gewonnenes Land: Mittelpunkt der Welle ist die Stadt, deren Land wechselt.
+  const changed = new Set();
+  if (prev) for (const [key, o] of own) if (prev.get(key) !== o) changed.add(key);
+  const origins = state.cities.filter(c => changed.has(hk(c.q, c.r)));
+  const batch = new Map();
+  let maxDelay = 0;
+  const fresh = [];
+  for (const [key, o] of own) {
+    const t = tiles.get(key);
+    if (!t || !t.seen) continue;
+    const [q, r] = key.split(',').map(Number);
+    const p = toWorld(q, r);
+    const y = t.top + 0.012;
+    const edges = [];
+    for (let d = 0; d < 6; d++) {
+      const nq = q + DIRS[d][0], nr = r + DIRS[d][1];
+      if (own.get(hk(nq, nr)) !== o) edges.push(d);
+    }
+    if (!edges.length) continue;
+    if (changed.has(key)) {
+      const pos = [];
+      for (const d of edges) pushEdge(pos, 0, 0, 0, d);
+      const m = borderMesh(pos, ownerColor(o));
+      m.position.set(p.x, y, p.z);
+      const dist = origins.length ? Math.min(...origins.map(c => hexDistance(c.q, c.r, q, r))) : 0;
+      const delay = dist * 110;
+      maxDelay = Math.max(maxDelay, delay);
+      m.scale.set(0.01, 1, 0.01);
+      m.material.opacity = 0;
+      borderGroup.add(m);
+      fresh.push({ m, delay });
+    } else {
+      if (!batch.has(o)) batch.set(o, []);
+      const pos = batch.get(o);
+      for (const d of edges) pushEdge(pos, p.x, y, p.z, d);
+    }
+  }
+  for (const [o, pos] of batch) borderGroup.add(borderMesh(pos, ownerColor(o)));
+  if (fresh.length) {
+    const grow = 420;
+    const total = maxDelay + grow;
+    const group = borderGroup;
+    addTween({
+      dur: total,
+      update: (t, raw) => {
+        if (group !== borderGroup) return;
+        const ms = raw * total;
+        for (const f of fresh) {
+          const k = Math.max(0, Math.min(1, (ms - f.delay) / grow));
+          const e = 1 - Math.pow(1 - k, 3);
+          // Leicht überschwingen, dann einrasten.
+          const s = k <= 0 ? 0.01 : e * (1 + 0.12 * Math.sin(k * Math.PI));
+          f.m.scale.set(s, 1, s);
+          f.m.material.opacity = 0.9 * e;
+        }
+      }
+    });
   }
 }
 
@@ -1796,6 +1955,7 @@ export function syncBoard(state, viewer = null) {
     cityViews.set(hk(c.q, c.r), view);
     if (view) placeCityNode(state, view);
   }
+  syncBorders(state, cityViews);
 
   const alive = new Set();
   const promises = [];

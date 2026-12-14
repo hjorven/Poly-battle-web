@@ -1490,7 +1490,8 @@ const EN = {
   'Nur Mitspieler können eine Revanche starten': 'Only players of the game can start a rematch',
   'Die Revanche braucht gleich viele Mitspieler': 'The rematch needs the same number of players',
   'Nur wer die Partie angelegt hat, kann sie in die Liste stellen': 'Only whoever created the game can list it',
-  'Zu viele Codes ausprobiert. Versuch es in einer Stunde noch einmal': 'Too many codes tried. Try again in an hour'
+  'Zu viele Codes ausprobiert. Versuch es in einer Stunde noch einmal': 'Too many codes tried. Try again in an hour',
+  'Das bist du: {a}. Deine Hauptstadt ist markiert.': 'This is you: {a}. Your capital is marked.'
 };
 
 export default EN;

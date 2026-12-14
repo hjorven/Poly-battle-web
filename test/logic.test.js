@@ -3076,6 +3076,19 @@ test('Reichweite fremder Einheiten: volle Bewegung plus Angriffsweite, auch nach
   assert.deepStrictEqual(R.threatReach(st, { id: 'x', owner: 'player_2', type: 'nope', q: 1, r: 1 }), { move: new Map(), hit: [] });
 });
 
+test('Land je Stamm: Stadt plus Gebiet, jedes Feld nur einmal', () => {
+  const st = R.createGame(7, 2, { mapSize: 'small' });
+  const by = R.landCounts(st);
+  const mine = st.cities.find(c => c.owner === 'player_1');
+  assert.strictEqual(by.player_1, 1 + R.cityTiles(st, mine).length);
+  assert.ok(!('null' in by) && !Object.keys(by).some(k => !st.players.includes(k)), 'nur Stämme');
+  // Zweite Stadt direkt daneben: geteilte Felder zählen nicht doppelt.
+  const free = st.cities.find(c => !c.owner);
+  free.owner = 'player_1';
+  const tiles = new Set([mine, free].flatMap(c => [c.q + ',' + c.r, ...R.cityTiles(st, c).map(([q, r]) => q + ',' + r)]));
+  assert.strictEqual(R.landCounts(st).player_1, tiles.size);
+});
+
 test('Nach der Partie: Abzeichen, Countdown und Platzierungs-Kästchen', async () => {
   const P = await import('../js/profile.js');
   const base = { won: true, conquest: true, round: 18, margin: 0.05, comeback: false, lost: 0, siegeCaptures: 0, captures: 6, kills: 3, peakCities: 5, monuments: 0, techs: 5, techTotal: 45, ruins: 1, lighthouses: 0, trades: 0 };
