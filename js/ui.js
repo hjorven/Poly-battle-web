@@ -414,7 +414,14 @@ export function updateStrip(state, ctx) {
     tr.title = `${state.stars[me]} Sterne, nächste Runde kommen ${inc} dazu`;
     countStars(tr, me, have);
   } else { tr.innerHTML = ''; shownStars = null; }
-  $('round-label').textContent = 'Runde ' + state.round + (state.turnLimit ? ' / ' + state.turnLimit : '');
+  const rl = $('round-label');
+  rl.textContent = 'Runde ' + state.round + (state.turnLimit ? ' / ' + state.turnLimit : '');
+  // Letzte fünf Runden im Perfektionsmodus hervorheben (Endspurt).
+  const left = state.turnLimit ? state.turnLimit - state.round + 1 : null;
+  const final = left != null && left >= 1 && left <= 5 && !state.winner;
+  rl.classList.toggle('final', final);
+  if (final) rl.title = I18N.t(left === 1 ? 'Letzte Runde' : 'Noch {n} Runden', { n: left });
+  else rl.removeAttribute('title');
   // Testpartie (Admin-Panel) für alle sichtbar markieren, auch online.
   let flag = $('test-flag');
   if (!flag) { flag = document.createElement('span'); flag.id = 'test-flag'; flag.className = 'test-flag'; flag.textContent = 'Testpartie'; flag.title = 'In dieser Partie wurde das Admin-Panel benutzt: zählt nicht für die Bestenliste, der Server prüft die Züge nicht.'; $('round-label').after(flag); }
