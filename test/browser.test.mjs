@@ -655,6 +655,26 @@ await test('Online: gebauter Spielstand mit HTML führt keinen Code aus', async 
   await page.context().close();
 });
 
+await test('Erster Besuch: „Neu hier?“ startet eine kurze Partie, Schnelle Partie ebenso', async () => {
+  const page = await open('pc');
+  await page.click('[data-mtab="play"]').catch(() => {});
+  assert.ok(await page.isVisible('#welcome'), 'Karte „Neu hier?“ beim ersten Besuch');
+  await page.click('#welcome [data-mode="first"]');
+  await page.waitForFunction(() => window.__pb && window.__pb.app.state);
+  const first = await page.evaluate(() => { const s = window.__pb.app.state; return { n: s.players.length, ai: s.aiLevel, size: s.mapSize, lim: s.turnLimit }; });
+  assert.strictEqual(first.n, 2, 'ein Gegner');
+  assert.strictEqual(first.ai, 'easy', 'leichte KI');
+  await page.click('#menuBtn');
+  await page.click('[data-mtab="play"]').catch(() => {});
+  assert.ok(!(await page.isVisible('#welcome')), 'mit Spielstand keine Karte mehr');
+  await page.click('[data-mode="quick"]');
+  await page.waitForTimeout(300);
+  const quick = await page.evaluate(() => window.__pb.app.state.players.length);
+  assert.strictEqual(quick, 2, 'Schnelle Partie: ein Gegner');
+  noErrors(page);
+  await page.context().close();
+});
+
 await test('Darstellung: Dunkel wirkt sofort und bleibt nach Neuladen', async () => {
   const page = await open('pc');
   const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);

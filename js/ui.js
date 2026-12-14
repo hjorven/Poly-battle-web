@@ -19,7 +19,7 @@ import * as I18N from './i18n.js';
 const DIR_NAMES = ['Osten', 'Nordosten', 'Nordwesten', 'Westen', 'Südwesten', 'Südosten'];
 
 const $ = id => document.getElementById(id);
-const settings = { bots: 3, stars: 'normal', gamemode: 'conquest', ai: 'easy', mapsize: 'normal', maptype: 'continents', onlinebots: '0', humans: '2' };
+const settings = { bots: 2, stars: 'normal', gamemode: 'conquest', ai: 'easy', mapsize: 'small', maptype: 'continents', onlinebots: '0', humans: '2' };
 let handlers = {};
 let selectedTribe = null;
 
@@ -2040,6 +2040,11 @@ export function renderMyMatches(list) {
   box.innerHTML = `<h3 class="menu-h">Deine Online-Partien</h3><div class="my-matches-list">${rows}</div>`;
   box.classList.remove('hidden');
   box.querySelectorAll('[data-match]').forEach(b => b.addEventListener('click', () => handlers.onOpenMatch?.(b.dataset.match)));
+}
+
+// Erster Besuch: Karte „Neu hier?“ über den Spielmodi.
+export function setWelcome(on) {
+  $('welcome')?.classList.toggle('hidden', !on);
 }
 
 export function setContinue(info) {

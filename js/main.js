@@ -580,6 +580,7 @@ function showMenu() {
   ui.renderLooks(profile, P.COSMETICS, P.cosmeticUnlocked, P.cosmeticHint, P.lookOf(profile));
   ui.renderCampaign(profile, K.MISSIONS, K.missionUnlocked, K.campaignStars(profile));
   ui.setContinue(saveInfo());
+  ui.setWelcome(!profile.games && !saveInfo() && !T.doneLessons().length);
   ui.renderOnlineActions(onlineActions());
   ui.showMenu();
   loadMyMatches();
@@ -1802,6 +1803,12 @@ function startLocal(mode, override = null) {
   persist();
 }
 
+// Schnelle Partie: kleine Karte, ein Gegner, Eroberung. Die erste Partie
+// (Karte „Neu hier?“) zusätzlich gegen die leichte KI mit langer Schonfrist.
+function startQuick(first = false) {
+  startLocal('bot', { count: 2, mapSize: 'small', turnLimit: null, ...(first ? { aiLevel: 'easy' } : {}) });
+}
+
 function enterLocal() {
   leaveOnline();
   history.replaceState(null, '', location.pathname);
@@ -2279,7 +2286,7 @@ function uiHandlers() {
       if (easier) ui.toast(`Neues Spiel: ${AI_LEVELS[aiLevel].label}, ${count - 1} Gegner`, 'good');
     },
     onContinue: continueGame,
-    onMode: mode => mode === 'online' ? startOnline() : mode === 'tutorial' ? ui.showLearn(T.LESSONS, T.doneLessons()) : mode === 'daily' ? startDaily() : mode === 'weekly' ? startWeekly() : mode.startsWith('mission:') ? startMission(mode.slice(8)) : startLocal(mode),
+    onMode: mode => mode === 'online' ? startOnline() : mode === 'tutorial' || mode === 'learn' ? ui.showLearn(T.LESSONS, T.doneLessons()) : mode === 'daily' ? startDaily() : mode === 'weekly' ? startWeekly() : mode.startsWith('mission:') ? startMission(mode.slice(8)) : mode === 'quick' || mode === 'first' ? startQuick(mode === 'first') : startLocal(mode),
     onTutor,
     onLesson: startLesson,
     onOnlineAction,
