@@ -8,7 +8,7 @@
   <a href="#lokal-starten">Lokal starten</a>
 </p>
 
-Ein rundenbasiertes Strategiespiel auf einer Sechseck-Karte in Low-Poly-3D, angelehnt an Polytopia. Es läuft im Browser auf PC, Tablet und Handy, ohne Konto.
+Ein rundenbasiertes Strategiespiel auf einer Sechseck-Karte in Low-Poly-3D, angelehnt an Polytopia.
 
 [English](README.md) · **Deutsch**
 
@@ -18,17 +18,18 @@ Ein rundenbasiertes Strategiespiel auf einer Sechseck-Karte in Low-Poly-3D, ange
 
 ## Was im Spiel steckt
 
-- 12 Stämme mit eigener Start-Technologie und Besonderheit, 25 Einheiten an Land, auf See und in der Luft und 45 Technologien in einem Baum mit fünf Stufen.
+- 12 Stämme, jeder mit eigenem Start (Technologie, Einheiten oder Bonus-Sterne) und Besonderheit, 25 Einheiten an Land, auf See und in der Luft und 45 Technologien in einem Baum mit fünf Stufen.
 - Gegen die KI, Hotseat an einem Gerät oder online per Link, mit 2 bis 5 Spielern.
 - 13 Kampagnen-Missionen, ein Tutorial in fünf Lektionen sowie Tages- und Wochen-Herausforderung mit Bestenliste.
 - Ein Tipp-Knopf, der zeigt, was die KI an deiner Stelle tun würde, und eine Wiederholung jeder Runde nach Spielende.
 - Städte baust du in einer 3D-Ansicht des Stadtgebiets aus, die vorher zeigt, wie viele Sterne pro Runde ein Gebäude bringt.
 - Ein Profil mit Stufen und 20 Erfolgen, das per Profil-Code auf ein anderes Gerät umzieht.
+- Spielbar auf PC, Tablet und Handy, mit Maus, Tastatur oder Touch, ohne Konto.
 - Das Spiel ist auf Deutsch. Das [Wiki](https://github.com/hjorven/Poly-battle-web/wiki/Startseite) erklärt Regeln und Werte auf Deutsch und Englisch.
 
 ## Das Schwierige
 
-Die 3D-Modelle. Das Spiel hat keine Modelldateien: Jede Einheit, jedes Gebäude und jede Landmarke wird in [`js/render.js`](js/render.js) aus Three.js-Quadern, -Zylindern, -Kegeln und -Ikosaedern zusammengesetzt. Ein Ritter ist ein Pferd aus acht Quadern, ein Reiter, dessen Arme in aufrecht bleibenden Hand-Gruppen enden, damit Lanze und Schild richtig sitzen, und eine Satteldecke in Teamfarbe. `unitBody()` baut so jeden Einheitentyp. Damit es auf Handys flüssig bleibt, werden Geometrien nach Maßen zwischengespeichert (`geo()`), Materialien pro Farbe geteilt (`mat()`), und die Schattenkarte wird nur neu berechnet, solange sich etwas bewegt.
+Die 3D-Modelle. Das Spiel hat keine Modelldateien: Jede Einheit, jedes Gebäude und jede Landmarke wird in [`js/render.js`](js/render.js) zusammengesetzt, meist aus Three.js-Quadern, -Zylindern, -Kegeln und -Ikosaedern. Ein Ritter ist ein Pferd aus acht Quadern, ein Reiter, dessen Hände aufrecht bleiben, wie auch immer die Arme schwingen, damit Lanze und Schild richtig sitzen, und eine Satteldecke in Teamfarbe. `unitBody()` baut so jeden Einheitentyp. Schwierig war, eine Karte voller solcher Modelle auf Handys flüssig zu halten: Geometrien werden nach Maßen zwischengespeichert (`geo()`), Materialien pro Farbe geteilt (`mat()`), und die Schattenkarte wird nur bei Bewegung in jedem Bild neu berechnet, sonst in jedem vierten.
 
 ## Technik
 
