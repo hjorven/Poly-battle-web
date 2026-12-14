@@ -12,6 +12,8 @@ A turn-based strategy game on a hex map in low-poly 3D, inspired by Polytopia.
 
 **English** · [Deutsch](README.de.md)
 
+> **Note:** The game itself is currently in German only. The [wiki](https://github.com/hjorven/Poly-battle-web/wiki) names every button and menu in German with an English translation, for example **Zug beenden** (End turn).
+
 <p align="center">
   <img src="docs/hero.webp" alt="Top-down drawing of a hex map: a city in the middle with its territory outlined in lime, fields, forests, water and mines around it" width="100%">
 </p>
