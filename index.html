@@ -4,31 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Poly Battle</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-f6CSDM0WQezAWGbDIk5zVxcH3VFGmQyhZj0/c8TGZbM=' 'sha256-zQ55UGOn4Fxl++ioOwHymCnaPoAa/65NkT62iEFtMQM=' 'sha256-4wcDvwRi4j2RWdQ9WbHXYfjZ6eWicB4U2R7UkMHlnQ4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zQ55UGOn4Fxl++ioOwHymCnaPoAa/65NkT62iEFtMQM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="color-scheme" content="light dark">
-  <script>
-    // Darstellung vor dem ersten Zeichnen setzen (kein Aufblitzen): System, Hell oder Dunkel.
-    try { var t = localStorage.getItem('pb_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
-    // Handy-Ansicht: entscheidet das Gerät, nicht die Fensterbreite oder Drehung. So bleiben
-    // PC (auch im schmalen Fenster) und Tablet unverändert, ein Handy quer bleibt Handy.
-    // Erkennung: Handy-Browser laut Kennung oder Touch-Gerät mit kurzer Bildschirmseite unter 600 px.
-    // Wahl im Menü (pb_view: auto, phone, large) geht vor.
-    window.pbView = function (pref) {
-      var phone;
-      if (pref === 'phone') phone = true;
-      else if (pref === 'large') phone = false;
-      else {
-        var ua = navigator.userAgent || '';
-        var uaPhone = /iPhone|iPod|Windows Phone|IEMobile|Opera Mini/.test(ua) || (/Android/.test(ua) && /Mobile/.test(ua));
-        var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-        var shortSide = Math.min(screen.width || 9999, screen.height || 9999);
-        phone = uaPhone || (coarse && shortSide < 600);
-      }
-      document.documentElement.classList.toggle('phone', phone);
-      return phone;
-    };
-    try { window.pbView(localStorage.getItem('pb_view') || 'auto'); } catch (e) { window.pbView('auto'); }
-  </script>
+  <script src="js/theme-init.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <!-- Als App auf dem Home-Bildschirm: eigenes Symbol, ohne Browserleiste. -->
   <link rel="manifest" href="manifest.webmanifest">
@@ -439,20 +417,6 @@
   </div>
 
   <script type="module" src="js/main.js"></script>
-  <script>
-    // Lädt das Spiel nicht (Skript blockiert, Browser zu alt), statt einer
-    // toten Seite sagen, was los ist. main.js setzt pbBooted beim Start.
-    setTimeout(function () {
-      if (window.pbBooted) return;
-      var msg = 'Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und lade die Seite neu.';
-      var s = document.getElementById('status');
-      if (s) s.textContent = msg;
-      var b = document.createElement('div');
-      b.className = 'boot-failed';
-      b.setAttribute('role', 'alert');
-      b.textContent = msg;
-      document.body.appendChild(b);
-    }, 12000);
-  </script>
+  <script src="js/boot-check.js"></script>
 </body>
 </html>
