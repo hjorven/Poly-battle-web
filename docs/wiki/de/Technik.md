@@ -2,7 +2,7 @@
 
 **Deutsch** · [English](Technical-Overview)
 
-Poly Battle ist reines HTML, CSS und JavaScript (ES-Module) ohne Build-Schritt. Die 3D-Ansicht nutzt [Three.js](https://threejs.org/) 0.160 über eine Importmap (die Datei liegt unter `vendor/` im Repository, kein CDN nötig); der Online-Modus nutzt [Supabase](https://supabase.com/).
+Poly Battle ist reines HTML, CSS und JavaScript (ES-Module) ohne Build-Schritt für die Entwicklung. Die 3D-Ansicht nutzt [Three.js](https://threejs.org/) 0.160 über eine Importmap (die Datei liegt unter `vendor/` im Repository, kein CDN nötig); der Online-Modus nutzt [Supabase](https://supabase.com/).
 
 ## Starten
 
@@ -36,6 +36,8 @@ npm run screenshots  # Bilder für README und Wiki neu aufnehmen (docs/*.png)
 | `js/profile.js` | Profil, Stufen, Erfolge, Aussehen, Tages-/Wochen-Herausforderung |
 | `js/campaign.js` | Kampagnen-Missionen |
 | `js/admin.js`, `js/admin-panel.js` | Admin-/Kreativ-Panel zum Testen (Passwort, online nur im eigenen Zug) |
+| `js/tutorial.js` | die fünf Tutorial-Lektionen |
+| `js/names.js` | Namensprüfung beim Tippen; dieselbe Wortliste läuft auf dem Server (`pb_check_name`) |
 | `js/share.js` | Ergebnisbild zum Teilen |
 | `js/sound.js` | Soundeffekte (Web Audio) |
 | `test/logic.test.js` | Tests für Regeln, KI, Spielstand, Profil |
@@ -44,6 +46,8 @@ npm run screenshots  # Bilder für README und Wiki neu aufnehmen (docs/*.png)
 | `scripts/verify-scores.mjs` | spielt eingereichte Herausforderungen aus dem Zugprotokoll nach und trägt die nachgerechnete Punktzahl ein (`.github/workflows/verify-scores.yml`, alle 10 Minuten) |
 | `scripts/set-admin-password.mjs` | setzt das Admin-Passwort (`npm run admin-passwort -- "…"`; im Code landet nur ein Prüfwert) |
 | `supabase/migrations/` | Datenbank-Schema und Server-Funktionen |
+| `build-dist.py` | kopiert vor jedem Deploy die öffentlichen Dateien nach `dist/` |
+| `wrangler.jsonc`, `_headers` | Konfiguration für Cloudflare Workers, Sicherheits- und Cache-Header |
 
 ## Oberfläche
 
@@ -55,6 +59,26 @@ Angelehnt an Mini Metro: Die Karte bleibt frei, die Bedienung liegt in schwebend
 - **Der Spielstand ist ein JSON-Objekt.** Er wird lokal gespeichert, online übertragen und beim Laden mit `validState` geprüft.
 - **Robust gegen alles.** Beschädigte Spielstände oder Profile dürfen das Spiel nie lahmlegen; Fehler in der KI oder in Nebeneffekten der Darstellung werden abgefangen.
 
+## 3D-Modelle
+
+Es gibt keine Modelldateien. `js/render.js` baut jede Einheit, jedes Gebäude, jeden Rohstoff und jede Landmarke aus Three.js-Grundformen (`box`, `cyl`, `cone`, `ico`) mit flach schattierten Lambert-Materialien:
+
+- `unitBody(type, color)` baut jeden Einheitentyp. Personen entstehen mit `person()`: Beine, Rumpf, Kopf und zwei Arme, deren Hand-Gruppen aufrecht bleiben, damit dort angehängte Waffen in der Hand sitzen.
+- `buildingNode(type)`, `improvementNode(type)`, `resourceNode(type)` und die Knoten für Ruinen, Lager, Leuchttürme, Wege und Brücken bauen den Rest der Karte.
+- Geometrien werden nach ihren Maßen zwischengespeichert (`geo()`), unveränderliche Materialien pro Farbe geteilt (`mat()`). Nur Teile in Teamfarbe bekommen ein eigenes Material, so häufen sich keine Grafikdaten an, wenn Einheiten entstehen und verschwinden.
+- Die Schattenkarte wird nur neu berechnet, solange sich etwas bewegt, sonst jedes vierte Bild. Ist die Karte 1,5 Sekunden ruhig, zeichnet sie nur jedes zweite Bild, und gar nicht, solange ein bildschirmfüllendes Menü sie verdeckt. Auf Handys ist die Pixeldichte auf 1,5 begrenzt.
+- Entzieht der Browser den WebGL-Kontext, hört das Zeichnen auf, und das Spielfeld wird nach der Rückgabe aus dem letzten Stand neu aufgebaut.
+
+Neue Modelle sollen zum Low-Poly-Mittelalter passen: wenige Grundformen, flache Farben, keine Texturen.
+
+## Deploy
+
+Das Spiel läuft über Cloudflare Workers (statische Assets) unter [poly.jorven.de](https://poly.jorven.de/). Jeder Push auf `main` geht automatisch live. Vor jedem Deploy führt Cloudflare `python3 build-dist.py` aus; das Skript kopiert nur die öffentlichen Dateien (`index.html`, `datenschutz.html`, `sw.js`, `manifest.webmanifest`, `_headers`, `css/`, `js/`, `icons/`, `vendor/`) nach `dist/`. `wrangler.jsonc` bindet den Worker an `poly.jorven.de` und schaltet die `*.workers.dev`-Adresse und Vorschau-URLs ab. `_headers` setzt die Content Security Policy und die Cache-Zeiten.
+
+Der Service Worker (`sw.js`) fragt zuerst das Netz, ein neuer Deploy ist also beim nächsten Laden aktiv; die gemerkte Kopie gilt nur ohne Verbindung. Neue Spieldateien gehören in die Liste `CORE` in `sw.js`, damit sie schon beim ersten Besuch gemerkt werden und nicht erst, wenn sie einmal geladen wurden.
+
+Datenbank-Migrationen gehören nicht zum Deploy des Spiels. Sie werden getrennt in Supabase eingespielt.
+
 ## Online-Server
 
 Alle Tabellen sind für Clients gesperrt (Row Level Security ohne Freigaben). Gelesen und geschrieben wird nur über Datenbank-Funktionen, die Eingaben prüfen:
@@ -63,6 +87,16 @@ Alle Tabellen sind für Clients gesperrt (Row Level Security ohne Freigaben). Ge
 - Profile und Bestenliste: `pb_claim_name`, `pb_my_profile`, `pb_save_profile`, `pb_submit_score`, `pb_leaderboard` – Namen werden geprüft; Punkte der Herausforderungen zählen erst, nachdem `scripts/verify-scores.mjs` die Partie aus dem Zugprotokoll nachgespielt hat.
 
 Spieler-Kennungen liegen nur als SHA-256-Prüfsumme in der Datenbank. Der Server rechnet die Spielregeln nicht nach, prüft beim Speichern aber, ob der neue Stand überhaupt möglich ist (`pb_check_plausible`): Runde, Technologien, Sterne, Einheiten, Städte und Sieg im Vergleich zum gespeicherten Stand, mit großzügigen Grenzen. Testpartien aus dem Admin-Panel sind davon ausgenommen und für alle Mitspieler sichtbar markiert.
+
+## Datenschutz und Grenzen
+
+Die Datenbank speichert Spielstände, Namen, Profildaten und Punkte, aber keine E-Mail-Adressen und keine Konten. Spieler-Kennungen liegen nur als SHA-256-Prüfsumme vor. Die Datenschutzerklärung für Spieler steht in [datenschutz.html](https://github.com/hjorven/Poly-battle-web/blob/main/datenschutz.html) (im Spielmenü verlinkt).
+
+`save_match` prüft außerdem die Zugfolge (nächster Spieler, Runde, Rundenlimit, Sieg nach Punkten erst am Limit) und dass Städte, Einheiten, Technologien und Sterne von Stämmen, die gerade nicht gezogen haben, sich nur so ändern, wie es die Regeln erlauben. Was der ziehende Spieler mit seinen eigenen Einheiten macht, rechnet der Server nicht nach. Der Nebel gilt in Online-Partien nur in der Anzeige: Mitspieler bekommen den ganzen Spielstand und könnten ihn über die Browser-Konsole lesen.
+
+Mengenbremsen: je Netz 20 neue Partien und 60 Bestenlisten-Einreichungen pro Stunde, je Spieler 20 laufende Partien, je Profil 3 Einreichungen gleichzeitig in Prüfung, Zugprotokoll bis 96 KB. Dasselbe Protokoll zählt je Herausforderung nur einmal.
+
+Speicherfristen (die Datenbank räumt bei jeder neuen Partie, Einreichung und Namenswahl auf, siehe `pb_cleanup`): Online-Partien 30 Tage nach dem letzten Zug (ohne Mitspieler 7 Tage), Einreichungen mit Zugprotokoll 30 Tage, Bestenlisten-Einträge 90 Tage, Profile 365 Tage nach der letzten Änderung (ohne Fortschritt 180 Tage), gesalzene IP-Prüfsummen 1 Tag.
 
 ## Tests
 
