@@ -2,11 +2,12 @@
 
 **Deutsch** · [English](Game-Modes)
 
-Alle Modi starten im Menü unter **Spielen**. Stamm und Spieleinstellungen (Kartengröße, Kartentyp, KI-Stärke, Gegnerzahl, Start-Sterne) merkt sich der Browser.
+Alle Modi starten im Menü unter **Spielen**. Stamm und Spieleinstellungen (Kartengröße, Kartentyp, KI-Stärke, Gegnerzahl, Start-Sterne) merkt sich der Browser. Neue Spieler starten mit kleiner Karte und zwei Gegnern; beim ersten Besuch bietet die Karte „Neu hier?“ eine kurze erste Partie gegen einen leichten Gegner oder das Tutorial an.
 
 | Modus | Spieler | Server nötig | Gespeichert |
 |---|---|---|---|
 | **Gegen KI** | du gegen 1–5 KI-Stämme | nein | im Browser, „Weiterspielen“ im Menü |
+| **Schnelle Partie** | du gegen 1 KI-Stamm auf kleiner Karte (Eroberung, gewählte KI-Stärke) | nein | im Browser |
 | **Hotseat** | 2–5 Menschen an einem Gerät | nein | im Browser |
 | **Online** | 2–5 Menschen, optional 0–3 KI | ja | auf dem Server, über den Link erreichbar |
 | **Tutorial** | fünf kurze Lektionen (Grundlagen, Städte, Forschung und Bauen, Kampf, Erkunden und Hilfen), jede auf einer eigenen kleinen Übungskarte; kurze Texte links neben der Karte, jeder Schritt hebt den Knopf oder das Feld hervor, um das es geht; die Grundlagen erklären das Spielziel, üben Verschieben, Zoomen und Drehen der Karte und die Werte einer Einheit | nein | im Browser |

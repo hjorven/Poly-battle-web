@@ -2,11 +2,12 @@
 
 **English** · [Deutsch](Spielmodi)
 
-All modes start from the menu under **Spielen** (Play). The browser remembers your tribe and game settings (map size, map type, AI difficulty, number of opponents, starting stars).
+All modes start from the menu under **Spielen** (Play). The browser remembers your tribe and game settings (map size, map type, AI difficulty, number of opponents, starting stars). New players start with a small map and two opponents; on the first visit the **Neu hier?** (New here?) card offers a short first game against one easy opponent, or the tutorial.
 
 | Mode | Players | Server needed | Saved |
 |---|---|---|---|
 | **Gegen KI** (vs. AI) | you against 1–5 AI tribes | no | in the browser, **Weiterspielen** (Continue) in the menu |
+| **Schnelle Partie** (Quick game) | you against 1 AI tribe on a small map (conquest, chosen AI difficulty) | no | in the browser |
 | **Hotseat** | 2–5 people on one device | no | in the browser |
 | **Online** | 2–5 people, optionally 0–3 AI | yes | on the server, reachable via the link |
 | **Tutorial** | five short lessons (basics, cities, research and building, combat, exploring and help), each on its own small practice map; short texts to the left of the map, every step highlights the button or tile it talks about; the basics explain the goal, practise panning, zooming and rotating the map and what the numbers of a unit mean | no | in the browser |
