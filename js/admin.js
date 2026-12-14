@@ -6,13 +6,12 @@ import * as R from './rules.js';
 import { UNITS, TECHS, IMPROVEMENTS, TERRAIN, RESOURCES, hasAbility } from './config.js';
 import { hk, forEachHex, inBounds } from './hex.js';
 
-// Passwort-Prüfung ohne Klartext im Quelltext:
-//   Schlüssel  = SHA-256("pb-admin:" + Passwort)   – wird im Browser gemerkt
-//   ADMIN_CHECK = SHA-256(Schlüssel)                – steht hier im Code
-// Aus dem Prüfwert lässt sich der Schlüssel nicht zurückrechnen, die
-// Freischaltung also nicht aus dem Quelltext abschreiben. Neues Passwort:
-//   npm run admin-passwort -- "dein Passwort"
-export const ADMIN_CHECK = 'bb5f3a11c3a31872ff6e9eab6f22e98bf68cbf7282592f0539deff43fcdb2d5a';
+// Passwort-Prüfung nur auf dem Server:
+//   Schlüssel = SHA-256("pb-admin:" + Passwort)   – wird im Browser gemerkt
+// Den Prüfwert (SHA-256 des Schlüssels) kennt nur die Datenbank
+// (pb_private.config); das Spiel fragt pb_admin_verify (net.verifyAdminKey).
+// Im Code steht nichts, woraus sich das Passwort durchprobieren ließe.
+// Neues Passwort: npm run admin-passwort -- "lange Passphrase"
 
 export async function sha256Hex(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -21,15 +20,8 @@ export async function sha256Hex(text) {
 
 export const keyFor = password => sha256Hex('pb-admin:' + String(password || '').trim());
 
-export async function checkKey(key, check = ADMIN_CHECK) {
-  return typeof key === 'string' && /^[0-9a-f]{64}$/.test(key) && (await sha256Hex(key)) === check;
-}
-
-// Passwort prüfen; bei Erfolg den Schlüssel zum Merken zurückgeben, sonst null.
-export async function checkCode(password, check = ADMIN_CHECK) {
-  const key = await keyFor(password);
-  return (await checkKey(key, check)) ? key : null;
-}
+// Sieht der Wert wie ein Schlüssel aus? (Form, nicht Richtigkeit)
+export const isKeyShape = key => typeof key === 'string' && /^[0-9a-f]{64}$/.test(key);
 
 export const markAdmin = st => { st.admin = true; };
 const mark = markAdmin;

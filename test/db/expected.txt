@@ -11,6 +11,11 @@ Testpartie falscher Schlüssel: Testpartien nur mit Admin-Schlüssel
 unplausibel: Spielstand abgelehnt: Unmöglich viele Sterne
 unplausibel mit Schlüssel: {"rev": 2}
 Admin-Anlegen ohne Schlüssel: Testpartien nur mit Admin-Schlüssel
+Admin prüfen richtig: true
+Admin prüfen falsch: false
+Admin prüfen leer: false
+Prüfwert lesen: permission denied for schema pb_private
+Prüfwert-Funktion: permission denied for function pb_admin_check
 Klingeln: 3 letzte=match-<id>, öffentlich für alte Clients: 3
 freien Platz mit KI füllen: ["player_2"]
 Partie 2 ist A allein: abandoned=nein

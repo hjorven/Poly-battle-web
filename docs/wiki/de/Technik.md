@@ -44,7 +44,7 @@ npm run screenshots  # Screenshots unter docs/ neu aufnehmen (docs/*.png)
 | `scripts/gen-wiki.mjs` | erzeugt die Datenseiten dieses Wikis auf Englisch (`docs/wiki/`) und Deutsch (`docs/wiki/de/`); englische Texte für die Spieldaten in `scripts/wiki-en.json` |
 | `scripts/screenshots.mjs` | nimmt die Screenshots unter `docs/` im echten Spiel auf |
 | `scripts/verify-scores.mjs` | spielt eingereichte Herausforderungen aus dem Zugprotokoll nach und trägt die nachgerechnete Punktzahl ein (`.github/workflows/verify-scores.yml`, alle 10 Minuten) |
-| `scripts/set-admin-password.mjs` | setzt das Admin-Passwort (`npm run admin-passwort -- "…"`; im Code landet nur ein Prüfwert) |
+| `scripts/set-admin-password.mjs` | gibt die SQL-Anweisung für ein neues Admin-Passwort aus (`npm run admin-passwort -- "…"`); der Prüfwert steht nur in der Datenbank |
 | `supabase/migrations/` | Datenbank-Schema und Server-Funktionen |
 | `build-dist.py` | kopiert vor jedem Deploy die öffentlichen Dateien nach `dist/` |
 | `wrangler.jsonc`, `_headers` | Konfiguration für Cloudflare Workers, Sicherheits- und Cache-Header |

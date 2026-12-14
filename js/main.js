@@ -2267,7 +2267,7 @@ function boot() {
     loadState: adminLoad,
     offerReward,
     showReport: showLastReport,
-    askCode: onSave => ui.askName('', onSave, { title: 'Admin-Code', max: 40, ok: 'Freischalten', text: 'Nur für den Entwickler: Code eingeben, um das Admin-/Kreativ-Panel freizuschalten.' }),
+    askCode: onSave => ui.askName('', onSave, { title: 'Admin-Passwort', max: 200, ok: 'Freischalten', text: 'Nur für den Entwickler: Passwort eingeben, um das Admin-/Kreativ-Panel freizuschalten.' }),
     profileChanged: () => { if (!document.getElementById('menu-overlay').classList.contains('hidden')) showMenu(); },
     setPicking: on => document.body.classList.toggle('adm-picking', on)
   });

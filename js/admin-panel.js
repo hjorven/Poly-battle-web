@@ -4,6 +4,7 @@
 // admin.js, main.js reicht über `api` die nötigen Zugriffe herein.
 
 import * as A from './admin.js';
+import * as net from './net.js';
 import * as P from './profile.js';
 import * as K from './campaign.js';
 import { UNITS, UNIT_ORDER, TECHS, IMPROVEMENTS, TERRAIN, RESOURCES } from './config.js';
@@ -32,11 +33,15 @@ export function adminKey() {
   return unlocked ? currentKey : null;
 }
 
-// Gemerkten Schlüssel prüfen (asynchron; ein abgeschriebener Prüfwert reicht nicht).
+// Gemerkten Schlüssel beim Server prüfen. Ohne Verbindung bleibt ein
+// gemerkter Schlüssel gültig: Er wurde beim Freischalten vom Server bestätigt,
+// und offline schützt die Sperre ohnehin nichts (Testpartien sind markiert und
+// zählen nicht für die Bestenliste, online prüft der Server den Schlüssel selbst).
 async function restore() {
   let key = null;
   try { key = store().getItem(KEY); store().removeItem('pb_admin_v1'); } catch (e) { key = null; }
-  unlocked = await A.checkKey(key);
+  const ok = A.isKeyShape(key) ? await net.verifyAdminKey(key) : false;
+  unlocked = ok !== false && A.isKeyShape(key);
   currentKey = unlocked ? key : null;
   if (!unlocked && key) { try { store().removeItem(KEY); } catch (e) { /* ignore */ } }
   $('adminBtn').classList.toggle('hidden', !unlocked);
@@ -82,8 +87,10 @@ export function initAdmin(handlers) {
 export function open() {
   if (isUnlocked()) { show(); return; }
   api.askCode(async code => {
-    const key = await A.checkCode(code);
-    if (!key) return 'Falsches Passwort.';
+    const key = await A.keyFor(code);
+    const ok = await net.verifyAdminKey(key);
+    if (ok === null) return 'Keine Verbindung zum Server. Freischalten geht nur online.';
+    if (!ok) return 'Falsches Passwort.';
     unlocked = true;
     currentKey = key;
     try { store().setItem(KEY, key); } catch (e) { /* nur für diese Sitzung freigeschaltet */ }
