@@ -1,8 +1,10 @@
 # Security- und Cache-Header fuer poly.jorven.de (Cloudflare Workers Static Assets)
 #
-# script-src braucht 'unsafe-inline': die Seite hat einen Inline-Importmap und
-# zwei kleine Inline-Scripts (Theme-Init, Boot-Fallback). Wer sie in eigene
-# Dateien auslagert, kann 'unsafe-inline' hier entfernen.
+# script-src ohne 'unsafe-inline': Theme-Init und Boot-Hinweis liegen in
+# js/theme-init.js und js/boot-check.js. Einzig die Importmap in index.html ist
+# inline (Browser laden Importmaps nicht aus Dateien); sie ist per SHA-256-Hash
+# erlaubt. Ändert sich die Importmap, den Hash hier und in index.html anpassen
+# (npm test prüft beides).
 # connect-src: Supabase (REST + Realtime-WebSocket) und relative Aufrufe.
 
 /*
@@ -10,7 +12,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: geolocation=(), camera=(), microphone=(), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; worker-src 'self' blob:; connect-src 'self' https://dzcikosdbkersscdmppz.supabase.co wss://dzcikosdbkersscdmppz.supabase.co
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'sha256-zQ55UGOn4Fxl++ioOwHymCnaPoAa/65NkT62iEFtMQM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; worker-src 'self' blob:; connect-src 'self' https://dzcikosdbkersscdmppz.supabase.co wss://dzcikosdbkersscdmppz.supabase.co
 
 /sw.js
   Cache-Control: no-cache

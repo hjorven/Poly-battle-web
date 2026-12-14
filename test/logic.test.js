@@ -2740,17 +2740,25 @@ test('Auflösen: Riese aus der Stadtbelohnung bringt keine Sterne', () => {
   assert.strictEqual(R.disbandRefund(unit('w', 'player_1', 'swordsman', 1, 1)), Math.floor(UNITS.swordsman.cost / 2));
 });
 
-test('Content-Security-Policy: jedes Inline-Skript in index.html ist per Hash erlaubt', () => {
+test('Content-Security-Policy: kein unsafe-inline, jedes Inline-Skript per Hash erlaubt (index.html und _headers)', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  const csp = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
-  assert.ok(csp, 'CSP-Meta fehlt');
+  const headers = readFileSync(new URL('../_headers', import.meta.url), 'utf8');
+  const meta = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+  const header = headers.match(/^\s*Content-Security-Policy: (.+)$/m);
+  assert.ok(meta, 'CSP-Meta fehlt');
+  assert.ok(header, 'CSP-Header in _headers fehlt');
   const scripts = [...html.matchAll(/<script(?:\s+type="importmap")?>([\s\S]*?)<\/script>/g)];
-  assert.ok(scripts.length >= 2);
+  assert.strictEqual(scripts.length, 1, 'nur die Importmap ist inline (weitere Skripte als Datei unter js/)');
   for (const m of scripts) {
     const h = createHash('sha256').update(m[1], 'utf8').digest('base64');
-    assert.ok(csp[1].includes(`'sha256-${h}'`), 'Hash fehlt für Inline-Skript (Skript geändert? CSP-Hash in index.html anpassen): ' + m[1].trim().slice(0, 60));
+    for (const [name, csp] of [['index.html', meta[1]], ['_headers', header[1]]]) {
+      assert.ok(csp.includes(`'sha256-${h}'`), `Hash fehlt in ${name} für Inline-Skript (geändert? Hash anpassen): ` + m[1].trim().slice(0, 60));
+    }
   }
-  assert.ok(!/unsafe-eval/.test(csp[1]) && !/script-src[^;]*unsafe-inline/.test(csp[1]), 'keine unsicheren Skript-Ausnahmen');
+  for (const csp of [meta[1], header[1]]) {
+    const scriptSrc = (csp.match(/script-src([^;]*)/) || [])[1] || '';
+    assert.ok(scriptSrc && !/unsafe-inline|unsafe-eval/.test(scriptSrc), 'keine unsicheren Skript-Ausnahmen: ' + scriptSrc);
+  }
   assert.ok(!/\son[a-z]+="/i.test(html.replace(/<meta[^>]+>/g, '')), 'keine Inline-Event-Handler');
 });
 
