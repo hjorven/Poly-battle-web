@@ -3058,6 +3058,24 @@ test('Ballon baut weder Weg noch Brücke', () => {
   assert.deepStrictEqual(R.bridgeOptions(st, b), []);
 });
 
+test('Reichweite fremder Einheiten: volle Bewegung plus Angriffsweite, auch nach dem eigenen Zug', () => {
+  const st = makeState();
+  const w = unit('w', 'player_2', 'warrior', 5, 5, { mp: 0, acted: true });
+  const a = unit('a', 'player_2', 'archer', 10, 5);
+  st.units = [w, a];
+  const tw = R.threatReach(st, w);
+  // Krieger: 1 Feld ziehen, 1 Feld schlagen -> bis Abstand 2 bedroht.
+  assert.strictEqual(tw.move.size, 6, 'sechs Nachbarfelder trotz verbrauchter Bewegung');
+  assert.ok(tw.hit.includes('7,5'), 'Abstand 2 bedroht');
+  assert.ok(!tw.hit.includes('8,5'), 'Abstand 3 nicht');
+  assert.ok(!tw.hit.includes('5,5'), 'eigenes Feld nicht');
+  const ta = R.threatReach(st, a);
+  assert.ok(ta.hit.includes('13,5'), 'Bogenschütze: 1 ziehen + 2 schießen');
+  assert.ok(!ta.hit.includes('14,5'));
+  st.units.push(unit('s', 'player_2', 'giant', 2, 2, { }));
+  assert.deepStrictEqual(R.threatReach(st, { id: 'x', owner: 'player_2', type: 'nope', q: 1, r: 1 }), { move: new Map(), hit: [] });
+});
+
 test('Bekehren in der Stadt des Gegners: Einheit zieht hinaus, Stadt bleibt frei', () => {
   const st = makeState();
   st.cities = [{ q: 6, r: 5, owner: 'player_2', pop: 1 }];

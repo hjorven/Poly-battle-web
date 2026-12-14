@@ -338,6 +338,54 @@ await test('Übersicht: Reiter, Stadt antippen springt hin, Monumente mit Fortsc
   await page.context().close();
 });
 
+await test('Rückgängig nach einer Bewegung, Gefahrenkarte und Reichweite eines Gegners', async () => {
+  const page = await open('pc');
+  await startGame(page);
+  const pos = await page.evaluate(() => {
+    const { app, R, sync } = window.__pb; const st = app.state;
+    const me = st.units.find(u => u.owner === 'player_1');
+    // Alles schon entdeckt und keine fremden Einheiten: die Bewegung zeigt nichts Neues.
+    const all = []; for (let r = 0; r < 40; r++) for (let q = 0; q < 40; q++) all.push(q + ',' + r);
+    st.explored.player_1 = all;
+    st.units = [me];
+    me.acted = false; me.hasMoved = false; me.mp = 1;
+    const dirs = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
+    for (const [dq, dr] of dirs) {
+      const q = me.q + dq, r = me.r + dr;
+      if (R.reachableMap(st, me).has(q + ',' + r) && !R.cityAt(st, q, r) && !st.ruins?.[q + ',' + r]) {
+        app.sel = { kind: 'unit', id: me.id }; sync();
+        return { q, r, from: [me.q, me.r], id: me.id };
+      }
+    }
+    return null;
+  });
+  assert.ok(pos, 'Testaufbau');
+  await page.waitForTimeout(300);
+  const pt = await page.evaluate(([q, r]) => window.__pb.project(q, r), [pos.q, pos.r]);
+  await page.mouse.click(pt.x, pt.y);
+  await page.waitForTimeout(250);
+  await page.mouse.click(pt.x, pt.y);
+  await page.waitForTimeout(900);
+  const moved = await page.evaluate(id => { const u = window.__pb.app.state.units.find(x => x.id === id); return [u.q, u.r]; }, pos.id);
+  assert.deepStrictEqual(moved, [pos.q, pos.r], 'Einheit gezogen');
+  assert.ok(await page.isVisible('#undoBtn'), 'Rückgängig angeboten');
+  await page.click('#undoBtn');
+  await page.waitForTimeout(500);
+  const back = await page.evaluate(id => { const u = window.__pb.app.state.units.find(x => x.id === id); return [u.q, u.r, u.mp]; }, pos.id);
+  assert.deepStrictEqual(back.slice(0, 2), pos.from, 'zurück am Start');
+  assert.strictEqual(back[2], 1, 'Bewegung wieder voll');
+  assert.ok(!(await page.isVisible('#undoBtn')), 'Knopf wieder weg');
+  // Gefahrenkarte schalten und einen Gegner antippen: keine Fehler, Knopf zeigt den Zustand.
+  await page.click('[data-cam="danger"]');
+  assert.strictEqual(await page.getAttribute('[data-cam="danger"]', 'aria-pressed'), 'true');
+  await page.evaluate(([q, r]) => { const { app, sync } = window.__pb; app.state.units.push({ id: 'gegner', owner: 'player_2', type: 'archer', q, r, hp: 10, mp: 1, hasMoved: false, acted: false }); app.sel = { kind: 'unit', id: 'gegner' }; sync(); }, [pos.q, pos.r]);
+  await page.waitForTimeout(300);
+  await page.keyboard.press('g');
+  assert.strictEqual(await page.getAttribute('[data-cam="danger"]', 'aria-pressed'), 'false');
+  noErrors(page);
+  await page.context().close();
+});
+
 await test('Kampfvorschau: erster Tipp zeigt beide Einheiten, zweiter greift an', async () => {
   for (const d of ['pc', 'ipadQuer']) {
     const page = await open(d);

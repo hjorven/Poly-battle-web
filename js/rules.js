@@ -918,6 +918,43 @@ export function inZoc(state, unit, q, r, occ = null) {
 
 // Einheiten ohne Angriffswert (Siedler) greifen nie an – außer sie können
 // bekehren (Gedankenbeuger).
+/**
+ * Was eine Einheit in ihrem nächsten Zug erreichen könnte: Felder, die sie mit
+ * voller Bewegung betreten kann (`move`), und Felder, die sie von dort oder
+ * vom Stand aus angreifen kann (`hit`, Schlüssel "q,r"). Für die Anzeige der
+ * Reichweite gegnerischer Einheiten und die Gefahrenkarte.
+ */
+export function threatReach(state, unit) {
+  if (!unit || !own(UNITS, unit.type)) return { move: new Map(), hit: [] };
+  const ghost = { ...unit, mp: maxMove(state, unit.owner, unit.type), acted: false, hasMoved: false };
+  const move = hasAbility(unit.type, 'static') ? new Map() : reachableMap(state, ghost);
+  const hit = new Set();
+  if (canEverAttack(unit.type)) {
+    const range = Math.max(1, rangeOf(state, unit));
+    const from = [hk(unit.q, unit.r), ...move.keys()];
+    for (const k of from) {
+      const [q0, r0] = k.split(',').map(Number);
+      let ring = [[q0, r0]];
+      const seen = new Set([k]);
+      for (let d = 0; d < range; d++) {
+        const next = [];
+        for (const [q, r] of ring) {
+          for (const [nq, nr] of neighbors(q, r)) {
+            const nk = hk(nq, nr);
+            if (seen.has(nk)) continue;
+            seen.add(nk);
+            next.push([nq, nr]);
+            hit.add(nk);
+          }
+        }
+        ring = next;
+      }
+    }
+  }
+  hit.delete(hk(unit.q, unit.r));
+  return { move, hit: [...hit] };
+}
+
 export function canEverAttack(type) {
   return UNITS[type].atk > 0 || hasAbility(type, 'convert');
 }

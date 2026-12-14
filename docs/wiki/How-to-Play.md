@@ -42,6 +42,10 @@ The map comes first; everything else sits in floating cards along the edges:
 
 **Light or dark:** in the menu under **Einstellungen** (Settings), **Darstellung** (Appearance): system, light or dark.
 
+**Enemy reach and danger map:** tap an enemy unit to see in orange where it could move next turn and which tiles it could attack from there. The warning-sign button next to the camera buttons (key G) shows every tile that visible enemies could attack next turn.
+
+**Undo:** after a move that revealed nothing new (no new tile, no new enemy in sight, no ruin or capture), **Rückgängig** (Undo, key Z) appears at the bottom left and takes the move back. Attacks, building, research and ending the turn cannot be undone. Not available online.
+
 **Settings:** the **Einstellungen** (Settings) tab in the menu collects sound on/off, effects volume, music (off, quiet, medium, loud; generated in the browser, calmer while building, darker with a soft pulse when your cities are threatened, faster in the last five rounds of Perfection), graphics quality (high, medium, low: lower resolution, no shadows, fewer effects), camera shake, fast opponent turns (the AI's animations and pauses run about three times as fast), game tips, notifications, language, view and appearance.
 
 ## Developing cities

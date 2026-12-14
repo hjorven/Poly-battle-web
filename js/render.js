@@ -2122,7 +2122,10 @@ const HL = {
   attack: { color: 0xff4d4d, opacity: 0.5 },
   city: { color: 0xffe14d, opacity: 0.34 },
   bridge: { color: 0x60a5fa, opacity: 0.45 },
-  target: { color: 0xfacc15, opacity: 0.7 }
+  target: { color: 0xfacc15, opacity: 0.7 },
+  // Reichweite gegnerischer Einheiten und Gefahrenkarte.
+  threat: { color: 0xf97316, opacity: 0.3 },
+  reach: { color: 0xfdba74, opacity: 0.22 }
 };
 
 const discGeo = () => geo('disc', () => new THREE.CylinderGeometry(0.8, 0.8, 0.07, 6));
@@ -2137,7 +2140,7 @@ function discMat(kind) {
   return discMats.get(kind);
 }
 
-export function setHighlights({ selected = null, move = null, attack = null, city = null, bridge = null, target = null } = {}) {
+export function setHighlights({ selected = null, move = null, attack = null, city = null, bridge = null, target = null, threat = null, reach = null } = {}) {
   if (!initialized) return;
   while (highlightGroup.children.length) highlightGroup.remove(highlightGroup.children[0]);
   selectedMesh = null;
@@ -2150,10 +2153,13 @@ export function setHighlights({ selected = null, move = null, attack = null, cit
     m.position.set(p.x, t.top + dy, p.z);
     m.renderOrder = 13; // nach dem Nebel zeichnen – Zielfelder bleiben sichtbar
     highlightGroup.add(m);
-    if (kind !== 'city') clear.add(hk(q, r));
+    // Gefahr und gegnerische Reichweite lichten den Nebel nicht.
+    if (kind !== 'city' && kind !== 'threat' && kind !== 'reach') clear.add(hk(q, r));
   };
   const clear = new Set();
 
+  if (threat) for (const k of threat) { const [q, r] = k.split(',').map(Number); addDisc(q, r, 'threat', 0.035); }
+  if (reach) for (const k of reach) { const [q, r] = k.split(',').map(Number); addDisc(q, r, 'reach', 0.04); }
   if (selected) {
     const [q, r] = selected.split(',').map(Number);
     addDisc(q, r, 'city', 0.045);

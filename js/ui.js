@@ -45,12 +45,13 @@ export function initUI(h) {
   });
   $('endTurnBtn').addEventListener('click', () => handlers.onEndTurn());
   $('idleBtn').addEventListener('click', () => handlers.onNextIdle());
+  $('undoBtn')?.addEventListener('click', () => handlers.onCamera('undo'));
   $('soundBtn').addEventListener('click', () => handlers.onToggleSound());
   document.querySelectorAll('[data-cam]').forEach(btn => btn.addEventListener('click', () => handlers.onCamera(btn.dataset.cam)));
-  // Tastatur: Q/E drehen, R/F neigen, N Standardansicht (nicht beim Tippen in Feldern).
+  // Tastatur: Q/E drehen, R/F neigen, N Standardansicht, G Gefahrenkarte (nicht beim Tippen in Feldern).
   document.addEventListener('keydown', e => {
     if (e.target.closest && e.target.closest('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
-    const map = { q: 'rotL', e: 'rotR', r: 'tiltUp', f: 'tiltDown', n: 'reset' };
+    const map = { q: 'rotL', e: 'rotR', r: 'tiltUp', f: 'tiltDown', n: 'reset', g: 'danger', z: 'undo' };
     // Offene Dialoge (Menü, Bestätigung, Belohnung …): nur Escape gilt dort.
     const dialog = [...document.querySelectorAll('.overlay')].some(o => !o.classList.contains('hidden'));
     if (dialog) return;
@@ -2046,6 +2047,11 @@ export function renderMyMatches(list) {
   box.innerHTML = `<h3 class="menu-h">Deine Online-Partien</h3><div class="my-matches-list">${rows}</div>`;
   box.classList.remove('hidden');
   box.querySelectorAll('[data-match]').forEach(b => b.addEventListener('click', () => handlers.onOpenMatch?.(b.dataset.match)));
+}
+
+// Knopf „Rückgängig“ für die letzte Bewegung.
+export function setUndo(on) {
+  $('undoBtn')?.classList.toggle('hidden', !on);
 }
 
 // Erster Besuch: Karte „Neu hier?“ über den Spielmodi.
