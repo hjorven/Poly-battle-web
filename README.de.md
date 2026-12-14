@@ -27,7 +27,7 @@ Ein rundenbasiertes Strategiespiel auf einer Sechseck-Karte in Low-Poly-3D, ange
 - Städte baust du in einer 3D-Ansicht des Stadtgebiets aus, die vorher zeigt, wie viele Sterne pro Runde ein Gebäude bringt.
 - Ein Profil mit Stufen und 20 Erfolgen, das per Profil-Code auf ein anderes Gerät umzieht.
 - Spielbar auf PC, Tablet und Handy, mit Maus, Tastatur oder Touch, ohne Konto.
-- Das Spiel ist auf Deutsch. Das [Wiki](https://github.com/hjorven/Poly-battle-web/wiki/Startseite) erklärt Regeln und Werte auf Deutsch und Englisch.
+- Das Spiel ist auf Deutsch und Englisch. Das [Wiki](https://github.com/hjorven/Poly-battle-web/wiki/Startseite) erklärt Regeln und Werte auf Deutsch und Englisch.
 
 ## Das Schwierige
 
