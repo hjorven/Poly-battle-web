@@ -17,8 +17,12 @@ DIST_DIR = "dist"
 EXCLUDE = {
     ".git", ".gitignore", "build-dist.py", "package.json", "package-lock.json",
     "pnpm-lock.yaml", "README.md", "README.de.md", "CONTRIBUTING.md", "CONTRIBUTING.de.md",
-    "tests", "test", "supabase", ".github", "scripts", "docs",
+    "tests", "test", ".github", "scripts", "docs",
 }
+# "supabase" must not be listed here: should_exclude() only compares base names,
+# so it would also drop vendor/supabase/ and break online play. The root
+# supabase/ folder (migrations) is never copied anyway, because main() only
+# copies ROOT_FILES and the css, js, icons and vendor folders.
 
 # Files to always include at root level
 ROOT_FILES = {"index.html", "datenschutz.html", "sw.js", "manifest.webmanifest", "_headers"}
