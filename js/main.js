@@ -2073,18 +2073,9 @@ function storageWorks() {
   }
 }
 
-function boot() {
-  window.pbBooted = true;
-  registerOffline();
-  if (!storageWorks()) document.getElementById('storage-warn')?.classList.remove('hidden');
-  const canvas = document.getElementById('gameCanvas');
-  const ok = render.initRender(canvas, { onPick: onHexPick });
-  if (!ok) {
-    ui.setStatus('WebGL steht nicht zur Verfügung – 3D-Ansicht nicht möglich.');
-    return;
-  }
-
-  ui.initUI({
+// Aktionen der Oberfläche (Knöpfe, Dialoge, Tastenkürzel) für ui.initUI.
+function uiHandlers() {
+  return {
     onOpenTech: () => { if (app.state) ui.openTech(app.state, ctx()); },
     onResearch: doResearch,
     onEndTurn: doEndTurn,
@@ -2246,7 +2237,21 @@ function boot() {
     onLesson: startLesson,
     onOnlineAction,
     onOpenMatch: openMatch
-  });
+  };
+}
+
+function boot() {
+  window.pbBooted = true;
+  registerOffline();
+  if (!storageWorks()) document.getElementById('storage-warn')?.classList.remove('hidden');
+  const canvas = document.getElementById('gameCanvas');
+  const ok = render.initRender(canvas, { onPick: onHexPick });
+  if (!ok) {
+    ui.setStatus('WebGL steht nicht zur Verfügung – 3D-Ansicht nicht möglich.');
+    return;
+  }
+
+  ui.initUI(uiHandlers());
 
   document.getElementById('copyLinkBtn').addEventListener('click', copyLink);
   ui.setSoundIcon(isMuted());
