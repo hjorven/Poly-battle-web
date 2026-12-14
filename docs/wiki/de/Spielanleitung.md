@@ -4,7 +4,7 @@
 
 ## Das Ziel
 
-Im Modus **Eroberung** gewinnt, wer als Letzter noch Städte besitzt. Im Modus **Perfektion** endet das Spiel nach 30 Runden, und die höchste Punktzahl gewinnt. Punkte gibt es für Städte, Bevölkerung, Technologien, Einheiten, erkundetes Land, Gebäude, Ruinen, Leuchttürme und Monumente.
+Im Modus **Eroberung** gewinnt, wer als Letzter noch Städte besitzt. Im Modus **Perfektion** endet das Spiel nach 30 Runden, und die höchste Punktzahl gewinnt. Punkte gibt es für Städte, Bevölkerung, Technologien, Einheiten, erkundetes Land, Gebäude, Ruinen, Leuchttürme und Monumente. In den letzten fünf Runden leuchtet die Rundenanzeige oben orange, und die Musik wird schneller.
 
 ## Ein Zug
 

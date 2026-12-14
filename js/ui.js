@@ -123,6 +123,7 @@ export function initUI(h) {
   $('reviewShare').addEventListener('click', () => handlers.onShare());
   $('winnerRetry').addEventListener('click', () => handlers.onRetry(false));
   $('listBtn').addEventListener('click', () => handlers.onToggleListed());
+  $('newsOk').addEventListener('click', () => { setNews(false); handlers.onNewsSeen?.(); });
   $('openListBtn').addEventListener('click', () => handlers.onOpenList());
   $('join-form').addEventListener('submit', e => { e.preventDefault(); handlers.onJoinCode($('joinCode').value); });
   $('overviewBtn').addEventListener('click', () => handlers.onOpenOverview());
@@ -413,12 +414,55 @@ export function updateStrip(state, ctx) {
     const have = num(state.stars[me]);
     tr.innerHTML = `<span class="tr-hex" aria-hidden="true"></span><span class="tr-num">${have}</span><span class="tr-txt"><span class="tr-lbl">${have === 1 ? 'Stern' : 'Sterne'}</span><span class="tr-inc">+${num(inc)} nächste Runde</span></span>`;
     tr.title = `${state.stars[me]} Sterne, nächste Runde kommen ${inc} dazu`;
-  } else tr.innerHTML = '';
-  $('round-label').textContent = 'Runde ' + state.round + (state.turnLimit ? ' / ' + state.turnLimit : '');
+    countStars(tr, me, have);
+  } else { tr.innerHTML = ''; shownStars = null; }
+  const rl = $('round-label');
+  rl.textContent = 'Runde ' + state.round + (state.turnLimit ? ' / ' + state.turnLimit : '');
+  // Letzte fünf Runden im Perfektionsmodus hervorheben (Endspurt).
+  const left = state.turnLimit ? state.turnLimit - state.round + 1 : null;
+  const final = left != null && left >= 1 && left <= 5 && !state.winner;
+  rl.classList.toggle('final', final);
+  if (final) rl.title = I18N.t(left === 1 ? 'Letzte Runde' : 'Noch {n} Runden', { n: left });
+  else rl.removeAttribute('title');
   // Testpartie (Admin-Panel) für alle sichtbar markieren, auch online.
   let flag = $('test-flag');
   if (!flag) { flag = document.createElement('span'); flag.id = 'test-flag'; flag.className = 'test-flag'; flag.textContent = 'Testpartie'; flag.title = 'In dieser Partie wurde das Admin-Panel benutzt: zählt nicht für die Bestenliste, der Server prüft die Züge nicht.'; $('round-label').after(flag); }
   flag.classList.toggle('hidden', !state.admin);
+}
+
+// Sterne-Einnahmen zählen sichtbar hoch (wie ein Kassenzähler), statt nur zu
+// springen. Nur bei Zuwachs für denselben Spieler; ohne Bewegungswunsch sofort.
+let shownStars = null;
+let countRaf = 0;
+let counting = null;
+function countStars(tr, who, have) {
+  const prev = shownStars;
+  shownStars = { who, have };
+  cancelAnimationFrame(countRaf);
+  const el = tr.querySelector('.tr-num');
+  if (!el) return;
+  // Neu gezeichnet, während noch gezählt wird (gleicher Stand): weiterzählen.
+  if (counting && prev && prev.who === who && prev.have === have) return run(el);
+  counting = null;
+  if (!prev || prev.who !== who || have <= prev.have) return;
+  const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || typeof requestAnimationFrame !== 'function') return;
+  const diff = have - prev.have;
+  counting = { from: prev.have, diff, t0: performance.now(), ms: Math.min(900, 300 + diff * 40) };
+  tr.classList.remove('gain');
+  void tr.offsetWidth;
+  tr.classList.add('gain');
+  run(el);
+}
+function run(el) {
+  const c = counting;
+  const step = now => {
+    const k = Math.min(1, (now - c.t0) / c.ms);
+    el.textContent = String(Math.round(c.from + c.diff * (1 - (1 - k) * (1 - k))));
+    if (k < 1) countRaf = requestAnimationFrame(step);
+    else counting = null;
+  };
+  step(performance.now());
 }
 
 // Kleine Symbole als SVG (keine Schriftzeichen/Emojis).
@@ -2131,6 +2175,23 @@ export function setUndo(on) {
 // Erster Besuch: Karte „Neu hier?“ über den Spielmodi.
 export function setWelcome(on) {
   $('welcome')?.classList.toggle('hidden', !on);
+}
+
+// „Was ist neu“: kurz, höchstens drei Punkte, einmal je Ausgabe. Bei einer
+// neuen Ausgabe NEWS.id ändern und die Punkte ersetzen (Übersetzung in en.js).
+export const NEWS = {
+  id: '2026-12',
+  items: [
+    'Einstellungen im Menü: Lautstärke, Musik, Grafikstufe und Tempo.',
+    'Gebietsgrenzen auf der Karte, Gefahrenkarte mit Taste G und Rückgängig mit Taste Z.',
+    'Online: Partie-Code zum Beitreten, offene Partien und Revanche nach dem Spiel.'
+  ]
+};
+export function setNews(on) {
+  const box = $('whatsnew');
+  if (!box) return;
+  if (on) $('newsList').innerHTML = NEWS.items.map(x => `<li>${esc(I18N.t(x))}</li>`).join('');
+  box.classList.toggle('hidden', !on);
 }
 
 export function setContinue(info) {
