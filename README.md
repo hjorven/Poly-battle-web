@@ -27,7 +27,7 @@ A turn-based strategy game on a hex map in low-poly 3D, inspired by Polytopia.
 - Cities are built up in a 3D view of the city area that shows how many stars per turn each building adds before you place it.
 - A profile with levels and 20 achievements that moves to another device with a profile code.
 - Plays on PC, tablet and phone, with mouse, keyboard or touch, and no account.
-- The game text is in German. The [wiki](https://github.com/hjorven/Poly-battle-web/wiki) explains rules and stats in English and German.
+- The game text is in English and German. The [wiki](https://github.com/hjorven/Poly-battle-web/wiki) explains rules and stats in English and German.
 
 ## The hard part
 
