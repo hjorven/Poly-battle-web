@@ -12,6 +12,8 @@ import * as K from '../js/campaign.js';
 import * as A from '../js/admin.js';
 import * as L from '../js/actionlog.js';
 import * as N from '../js/names.js';
+import * as I18N from '../js/i18n.js';
+import EN from '../js/lang/en.js';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
@@ -3080,6 +3082,75 @@ test('Bekehren ohne freies Nachbarfeld in fremder Stadt ist nicht möglich', () 
 test('Kampagne: Überlebensmissionen sind markiert, Mission 10 hat ein Ziel aus Eroberungen', () => {
   assert.ok(K.missionById('m9').survive && K.missionById('m13').survive);
   assert.ok(!K.missionById('m10').survive);
+});
+
+// --- Sprache (Englisch) --------------------------------------------------------
+
+test('Sprache: Platzhalter in Schlüssel und Übersetzung stimmen überein', () => {
+  const ph = s => (s.match(/\{\w+\}/g) || []).sort().join(' ');
+  const tags = s => (s.match(/<\/?\w+/g) || []).sort().join(' ');
+  for (const [de, en] of Object.entries(EN)) {
+    assert.ok(en && en.trim(), `leere Übersetzung für „${de}“`);
+    assert.strictEqual(ph(en), ph(de), `Platzhalter in „${de}“`);
+    assert.strictEqual(tags(en), tags(de), `HTML in „${de}“`);
+  }
+});
+
+test('Sprache: t() und Übersetzung zusammengesetzter Texte', () => {
+  I18N.useLang('en');
+  try {
+    assert.strictEqual(I18N.t('Zug beenden'), 'End turn');
+    assert.strictEqual(I18N.t('Runde {n}', { n: 7 }), 'Turn 7');
+    assert.strictEqual(I18N.t('Gibt es nicht {n}', { n: 1 }), 'Gibt es nicht 1');
+    assert.strictEqual(I18N.translate('  Übersicht '), '  Overview ');
+    assert.strictEqual(I18N.translate('Imperius: 9 Sterne, 1 Stadt, 2 Einheiten'), 'Imperius: 9 stars, 1 city, 2 units');
+    assert.strictEqual(I18N.translate('Gelände: Feld, Verteidigung 1,5-fach'), 'Terrain: Field, defence ×1.5');
+    assert.strictEqual(I18N.translate('Aufrüsten: Ritter'), 'Upgrade: Knight');
+    assert.strictEqual(I18N.translate('Bogen­schießen'), 'Archery');
+    // Zahl-Platzhalter passen nur auf Zahlen, unbekannte Stücke lassen alles deutsch.
+    assert.strictEqual(I18N.translate('Viele Sterne'), null);
+    assert.strictEqual(I18N.translate('Imperius: 9 Sterne, ganz unbekannt'), null);
+    // Ohne Platzhalter keine Teil-Treffer.
+    assert.strictEqual(I18N.translate('Zug beenden jetzt'), null);
+  } finally {
+    I18N.useLang('de');
+  }
+  assert.strictEqual(I18N.t('Zug beenden'), 'Zug beenden');
+  assert.strictEqual(I18N.t('Runde {n}', { n: 7 }), 'Runde 7');
+});
+
+test('Sprache: alle Texte und Absätze aus index.html sind übersetzt', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const body = html.slice(html.indexOf('<body>'))
+    .replace(/<script[\s\S]*?<\/script>/g, '').replace(/<svg[\s\S]*?<\/svg>/g, '')
+    .replace(/<div[^>]*data-no-i18n[^>]*>[\s\S]*?<\/div>/g, '');
+  const missing = [];
+  // Absätze mit <b>: ganze Zeile als Schlüssel (wie im Browser).
+  const help = body.slice(body.indexOf('id="mpane-help"'));
+  for (const [, li] of help.matchAll(/<li>([\s\S]*?)<\/li>/g)) {
+    if (!(li.replace(/\s+/g, ' ').trim() in EN)) missing.push(li.slice(0, 60));
+  }
+  const plain = body.replace(/<li>[\s\S]*?<\/li>/g, '');
+  const texts = [...plain.matchAll(/>([^<>]+)</g)].map(m => m[1]);
+  const attrs = [...plain.matchAll(/\b(?:title|aria-label|placeholder)="([^"]+)"/g)].map(m => m[1]);
+  I18N.useLang('en');
+  try {
+    for (const raw of [...texts, ...attrs]) {
+      const s = raw.replace(/\s+/g, ' ').trim();
+      if (!/[A-Za-zÄÖÜäöüß]{2}/.test(s) || s === 'Poly Battle') continue;
+      if (I18N.translate(s) == null) missing.push(s);
+    }
+  } finally {
+    I18N.useLang('de');
+  }
+  assert.deepStrictEqual(missing, []);
+});
+
+test('Sprache: Namen aus config.js und Erfolge haben eine Übersetzung', () => {
+  const names = [UNITS, TECHS, TRIBES, IMPROVEMENTS, TERRAIN].flatMap(t => Object.values(t).map(v => v.name));
+  for (const a of Object.values(P.ACHIEVEMENTS || {})) names.push(a.name, a.desc);
+  const missing = names.filter(n => n && !(n in EN));
+  assert.deepStrictEqual(missing, []);
 });
 
 console.log(`\n${passed} bestanden, ${failed} fehlgeschlagen`);

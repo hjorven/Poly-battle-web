@@ -14,6 +14,7 @@ import * as T from './tutorial.js';
 import * as AP from './admin-panel.js';
 import * as L from './actionlog.js';
 import { checkName } from './names.js';
+import * as I18N from './i18n.js';
 import { NAMES, UNITS, TECHS, IMPROVEMENTS, CITY_REWARDS, AI_LEVELS, PERSONAS } from './config.js';
 
 const app = {
@@ -2208,7 +2209,7 @@ function uiHandlers() {
       try { photo = render.snapshotMap(st, 2160, 1240); } catch (e) { photo = null; }
       // Danach wieder die normale Sicht (mit Nebel, außer in der Kartenansicht).
       render.syncBoard(st, viewer());
-      const res = await shareResult(st, me, headline, text, photo);
+      const res = await shareResult(st, me, headline, I18N.tx(text), photo);
       if (res === 'geladen') ui.toast('Bild gespeichert, Text in die Zwischenablage kopiert', 'good');
       else if (res === 'fehler') ui.toast('Bild konnte nicht erstellt werden', 'warn');
     },
@@ -2245,6 +2246,7 @@ function uiHandlers() {
 
 function boot() {
   window.pbBooted = true;
+  I18N.startDom();
   registerOffline();
   if (!storageWorks()) document.getElementById('storage-warn')?.classList.remove('hidden');
   const canvas = document.getElementById('gameCanvas');

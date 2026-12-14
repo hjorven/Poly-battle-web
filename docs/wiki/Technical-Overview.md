@@ -44,6 +44,7 @@ npm run screenshots  # retake the screenshots under docs/ (docs/*.png)
 | `js/names.js` | name check while typing; the same word list runs on the server (`pb_check_name`) |
 | `js/share.js` | result image for sharing |
 | `js/sound.js` | sound effects (Web Audio) |
+| `js/i18n.js`, `js/lang/en.js` | languages: German is the base, `en.js` maps each German text to English; `startDom()` translates the page and everything added later |
 | `test/logic.test.js` | tests for rules, AI, game state, profile |
 | `scripts/gen-wiki.mjs` | generates the data pages of this wiki in English (`docs/wiki/`) and German (`docs/wiki/de/`); English texts for the game data live in `scripts/wiki-en.json` |
 | `scripts/screenshots.mjs` | takes the screenshots under `docs/` in the real game |
@@ -57,7 +58,7 @@ npm run screenshots  # retake the screenshots under docs/ (docs/*.png)
 
 Inspired by Mini Metro: the map stays clear, the controls sit in floating cards along the edges, information about cities and units appears as a sign on the object, and actions as a toolbar at the bottom. Design: plain and angular, one typeface (system font), main colour forest green, stars in amber, hexagons only as markers and badges. All colours are CSS variables in `css/style.css`, once for light and once for dark.
 
-The game interface is German only; code comments are German as well.
+The game is written in German: all texts in the code and in `index.html` are German, and so are code comments. An English version can be chosen in the menu (Game settings, Language); it is being completed in stages. `js/lang/en.js` holds the English texts, keyed by the German text. Placeholders `{n}`, `{m}`, `{k}`, `{x}`, `{y}` match numbers, all others (`{a}`, `{b}` …) any text, which is then translated itself. Keys with HTML translate whole paragraphs (for example the How to play list). `js/i18n.js` translates text nodes and the attributes `title`, `placeholder` and `aria-label`; elements with `data-no-i18n` stay as they are. Where a sentence is built from pieces with HTML in between, the code uses `t('…', { … })` with the whole sentence. The language never touches rules, AI or saved games. New German text in the game needs an entry in `en.js`: `npm test` checks `index.html` and the game data, `PB_LANG=en npm run test:ui` lists texts that are still German in `ui-audit-fehlende-texte.json`.
 
 ## Principles
 

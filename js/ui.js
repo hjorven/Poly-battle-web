@@ -12,6 +12,7 @@ import {
 } from './rules.js';
 import { DIRS, toWorld, hexDistance } from './hex.js';
 import { openCityView, closeCityView, cityViewPick, cityViewProject, setCityViewMarks, project, setViewInset } from './render.js';
+import * as I18N from './i18n.js';
 
 // Himmelsrichtungen der sechs Hex-Richtungen (Kamera blickt nach Norden).
 const DIR_NAMES = ['Osten', 'Nordosten', 'Nordwesten', 'Westen', 'Südwesten', 'Südosten'];
@@ -215,6 +216,11 @@ function buildSettings() {
     markTheme();
   }));
   markTheme();
+  // Sprache: Deutsch oder Englisch (lädt die Seite neu, siehe i18n.js).
+  wrap.querySelectorAll('[data-lang-pick]').forEach(b => {
+    b.classList.toggle('active', b.dataset.langPick === I18N.getLang());
+    b.addEventListener('click', () => { if (b.dataset.langPick !== I18N.getLang()) I18N.setLang(b.dataset.langPick); });
+  });
   // Ansicht: Automatisch (nach Gerät), Handy oder Groß – für Geräte, die falsch erkannt werden.
   const viewBtns = wrap.querySelectorAll('[data-view-pick]');
   let view = 'auto';
@@ -905,7 +911,7 @@ export function showUnitChip(state, unit, ctx) {
     const row = (name, owner, hp, max, after, note) => `
       <div class="du-row"><span class="dot" style="background:${hex(playerColor(state, owner))}"></span><b>${name}</b><span class="du-note">${note}</span></div>
       <span class="du-bar" aria-hidden="true"><span class="du-now" style="width:${hp / max * 100}%"></span><span class="du-after${after <= 0 ? ' dead' : ''}" style="width:${Math.max(0, after) / max * 100}%"></span></span>
-      <div class="du-hp">${hp} auf <b>${Math.max(0, after)}</b> von ${max} Leben</div>`;
+      <div class="du-hp">${I18N.t('{n} auf <b>{m}</b> von {k} Leben', { n: hp, m: Math.max(0, after), k: max })}</div>`;
     setAnchor('unit', d.q, d.r, `
       <div class="du-title">Angriff</div>
       ${row(UNITS[foe.type].name, foe.owner, foe.hp, fcap, fAfter, fAfter <= 0 ? 'wird besiegt' : `−${d.damage}`)}
@@ -1325,9 +1331,11 @@ function renderBuildDetail(state, city, ctx, t) {
   if (imp) {
     const inc = improvementIncome(state, city.owner, imp, t.q, t.r);
     const extra = IMPROVEMENTS[imp].adjacent || IMPROVEMENTS[imp].monument || !inc ? ' ' + impEffect(imp) : '';
-    lines.push(`<b>${IMPROVEMENTS[imp].name}</b> steht hier${inc ? ` und bringt +${inc} ${inc === 1 ? 'Stern' : 'Sterne'} pro Runde` : ''}.${extra}`);
+    const what = I18N.t(IMPROVEMENTS[imp].name);
+    lines.push((inc ? I18N.t(inc === 1 ? '<b>{a}</b> steht hier und bringt +1 Stern pro Runde.' : '<b>{a}</b> steht hier und bringt +{n} Sterne pro Runde.', { a: what, n: inc })
+      : I18N.t('<b>{a}</b> steht hier.', { a: what })) + extra);
   }
-  if (res) lines.push(`<b>${RESOURCES[res].name}</b>: Rohstoff, bringt der Stadt schon Ertrag. Darauf lässt sich nichts bauen.`);
+  if (res) lines.push(I18N.t('<b>{a}</b>: Rohstoff, bringt der Stadt schon Ertrag. Darauf lässt sich nichts bauen.', { a: I18N.t(RESOURCES[res].name) }));
   if (roadAt(state, t.q, t.r) && !cityAt(state, t.q, t.r)) lines.push('Hier verläuft ein Weg.');
   const unit = unitAt(state, t.q, t.r);
   if (unit && !cityAt(state, t.q, t.r)) lines.push(`Hier steht ${UNITS[unit.type].name} – zum Bauen muss das Feld frei sein.`);
@@ -1669,8 +1677,20 @@ const TECH_BREAKS = ['Organi|sation', 'Klet|tern', 'Fische|rei', 'Land|wirt|scha
   'Kloster|wesen', 'Navi|gation', 'Karto|grafie', 'See|macht', 'See|herr|schaft', 'Aqua|tismus', 'Fisch|zucht', 'Hafen|wirt|schaft',
   'Werf|ten', 'Arm|brust', 'Spiri|tua|lismus', 'Heil|kunst', 'Meister|schützen', 'Mathe|matik', 'Inge|nieur|wesen', 'Ballon|fahrt',
   'Luft|schiff|bau', 'Bank|wesen', 'Ritter|lich|keit', 'Huf|eisen', 'Tur|niere', 'Ritter|orden'];
-const TECH_SHY = Object.fromEntries(TECH_BREAKS.map(w => [w.replace(/\|/g, ''), w.replace(/\|/g, '\u00ad')]));
-const techLabel = name => name.split(' ').map(w => TECH_SHY[w] || w).join(' ');
+// Dasselbe für die englischen Namen (die Seite übersetzt den Namen sonst erst
+// nach dem Einsetzen und verlöre die Trennstellen).
+const TECH_BREAKS_EN = ['Organ|i|za|tion', 'Climb|ing', 'Med|i|ta|tion', 'For|est|ry', 'Con|struc|tion', 'Ro|ta|tion', 'Di|plo|ma|cy',
+  'Build|ing', 'Smith|ery', 'Smelt|ing', 'Phil|os|o|phy', 'Schol|ar|ship', 'Mon|as|ti|cism', 'Nav|i|ga|tion', 'Car|tog|ra|phy',
+  'Aqua|tism', 'Cross|bow', 'Med|i|cine', 'Marks|men', 'Math|e|mat|ics', 'Bal|loon|ing', 'Chiv|al|ry', 'Horse|shoes', 'Knight|ly',
+  'Har|bour', 'Air|ship', 'Pike|men', 'Sail|ing', 'Farm|ing', 'Fish|ing', 'Hunt|ing', 'Min|ing', 'Rid|ing', 'Ram|ming', 'Arch|ery', 'Mar|kets'];
+const shyMap = list => Object.fromEntries(list.map(w => [w.replace(/\|/g, ''), w.replace(/\|/g, '\u00ad')]));
+const TECH_SHY = shyMap(TECH_BREAKS);
+const TECH_SHY_EN = shyMap(TECH_BREAKS_EN);
+const techLabel = name => {
+  const en = I18N.getLang() === 'en';
+  const shy = en ? TECH_SHY_EN : TECH_SHY;
+  return (en ? I18N.t(name) : name).split(' ').map(w => shy[w] || w).join(' ');
+};
 
 export function openTech(state, ctx, keepView = false) {
   const overlay = $('tech-overlay');
@@ -1751,7 +1771,7 @@ export function openTech(state, ctx, keepView = false) {
     btn.style.setProperty('--branch', BRANCH_COLOR[branchOf(id)]);
     btn.dataset.tech = id;
     const cost = techCost(state, id, ctx.actAs);
-    btn.innerHTML = `<span class="tn-in"><span class="tn-name" lang="de">${techLabel(t.name)}</span><span class="tn-cost">${status === 'done' ? CHECK_ICON : cost}</span></span>`;
+    btn.innerHTML = `<span class="tn-in"><span class="tn-name" lang="${I18N.getLang()}">${techLabel(t.name)}</span><span class="tn-cost">${status === 'done' ? CHECK_ICON : cost}</span></span>`;
     btn.setAttribute('aria-label', `${t.name}, ${status === 'done' ? 'erforscht' : status === 'locked' ? 'gesperrt, ' + cost + ' Sterne' : cost + ' Sterne'}`);
     nodes.appendChild(btn);
   }
@@ -1796,12 +1816,13 @@ export function hideMenu() {
 
 export function showWinner(state, ctx) {
   const winner = state.winner;
-  $('winner-title').textContent = (tribeName(state, winner) || NAMES[winner]) + ' gewinnt!';
-  let text = state.endReason === 'score' ? 'Höchste Punktzahl nach ' + state.turnLimit + ' Runden.'
-    : state.endReason === 'mission' ? `Mission geschafft – ${state.missionStars} von 3 Sternen.` : 'Alle anderen Städte wurden erobert.';
-  if (ctx.mode === 'bot') text = (winner === 'player_1' ? 'Du hast gewonnen. ' : 'Die KI hat gewonnen. ') + text;
-  else if (ctx.mode === 'online') text = (winner === ctx.myRole ? 'Du hast gewonnen. ' : 'Dein Gegner hat gewonnen. ') + text;
-  $('winner-text').textContent = text + ` · Runde ${state.round}`;
+  const T = I18N.t;
+  $('winner-title').textContent = T('{a} gewinnt!', { a: T(tribeName(state, winner) || NAMES[winner]) });
+  let text = state.endReason === 'score' ? T('Höchste Punktzahl nach {n} Runden.', { n: state.turnLimit })
+    : state.endReason === 'mission' ? T('Mission geschafft – {n} von 3 Sternen.', { n: state.missionStars }) : T('Alle anderen Städte wurden erobert.');
+  if (ctx.mode === 'bot') text = T(winner === 'player_1' ? 'Du hast gewonnen.' : 'Die KI hat gewonnen.') + ' ' + text;
+  else if (ctx.mode === 'online') text = T(winner === ctx.myRole ? 'Du hast gewonnen.' : 'Dein Gegner hat gewonnen.') + ' ' + text;
+  $('winner-text').textContent = text + T(' · Runde {n}', { n: state.round });
   $('winnerEasier').classList.add('hidden');
   $('winnerHarder').classList.add('hidden');
   $('winnerRetry').classList.toggle('hidden', ctx.mode !== 'bot');

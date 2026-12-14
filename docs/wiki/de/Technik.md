@@ -44,6 +44,7 @@ npm run screenshots  # Screenshots unter docs/ neu aufnehmen (docs/*.png)
 | `js/names.js` | Namensprüfung beim Tippen; dieselbe Wortliste läuft auf dem Server (`pb_check_name`) |
 | `js/share.js` | Ergebnisbild zum Teilen |
 | `js/sound.js` | Soundeffekte (Web Audio) |
+| `js/i18n.js`, `js/lang/en.js` | Sprachen: Deutsch ist die Grundsprache, `en.js` ordnet jedem deutschen Text den englischen zu; `startDom()` übersetzt die Seite und alles, was später dazukommt |
 | `test/logic.test.js` | Tests für Regeln, KI, Spielstand, Profil |
 | `scripts/gen-wiki.mjs` | erzeugt die Datenseiten dieses Wikis auf Englisch (`docs/wiki/`) und Deutsch (`docs/wiki/de/`); englische Texte für die Spieldaten in `scripts/wiki-en.json` |
 | `scripts/screenshots.mjs` | nimmt die Screenshots unter `docs/` im echten Spiel auf |
@@ -56,6 +57,8 @@ npm run screenshots  # Screenshots unter docs/ neu aufnehmen (docs/*.png)
 ## Oberfläche
 
 Angelehnt an Mini Metro: Die Karte bleibt frei, die Bedienung liegt in schwebenden Kärtchen an den Rändern, Informationen zu Stadt und Einheit als Schild am Objekt, Aktionen als Werkzeugreihe unten. Gestaltung: schlicht und eckig, eine Schrift (Systemschrift), Hauptfarbe Waldgrün, Sterne bernsteinfarben, Sechsecke nur als Marker und Abzeichen. Alle Farben liegen als CSS-Variablen in `css/style.css`, einmal hell und einmal dunkel.
+
+Das Spiel ist auf Deutsch geschrieben: Alle Texte im Code und in `index.html` sind deutsch, ebenso die Code-Kommentare. Englisch lässt sich im Menü wählen (Spieleinstellungen, Sprache); die Übersetzung wird in Stufen vervollständigt. `js/lang/en.js` enthält die englischen Texte, Schlüssel ist jeweils der deutsche Text. Die Platzhalter `{n}`, `{m}`, `{k}`, `{x}`, `{y}` passen auf Zahlen, alle anderen (`{a}`, `{b}` …) auf beliebigen Text, der selbst wieder übersetzt wird. Schlüssel mit HTML übersetzen ganze Absätze (etwa die Anleitung). `js/i18n.js` übersetzt Textknoten und die Attribute `title`, `placeholder` und `aria-label`; Elemente mit `data-no-i18n` bleiben unverändert. Wo ein Satz aus Stücken mit HTML dazwischen entsteht, nutzt der Code `t('…', { … })` mit dem ganzen Satz. Die Sprache ändert nie Regeln, KI oder Spielstände. Neuer deutscher Text im Spiel braucht einen Eintrag in `en.js`: `npm test` prüft `index.html` und die Spieldaten, `PB_LANG=en npm run test:ui` listet noch deutsche Texte in `ui-audit-fehlende-texte.json`.
 
 ## Grundsätze
 

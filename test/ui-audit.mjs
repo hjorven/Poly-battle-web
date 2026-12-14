@@ -199,8 +199,10 @@ const AUDIT = () => {
 };
 
 let results = [];
+const missingTexts = new Set();
 async function record(page, dev, state) {
   await page.waitForTimeout(150);
+  if (process.env.PB_LANG) for (const m of await page.evaluate(() => [...(globalThis.__pbI18nMissing || [])]).catch(() => [])) missingTexts.add(m);
   const res = await page.evaluate(AUDIT).catch(e => ({ count: 0, issues: [{ kind: 'fehler', el: '-', info: e.message.split('\n')[0] }], scope: '?' }));
   const shot = res.issues.some(i => !['sehr klein', 'schrift klein'].includes(i.kind));
   let file = null;
@@ -217,7 +219,7 @@ async function open(ctx, { settings } = {}) {
   const page = await ctx.newPage();
   page.errors = [];
   page.on('pageerror', e => page.errors.push(e.message));
-  await page.addInitScript(s => {
+  await page.addInitScript(({ s, lang }) => {
     let x = 11;
     Math.random = () => ((x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
     try {
@@ -225,10 +227,12 @@ async function open(ctx, { settings } = {}) {
         localStorage.clear();
         sessionStorage.setItem('test-init', '1');
         localStorage.setItem('pb_tribe', 'imperius');
+        // PB_LANG=en: alles auf Englisch prüfen (Knöpfe und fehlende Übersetzungen).
+        if (lang) localStorage.setItem('pb_lang', lang);
         localStorage.setItem('pb_settings_v1', JSON.stringify(s || { bots: 2, stars: 'normal', gamemode: 'conquest', ai: 'normal', mapsize: 'small', maptype: 'continents', onlinebots: '0', humans: '2' }));
       }
     } catch (e) { /* ignore */ }
-  }, settings);
+  }, { s: settings, lang: process.env.PB_LANG || null });
   await page.goto(URL_);
   await page.waitForTimeout(500);
   return page;
@@ -548,5 +552,9 @@ await browser.close();
 server.close();
 const out = process.env.OUT || 'ui-audit.json';
 await writeFile(out, JSON.stringify(results, null, 1));
+if (process.env.PB_LANG) {
+  await writeFile(out.replace(/\.json$/, '') + '-fehlende-texte.json', JSON.stringify([...missingTexts].sort(), null, 1));
+  console.log(`\n${missingTexts.size} Texte ohne Übersetzung (${out.replace(/\.json$/, '')}-fehlende-texte.json)`);
+}
 const bad = results.flatMap(r => r.issues.filter(i => !['sehr klein', 'schrift klein'].includes(i.kind)));
 console.log(`\n\n${results.length} Ansichten, ${results.reduce((a, r) => a + (r.count || 0), 0)} Knopf-Prüfungen, ${bad.length} Probleme (${((Date.now() - t0) / 1000).toFixed(0)} s). Ergebnis: ${out}`);
