@@ -29,7 +29,7 @@ A turn-based strategy game on a hex map in low-poly 3D, inspired by Polytopia.
 
 ## The hard part
 
-The 3D models. The game has no model files: every unit, building and landmark is put together in code, mostly from Three.js boxes, cylinders, cones and icosahedra, in [`js/render.js`](js/render.js). A knight is a horse made of eight boxes, a rider whose hands stay upright however the arms swing so the lance and shield sit right, and a saddle cloth in the team colour. `unitBody()` builds every unit type like this. The hard part was keeping a map full of these models smooth on phones: geometries are cached by size (`geo()`), materials are shared per colour (`mat()`), and the shadow map is redrawn every frame only while something moves, otherwise every fourth frame.
+The 3D models. The game has no model files: every unit, building and landmark is put together in code, mostly from Three.js boxes, cylinders, cones and icosahedra, in [`js/model-units.js`](js/model-units.js) and [`js/model-buildings.js`](js/model-buildings.js). A knight is a horse made of eight boxes, a rider whose hands stay upright however the arms swing so the lance and shield sit right, and a saddle cloth in the team colour. `unitBody()` builds every unit type like this. The hard part was keeping a map full of these models smooth on phones: geometries are cached by size (`geo()`), materials are shared per colour (`mat()`), and the shadow map is redrawn every frame only while something moves, otherwise every fourth frame.
 
 ## Tech stack
 
@@ -74,7 +74,8 @@ Poly-battle-web/
 │   ├── config.js          game data and balancing (units, tribes, technologies)
 │   ├── rules.js           game rules as pure functions on the game state
 │   ├── ai.js              AI opponents and the hint button
-│   ├── render.js          Three.js scene and all 3D models
+│   ├── render.js          Three.js scene, terrain, animations
+│   ├── model-*.js         3D models of units, buildings and cities
 │   ├── ui.js              cards, signs, toolbar, build window, menus
 │   ├── main.js            input, turn flow, saving
 │   └── net.js             online matches, profiles, leaderboard
