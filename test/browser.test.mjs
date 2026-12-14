@@ -245,7 +245,7 @@ await test('Stadt: Schild und Werkzeugreihe, Bau-Fenster in 3D, Farm bauen', asy
   for (const d of ['pc', 'ipadQuer']) {
     const page = await open(d);
     await startGame(page);
-    const c = await page.evaluate(() => {
+    await page.evaluate(() => {
       const { app, R, sync } = window.__pb; const st = app.state;
       st.stars.player_1 = 50; st.techs.player_1.push('organization', 'farming');
       const c = st.cities.find(x => x.owner === 'player_1');

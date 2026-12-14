@@ -1,3 +1,4 @@
+// @ts-check
 // Spielernamen prüfen. Dieselbe Prüfung läuft auf dem Server
 // (public.pb_check_name in supabase/migrations); hier nur, damit man beim
 // Tippen sofort sieht, ob ein Name geht. Beide Wortlisten müssen gleich

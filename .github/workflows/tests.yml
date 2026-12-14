@@ -1,4 +1,4 @@
-# Bei jedem Pull Request und jedem Push auf main: Logik-, Browser- und Datenbank-Tests.
+# Bei jedem Pull Request und jedem Push auf main: Lint, Typprüfung, Logik-, Browser- und Datenbank-Tests.
 name: Tests
 
 on:
@@ -17,6 +17,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Typprüfung (TypeScript über JSDoc)
+        run: npm run typecheck
       - name: Logiktests
         run: npm test
       - name: Chromium für die Browser-Tests

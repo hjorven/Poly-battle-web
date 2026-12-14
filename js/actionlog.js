@@ -1,3 +1,4 @@
+// @ts-check
 // Zugprotokoll der Tages- und Wochen-Herausforderung.
 //
 // Jede Aktion des Menschen wird als kleiner Eintrag mitgeschrieben (Felder

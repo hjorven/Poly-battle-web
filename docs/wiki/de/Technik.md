@@ -7,8 +7,10 @@ Poly Battle ist reines HTML, CSS und JavaScript (ES-Module) ohne Build-Schritt f
 ## Starten
 
 ```bash
-npm install          # einmalig: Playwright für die Browser-Tests
+npm install          # einmalig: Playwright, ESLint und TypeScript
 npm run serve        # statischer Server auf http://localhost:8080
+npm run lint         # ESLint (eslint.config.js)
+npm run typecheck    # Typprüfung über JSDoc und // @ts-check (tsconfig.json, types/)
 npm test             # Logiktests
 npm run test:browser # das echte Spiel in Chromium: Menü, Stadt, Einheit, Forschung, Übersicht, Kampf, Zufallstest
 npm run wiki         # Datenseiten des Wikis neu erzeugen (Englisch und Deutsch)

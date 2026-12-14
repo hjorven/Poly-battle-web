@@ -1,3 +1,4 @@
+// @ts-check
 import { HEX_SIZE, MAP_W, MAP_H } from './config.js';
 
 export const DIRS = [

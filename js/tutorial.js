@@ -1,3 +1,4 @@
+// @ts-check
 // Tutorial: kurze Lektionen (Lern-Tabs) auf eigenen kleinen Übungskarten.
 // Jeder Schritt zeigt auf das, worüber er spricht: ein Feld der Karte (`tile`)
 // oder einen Knopf (`el`). Der Text erscheint erst, wenn das Ziel zu sehen ist
@@ -81,8 +82,8 @@ function baseSetup(st) {
   const dir = roomyDir(c);
   const d = DIRS[dir];
   const side = DIRS[(dir + 1) % 6];
-  const A = k => [c.q + d[0] * k, c.r + d[1] * k];
-  const B1 = [c.q + side[0], c.r + side[1]];
+  const A = k => /** @type {[number, number]} */ ([c.q + d[0] * k, c.r + d[1] * k]);
+  const B1 = /** @type {[number, number]} */ ([c.q + side[0], c.r + side[1]]);
   // Alles in Sichtweite außer der eigenen Hauptstadt aufräumen.
   st.cities = st.cities.filter(x => x === c || x.owner || hexDistance(x.q, x.r, c.q, c.r) > 5);
   for (const k of Object.keys(st.ruins)) { const [q, r] = k.split(',').map(Number); if (hexDistance(q, r, c.q, c.r) <= 5) delete st.ruins[k]; }
@@ -160,7 +161,7 @@ export const LESSONS = [
     blurb: 'Sterne, Dörfer einnehmen, Einheiten ausbilden, Städte wachsen lassen.',
     learn: ['Wofür Sterne da sind', 'Ein Dorf einnehmen', 'Was Stufe und Einkommen einer Stadt bedeuten', 'Einheiten ausbilden und die Stadt wachsen lassen'],
     prepare: st => {
-      const { c, A, warrior } = baseSetup(st);
+      const { A, warrior } = baseSetup(st);
       moveTo(warrior, A(2));
       st.cities.push({ q: A(3)[0], r: A(3)[1], owner: null, pop: 1, trained: false, isCapital: false });
       st.stars[ME] = 10;

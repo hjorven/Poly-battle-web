@@ -25,7 +25,7 @@ npm run serve   # http://localhost:8080
 npm test
 ```
 
-Es gibt keinen Build-Schritt; `npm install` holt nur Playwright für die Browser-Tests. Änderungen im Code sind nach dem Neuladen der Seite sichtbar.
+Es gibt keinen Build-Schritt; `npm install` holt nur die Entwicklungswerkzeuge (Playwright für die Browser-Tests, ESLint, TypeScript). `npm run lint` und `npm run typecheck` prüfen den Code; die Typprüfung nutzt JSDoc-Kommentare und `// @ts-check` am Dateianfang, die Typen des Spielstands stehen in `types/state.js`. `js/ui.js` wird noch nicht typgeprüft. Änderungen im Code sind nach dem Neuladen der Seite sichtbar.
 
 `main` geht bei jedem Push automatisch auf [poly.jorven.de](https://poly.jorven.de/) live, deshalb kommt nichts ohne Pull Request auf `main`. Der Build beim Deploy führt nur `build-dist.py` aus, das die öffentlichen Dateien nach `dist/` kopiert. Wer eine neue Datei oder einen neuen Ordner auf oberster Ebene hinzufügt, den das Spiel braucht, trägt ihn auch in `build-dist.py` ein, neue Spieldateien außerdem in die Liste `CORE` in `sw.js`.
 

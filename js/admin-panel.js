@@ -1,3 +1,4 @@
+// @ts-check
 // Oberfläche des Admin-/Kreativ-Panels. Nur nach Eingabe des Admin-Passworts
 // sichtbar; online nur im eigenen Zug nutzbar (der Server nimmt nur den Zug
 // des Spielers an, der dran ist). Die eigentlichen Änderungen stehen in
@@ -16,7 +17,7 @@ let api = null;
 let tool = null;
 let tab = 'spiel';
 
-const $ = id => document.getElementById(id);
+const $ = id => /** @type {any} */ (document.getElementById(id));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = () => { try { return globalThis.localStorage || null; } catch (e) { return null; } };
 
@@ -234,7 +235,7 @@ function gameTab(st) {
     <label class="adm-check"><input type="checkbox" data-set="score"${st.adminScore ? ' checked' : ''} /> Trotzdem ins Profil eintragen (Erfahrung, Erfolge, Kampagne). Die Bestenliste bleibt immer außen vor.</label>`;
 }
 
-function unitTab(st) {
+function unitTab() {
   const types = UNIT_ORDER.filter(t => UNITS[t]).map(t => [t, UNITS[t].name]);
   const acts = [['heal', 'Heilen'], ['hurt', 'Halbe Lebenspunkte'], ['vet', 'Zum Veteranen machen'], ['owner', 'Dem gewählten Spieler geben'], ['kill', 'Entfernen']];
   return `

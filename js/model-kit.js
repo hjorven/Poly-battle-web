@@ -1,3 +1,4 @@
+// @ts-check
 // Baukasten für die 3D-Modelle: geteilte Geometrien, Materialien, Farben
 // und Grundformen. Genutzt von render.js, model-units.js und model-buildings.js.
 
