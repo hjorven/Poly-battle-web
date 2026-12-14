@@ -3,9 +3,9 @@
 // die neue Version läuft; nur wenn das Netz fehlt, die gemerkte Kopie nehmen.
 // Online-Partien und Bestenliste (Supabase) laufen nie über den Cache.
 
-const CACHE = 'pb-v7';
+const CACHE = 'pb-v8';
 const CORE = [
-  './', 'index.html', 'datenschutz.html', 'css/style.css',
+  './', 'index.html', 'datenschutz.html', 'privacy.html', 'css/style.css',
   'js/main.js', 'js/ui.js', 'js/render.js', 'js/model-kit.js', 'js/model-units.js', 'js/model-buildings.js', 'js/rules.js', 'js/ai.js', 'js/config.js', 'js/hex.js',
   'js/net.js', 'js/save.js', 'js/profile.js', 'js/campaign.js', 'js/tutorial.js', 'js/share.js', 'js/sound.js',
   'js/admin.js', 'js/admin-panel.js', 'js/actionlog.js', 'js/names.js', 'js/theme-init.js', 'js/boot-check.js', 'js/i18n.js', 'js/lang/en.js',

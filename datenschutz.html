@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Datenschutz und Namen melden – Poly Battle</title>
   <meta name="color-scheme" content="light dark">
-  <script>
-    // Gleiche Darstellung wie im Spiel (System, Hell oder Dunkel).
-    try { var t = localStorage.getItem('pb_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  <!-- Gleiche Darstellung wie im Spiel (System, Hell oder Dunkel); als Datei, weil die CSP keine Inline-Skripte erlaubt. -->
+  <script src="js/theme-init.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <style>
     /* Das Spiel sperrt Scrollen und Markieren – diese Seite ist zum Lesen da. */
@@ -26,7 +24,7 @@
 </head>
 <body>
 <main>
-  <a class="back" href="./">Zurück zum Spiel</a>
+  <a class="back" href="./">Zurück zum Spiel</a> · <a href="privacy.html" lang="en" hreflang="en">English</a>
   <h1>Datenschutz</h1>
   <p class="stand">Stand: 13. Dezember 2026</p>
 
@@ -47,7 +45,7 @@
   <p>Diese Seite gilt für Poly Battle. Was auf jorven.de und bei meinen anderen Projekten passiert, steht in der <a href="https://jorven.de/datenschutz/">Datenschutzerklärung von jorven.de</a>.</p>
 
   <h2>Speicher im Browser</h2>
-  <p>Das Spiel legt im Speicher deines Browsers (<code>localStorage</code>) ab, was es zum Funktionieren braucht: deinen Spielstand, Profil und Erfolge, Einstellungen wie Darstellung und Ton, und eine zufällige Spieler-Kennung für Online-Partien. Ein Service Worker speichert die Dateien des Spiels, damit es auch ohne Verbindung startet. Diese Daten bleiben auf deinem Gerät, bis du sie in den Browser-Einstellungen löschst. Eine Einwilligung ist dafür nicht nötig, weil sie für das Spiel, das du aufrufst, unbedingt erforderlich sind (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+  <p>Das Spiel legt im Speicher deines Browsers (<code>localStorage</code>) ab, was es zum Funktionieren braucht: deinen Spielstand, Profil und Erfolge, Einstellungen wie Darstellung, Ton und Sprache, und eine zufällige Spieler-Kennung für Online-Partien. Ein Service Worker speichert die Dateien des Spiels, damit es auch ohne Verbindung startet. Diese Daten bleiben auf deinem Gerät, bis du sie in den Browser-Einstellungen löschst. Eine Einwilligung ist dafür nicht nötig, weil sie für das Spiel, das du aufrufst, unbedingt erforderlich sind (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
 
   <h2>Online-Funktionen (Supabase)</h2>
   <p>Für Online-Partien, Profil-Namen und die Bestenliste nutzt das Spiel den Dienst Supabase (<a href="https://supabase.com">supabase.com</a>) als Auftragsverarbeiter. Die Datenbank steht in Frankfurt am Main (Region <code>eu-central-1</code>); Supabase hat aber auch Standorte außerhalb der EU, etwa in den USA, und kann im Einzelfall von dort darauf zugreifen. Der Vertrag zur Auftragsverarbeitung (Data Processing Addendum mit EU-Standardvertragsklauseln) ist Teil der Nutzungsbedingungen von Supabase. Details: <a href="https://supabase.com/privacy">Datenschutzerklärung von Supabase</a>. Daten fließen nur, wenn du eine dieser Funktionen nutzt:</p>

@@ -1584,8 +1584,9 @@ function missionTick() {
   const s = K.missionStatus(st);
   if (!s) { ui.showMission(null); return; }
   const m = s.mission;
-  const par = m.par ? ` · 2 Sterne bis Runde ${m.par[0]}, 3 bis Runde ${m.par[1]}` : ' · ' + (m.starHint || 'Sterne für 3 bzw. 5 Städte am Ende');
-  ui.showMission(`<b>${esc2(m.title)}</b>: ${esc2(m.goal)} (${Math.min(s.have, s.need)}/${s.need})${par}`, s.have / s.need);
+  const T = I18N.t;
+  const par = m.par ? T('2 Sterne bis Runde {n}, 3 bis Runde {m}', { n: m.par[0], m: m.par[1] }) : T(m.starHint || 'Sterne für 3 bzw. 5 Städte am Ende');
+  ui.showMission(`<b>${esc2(T(m.title))}</b>: ${esc2(T(m.goal))} (${Math.min(s.have, s.need)}/${s.need}) · ${esc2(par)}`, s.have / s.need);
   // Die letzte Eroberung beendet die Partie schon in den Regeln (checkWinner):
   // Dann zählt die Mission trotzdem, Überlebensmissionen gelten als geschafft.
   const conquered = st.winner === 'player_1' && st.endReason === 'conquest' && st.missionStars == null;
@@ -2247,6 +2248,8 @@ function uiHandlers() {
 function boot() {
   window.pbBooted = true;
   I18N.startDom();
+  // Englische Datenschutzseite für englische Oberfläche.
+  if (I18N.getLang() === 'en') document.querySelectorAll('a[href="datenschutz.html"]').forEach(a => a.setAttribute('href', 'privacy.html'));
   registerOffline();
   if (!storageWorks()) document.getElementById('storage-warn')?.classList.remove('hidden');
   const canvas = document.getElementById('gameCanvas');

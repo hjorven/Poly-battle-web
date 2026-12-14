@@ -564,7 +564,7 @@ export function renderProfile(profile, lp, daily, achievements, weekly = null) {
   if (weekly) {
     const wb = profile.weekly && profile.weekly.best[weekly.key];
     const wt = TRIBES[weekly.tribe] ? TRIBES[weekly.tribe].name : weekly.tribe;
-    $('weeklyBtn').innerHTML = `Woche ${esc(weekly.key.split('-W')[1])}: ${esc(weekly.name)}<span class="sub">${esc(weekly.desc)} ${esc(wt)}, ${weekly.turnLimit} Runden${wb != null ? `, Bestwert ${num(wb)}` : ''}</span>`;
+    $('weeklyBtn').innerHTML = `Woche ${esc(weekly.key.split('-W')[1])}: ${esc(weekly.name)}<span class="sub">${esc(I18N.t(weekly.desc))} ${esc(I18N.t('{a}, {n} Runden', { a: I18N.t(wt), n: weekly.turnLimit }))}${wb != null ? esc(I18N.t(', Bestwert {n}', { n: num(wb) })) : ''}</span>`;
     $('weeklyBtn').title = 'Wochen-Herausforderung: jede Woche eine feste Karte mit Sonderregel';
   }
   const winRate = profile.games ? Math.round(100 * profile.wins / profile.games) : 0;

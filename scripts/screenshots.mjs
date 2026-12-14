@@ -30,6 +30,8 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const URL_ = `http://127.0.0.1:${server.address().port}/`;
 
 const browser = await chromium.launch({ executablePath: chromiumPath(), args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+// Das Spiel wählt die Sprache nach dem Browser: Tests laufen auf Deutsch.
+{ const open = browser.newContext.bind(browser); browser.newContext = (o = {}) => open({ locale: 'de-DE', ...o }); }
 const ctx = await browser.newContext({ viewport: { width: 1400, height: 860 }, deviceScaleFactor: 1, colorScheme: 'dark' });
 const page = await ctx.newPage();
 page.on('pageerror', e => console.error('Fehler auf der Seite:', e.message));

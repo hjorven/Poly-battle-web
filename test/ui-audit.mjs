@@ -67,6 +67,8 @@ const browser = await chromium.launch({
   executablePath: chromiumPath(),
   args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']
 });
+// Das Spiel wählt die Sprache nach dem Browser: Deutsch, außer PB_LANG=en.
+{ const open = browser.newContext.bind(browser); browser.newContext = (o = {}) => open({ locale: process.env.PB_LANG === 'en' ? 'en-US' : 'de-DE', ...o }); }
 
 const BOARD = { top: Array.from({ length: 10 }, (_, i) => ({ rank: i + 1, name: ['Maximilian_Langer', 'Ka', 'Wüstenfuchs-1999', 'ÄÖÜ ßpieler', 'WWWWWWWWWWWWWWWW'][i % 5], level: 30 - i, tribe: 'imperius', round: 30, score: 99999 - i * 777 })), me: { rank: 123, name: 'WWWWWWWWWWWWWWWW', score: 12345 }, total: 4321 };
 

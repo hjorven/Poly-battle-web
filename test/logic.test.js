@@ -14,6 +14,8 @@ import * as L from '../js/actionlog.js';
 import * as N from '../js/names.js';
 import * as I18N from '../js/i18n.js';
 import EN from '../js/lang/en.js';
+import { LESSONS } from '../js/tutorial.js';
+import { PERSONAS } from '../js/config.js';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
@@ -3151,6 +3153,49 @@ test('Sprache: Namen aus config.js und Erfolge haben eine Übersetzung', () => {
   for (const a of Object.values(P.ACHIEVEMENTS || {})) names.push(a.name, a.desc);
   const missing = names.filter(n => n && !(n in EN));
   assert.deepStrictEqual(missing, []);
+});
+
+test('Sprache: Ablehnungsgründe und Meldungen aus rules.js sind übersetzt', () => {
+  const src = readFileSync(new URL('../js/rules.js', import.meta.url), 'utf8');
+  const texts = [...src.matchAll(/(?:reason|text)(?::| =) (['`])([^'`]*[a-zäöü][^'`]*)\1/g)]
+    .map(m => m[2].replace(/\$\{[^}]*\}/g, '7'));
+  assert.ok(texts.length > 60, 'zu wenige Texte gefunden: ' + texts.length);
+  I18N.useLang('en');
+  try {
+    assert.deepStrictEqual(texts.filter(s => I18N.translate(s) == null), []);
+  } finally {
+    I18N.useLang('de');
+  }
+});
+
+test('Sprache: Tutorial, Kampagne und KI-Sprüche sind übersetzt', () => {
+  const texts = [];
+  for (const l of LESSONS) {
+    texts.push(l.title, l.blurb, ...l.learn);
+    for (const s of l.steps) {
+      if (typeof s.text === 'string') texts.push(s.text);
+      if (s.next) texts.push(s.next);
+      for (const n of s.need || []) if (typeof n.text === 'string') texts.push(n.text);
+    }
+  }
+  for (const m of K.MISSIONS) texts.push(m.title, m.story, m.goal, ...(m.starHint ? [m.starHint] : []));
+  for (const p of Object.values(PERSONAS)) for (const lines of Object.values(p.lines)) texts.push(...lines);
+  assert.ok(texts.length > 150, 'zu wenige Texte: ' + texts.length);
+  assert.deepStrictEqual(texts.filter(s => !(s in EN)), []);
+});
+
+test('Datenschutzseiten: keine Inline-Skripte (CSP), verweisen aufeinander, stehen im Cache und im Deploy', () => {
+  for (const [file, other] of [['datenschutz.html', 'privacy.html'], ['privacy.html', 'datenschutz.html']]) {
+    const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+    assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html), file + ': Inline-Skript');
+    assert.ok(html.includes(`href="${other}"`), file + ' verweist nicht auf ' + other);
+  }
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  const dist = readFileSync(new URL('../build-dist.py', import.meta.url), 'utf8');
+  for (const f of ['datenschutz.html', 'privacy.html']) {
+    assert.ok(sw.includes(`'${f}'`), 'sw.js CORE: ' + f);
+    assert.ok(dist.includes(`"${f}"`), 'build-dist.py: ' + f);
+  }
 });
 
 console.log(`\n${passed} bestanden, ${failed} fehlgeschlagen`);
