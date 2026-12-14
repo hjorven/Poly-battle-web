@@ -6,6 +6,7 @@ import * as ui from './ui.js';
 import * as net from './net.js';
 import { botStep, applyStep } from './ai.js';
 import { sfx, isMuted, setMuted } from './sound.js';
+import * as music from './music.js';
 import { saveGame, loadGame, saveInfo, clearSave, validState } from './save.js';
 import * as P from './profile.js';
 import { shareResult } from './share.js';
@@ -108,6 +109,7 @@ function refresh() {
   ui.setIdle(idle.length);
   render.setIdleMarkers(idle);
   warnThreats();
+  music.setMood(musicMood());
   greetNewFaces();
   announceEliminations();
   announceMonuments();
@@ -269,6 +271,15 @@ function announceMonuments() {
   }
 }
 
+// Stimmung der Musik: Schlussrunden im Perfektionsmodus, Bedrohung eigener Städte, sonst ruhig.
+function musicMood() {
+  const st = app.state;
+  const v = viewer();
+  if (!st || st.winner || app.reviewing) return 'calm';
+  if (st.turnLimit && st.round > st.turnLimit - 5) return 'final';
+  return v && R.threatenedCities(st, v).length ? 'war' : 'calm';
+}
+
 // Bedrohte Städte rot markieren und einmal pro Zug darauf hinweisen.
 function warnThreats() {
   const mine = myTurn() && !app.state.winner;
@@ -384,6 +395,7 @@ function checkWinnerUI() {
   if (over && app.endSound !== app.gen) {
     app.endSound = app.gen;
     const me = app.mode === 'online' ? app.myRole : 'player_1';
+    music.duck(5000);
     sfx(app.state.winner && (app.mode === 'hotseat' || app.state.winner === me) ? 'win' : 'lose');
   }
   // Online-Partien liegen nicht im lokalen Spielstand: den einer lokalen Partie behalten.
@@ -644,6 +656,7 @@ function announce(events) {
       ui.toast(!ev.to ? 'Stadt neutralisiert' : ev.from ? `Stadt erobert! (${needName(app.state, ev.to)})` : `Dorf eingenommen! (${needName(app.state, ev.to)})`, 'good');
       if (ev.from && R.isBot(app.state, ev.from) && ev.to === viewer()) quote(ev.from, 'loseCity');
       sfx('capture');
+      if (ev.from) music.duck(2200);
       if (ev.city) {
         render.celebrate(ev.city.q, ev.city.r, R.playerColor(app.state, ev.to), true);
         render.dust(ev.city.q, ev.city.r, true);
@@ -2297,6 +2310,10 @@ function uiHandlers() {
 function boot() {
   window.pbBooted = true;
   I18N.startDom();
+  // Musik erst nach der ersten Berührung oder Taste (Autoplay-Regeln der Browser).
+  const startMusic = () => { music.startMusic(); window.removeEventListener('pointerdown', startMusic); window.removeEventListener('keydown', startMusic); };
+  window.addEventListener('pointerdown', startMusic);
+  window.addEventListener('keydown', startMusic);
   // Englische Datenschutzseite für englische Oberfläche.
   if (I18N.getLang() === 'en') document.querySelectorAll('a[href="datenschutz.html"]').forEach(a => a.setAttribute('href', 'privacy.html'));
   registerOffline();

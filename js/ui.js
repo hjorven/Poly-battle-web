@@ -13,6 +13,7 @@ import {
 import { DIRS, toWorld, hexDistance } from './hex.js';
 import { openCityView, closeCityView, cityViewPick, cityViewProject, setCityViewMarks, project, setViewInset, getShake, setShake, getGraphics, setGraphics } from './render.js';
 import { getVolume, setVolume, isMuted, setMuted, sfx as playSfx } from './sound.js';
+import { getMusic, setMusic, startMusic } from './music.js';
 import * as I18N from './i18n.js';
 
 // Himmelsrichtungen der sechs Hex-Richtungen (Kamera blickt nach Norden).
@@ -251,6 +252,11 @@ function buildSettings() {
   const markVol = () => volBtns.forEach(b => b.classList.toggle('active', Math.abs(Number(b.dataset.volume) - getVolume()) < 0.01));
   volBtns.forEach(b => b.addEventListener('click', () => { setVolume(Number(b.dataset.volume)); markVol(); playSfx('coin'); }));
   markVol();
+  // Musik: Aus, Leise (Standard), Mittel, Laut.
+  const musicBtns = wrap.querySelectorAll('[data-music]');
+  const markMusic = () => musicBtns.forEach(b => b.classList.toggle('active', Math.abs(Number(b.dataset.music) - getMusic()) < 0.01));
+  musicBtns.forEach(b => b.addEventListener('click', () => { setMusic(Number(b.dataset.music)); startMusic(); markMusic(); }));
+  markMusic();
   // Gegnerzüge: Schnell kürzt Animationen und Pausen der KI (main.js maybeBot).
   const fastBtns = wrap.querySelectorAll('[data-fast]');
   const markFast = () => { let on = false; try { on = localStorage.getItem('pb_fast') === '1'; } catch (e) { on = false; } fastBtns.forEach(b => b.classList.toggle('active', (b.dataset.fast === '1') === on)); };

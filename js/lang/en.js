@@ -110,6 +110,8 @@ const EN = {
   'Erst das Tutorial': 'Tutorial first',
   'Schnelle Partie': 'Quick game',
   'Kleine Karte, ein Gegner': 'Small map, one opponent',
+  'Musik': 'Music',
+  'Effekte': 'Effects',
   'Lautstärke': 'Volume',
   'Leise': 'Quiet',
   'Mittel': 'Medium',

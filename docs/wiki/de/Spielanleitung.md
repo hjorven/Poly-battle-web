@@ -40,7 +40,7 @@ Die Karte ist die Hauptsache; alles Weitere liegt in schwebenden Kärtchen an de
 
 **Hell oder dunkel:** im Menü unter „Einstellungen“, „Darstellung“: Wie System, Hell oder Dunkel.
 
-**Einstellungen:** Der Reiter „Einstellungen“ im Menü sammelt Ton an/aus und Lautstärke, Grafik-Qualität (Hoch, Mittel, Sparsam: weniger Auflösung, keine Schatten, weniger Effekte), Kamerawackeln, schnelle Gegnerzüge (Animationen und Pausen der KI laufen etwa dreimal so schnell), Spielhinweise, Mitteilungen, Sprache, Ansicht und Darstellung.
+**Einstellungen:** Der Reiter „Einstellungen“ im Menü sammelt Ton an/aus, Lautstärke der Effekte, Musik (Aus, Leise, Mittel, Laut; im Browser erzeugt, ruhig beim Aufbauen, dunkler mit leisem Puls, wenn eigene Städte bedroht sind, schneller in den letzten fünf Runden der Perfektion), Grafik-Qualität (Hoch, Mittel, Sparsam: weniger Auflösung, keine Schatten, weniger Effekte), Kamerawackeln, schnelle Gegnerzüge (Animationen und Pausen der KI laufen etwa dreimal so schnell), Spielhinweise, Mitteilungen, Sprache, Ansicht und Darstellung.
 
 ## Städte ausbauen
 
