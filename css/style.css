@@ -1021,6 +1021,9 @@ body.adm-picking #gameCanvas { cursor: crosshair; }
 /* Obere Leiste: eigene Sterne groß links */
 .treasury { display: flex; align-items: center; gap: 7px; flex: none; padding-right: 14px; border-right: 1px solid var(--border); }
 .treasury:empty { display: none; }
+.treasury.gain .tr-hex, .treasury.gain .tr-num { animation: tr-gain 0.7s ease-out; }
+@keyframes tr-gain { 0% { transform: scale(1); } 25% { transform: scale(1.22); filter: brightness(1.3); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .treasury.gain .tr-hex, .treasury.gain .tr-num { animation: none; } }
 .tr-num { font-size: 28px; font-weight: 800; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .tr-txt { display: flex; flex-direction: column; line-height: 1.15; }
 .tr-lbl { font-size: 12px; font-weight: 700; color: var(--text); }

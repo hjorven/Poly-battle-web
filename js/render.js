@@ -224,7 +224,7 @@ export function initRender(canvas, opts = {}) {
     }
     // Ein Fehler in Nebenschritten (Minikarte, Nebel, Effekte) darf das Zeichnen
     // des Spielfelds nie stoppen – sonst bleibt nur die Oberfläche auf Weiß.
-    for (const step of [() => stepFog(now, dt), () => stepIdleMarkers(now), () => stepLighthouses(dt), () => stepMasts(dt), () => stepMinimap(now)]) {
+    for (const step of [() => stepFog(now, dt), () => stepIdleMarkers(now), () => stepLighthouses(dt), () => stepMasts(dt), () => stepBreath(now), () => stepMinimap(now)]) {
       try { step(); } catch (e) { reportOnce(e); }
     }
     controls.update();
@@ -722,6 +722,27 @@ function stepMasts(dt) {
     node.mastFold += Math.sign(want - node.mastFold) * Math.min(Math.abs(want - node.mastFold), dt * 2.5);
     const k = node.mastFold * node.mastFold * (3 - 2 * node.mastFold);
     for (const h of m) h.rotation.z = 1.45 * k;
+  }
+}
+
+// Einheiten, die noch handeln können, atmen leicht (Höhe hebt und senkt sich
+// minimal): Das Feld wirkt lebendig, und man sieht, wer noch dran ist. Aus bei
+// niedriger Grafikstufe und bei "Bewegung reduzieren".
+const CALM_MOTION = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stepBreath(now) {
+  const on = gfx !== 'low' && !CALM_MOTION;
+  for (const [id, node] of unitNodes) {
+    if (node.moving || node.dying || now < (node.busyUntil || 0)) continue;
+    const g = node.group;
+    if (on && !node.acted && g.visible) {
+      if (node.phase == null) node.phase = (String(id).split('').reduce((a, c) => a + c.charCodeAt(0), 0) % 17) * 0.37;
+      const k = Math.sin(now / 520 + node.phase);
+      g.scale.set(1 - 0.012 * k, 1 + 0.035 * k, 1 - 0.012 * k);
+      node.breathing = true;
+    } else if (node.breathing) {
+      g.scale.setScalar(1);
+      node.breathing = false;
+    }
   }
 }
 
@@ -1710,6 +1731,7 @@ function placeUnitNode(state, unit) {
     for (const m of node.group.userData.teamMats) m.color.multiplyScalar(0.55);
   }
   group.scale.set(0.01, 0.01, 0.01);
+  node.busyUntil = performance.now() + 260;
   addTween({
     dur: 200,
     update: t => group.scale.setScalar(Math.max(t, 0.01)),
@@ -2035,6 +2057,7 @@ export function syncBoard(state, viewer = null) {
             // Landen: kurz stauchen und zurückfedern, bei Landeinheiten etwas Staub.
             if (!air && !water) {
               const g = node.group;
+              node.busyUntil = performance.now() + 240;
               addTween({ dur: 220, update: t => { if (!node.dying) { const k = Math.sin(Math.PI * t) * (1 - t); g.scale.set(1 + 0.22 * k, 1 - 0.3 * k, 1 + 0.22 * k); } }, resolve: () => { if (!node.dying) g.scale.setScalar(1); } });
               burst(pos.clone(), { colors: [0xa8a29e, 0xd6d3d1], n: 5, out: 0.5, up: 0.5, size: 0.05, gravity: 1.2, dur: 420 });
             }
@@ -2186,6 +2209,7 @@ function strike(fromId, toId, dmg, color) {
         addTween({ dur: 220, update: t => { if (!d.moving && !d.dying) dp.copy(base).addScaledVector(away, Math.sin(Math.PI * t)); } });
         // Leicht stauchen beim Treffer.
         const g = d.group;
+        d.busyUntil = performance.now() + 220;
         addTween({ dur: 200, update: t => { if (!d.dying) { const k = Math.sin(Math.PI * t); g.scale.set(1 + 0.12 * k, 1 - 0.16 * k, 1 + 0.12 * k); } }, resolve: () => { if (!d.dying) g.scale.setScalar(1); } });
       }
     }
