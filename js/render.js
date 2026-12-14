@@ -1,3 +1,4 @@
+// @ts-check
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { HEX_SIZE, TERRAIN, COLORS, MAP_W, MAP_H, hasAbility } from './config.js';
@@ -1727,7 +1728,7 @@ export function syncBoard(state, viewer = null) {
             const hop = air ? 0.04 : water ? 0.03 : (n > 1 ? 0.12 : 0.45 * (1 - t * 0.3));
             pos.y += Math.sin(Math.PI * k) * hop;
           },
-          resolve: () => { node.moving = false; resolve(); }
+          resolve: () => { node.moving = false; resolve(undefined); }
         });
       }));
     }

@@ -1,3 +1,4 @@
+// @ts-check
 // Einheitenmodelle (aus render.js ausgelagert, unverändert).
 
 import * as THREE from 'three';

@@ -3,7 +3,7 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['vendor/**', 'dist/**', 'node_modules/**'] },
+  { ignores: ['vendor/**', 'dist/**', 'node_modules/**', 'coverage/**'] },
   js.configs.recommended,
   {
     files: ['**/*.js', '**/*.mjs'],

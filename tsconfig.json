@@ -13,15 +13,7 @@
     ],
     "strict": false,
     "skipLibCheck": true,
-    "types": [],
-    "paths": {
-      "three": [
-        "./vendor/three/three.module.min.js"
-      ],
-      "three/addons/*": [
-        "./vendor/three/addons/*"
-      ]
-    }
+    "types": []
   },
   "include": [
     "js/**/*.js",
