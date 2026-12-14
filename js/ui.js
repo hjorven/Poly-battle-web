@@ -412,12 +412,48 @@ export function updateStrip(state, ctx) {
     const have = num(state.stars[me]);
     tr.innerHTML = `<span class="tr-hex" aria-hidden="true"></span><span class="tr-num">${have}</span><span class="tr-txt"><span class="tr-lbl">${have === 1 ? 'Stern' : 'Sterne'}</span><span class="tr-inc">+${num(inc)} nächste Runde</span></span>`;
     tr.title = `${state.stars[me]} Sterne, nächste Runde kommen ${inc} dazu`;
-  } else tr.innerHTML = '';
+    countStars(tr, me, have);
+  } else { tr.innerHTML = ''; shownStars = null; }
   $('round-label').textContent = 'Runde ' + state.round + (state.turnLimit ? ' / ' + state.turnLimit : '');
   // Testpartie (Admin-Panel) für alle sichtbar markieren, auch online.
   let flag = $('test-flag');
   if (!flag) { flag = document.createElement('span'); flag.id = 'test-flag'; flag.className = 'test-flag'; flag.textContent = 'Testpartie'; flag.title = 'In dieser Partie wurde das Admin-Panel benutzt: zählt nicht für die Bestenliste, der Server prüft die Züge nicht.'; $('round-label').after(flag); }
   flag.classList.toggle('hidden', !state.admin);
+}
+
+// Sterne-Einnahmen zählen sichtbar hoch (wie ein Kassenzähler), statt nur zu
+// springen. Nur bei Zuwachs für denselben Spieler; ohne Bewegungswunsch sofort.
+let shownStars = null;
+let countRaf = 0;
+let counting = null;
+function countStars(tr, who, have) {
+  const prev = shownStars;
+  shownStars = { who, have };
+  cancelAnimationFrame(countRaf);
+  const el = tr.querySelector('.tr-num');
+  if (!el) return;
+  // Neu gezeichnet, während noch gezählt wird (gleicher Stand): weiterzählen.
+  if (counting && prev && prev.who === who && prev.have === have) return run(el);
+  counting = null;
+  if (!prev || prev.who !== who || have <= prev.have) return;
+  const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || typeof requestAnimationFrame !== 'function') return;
+  const diff = have - prev.have;
+  counting = { from: prev.have, diff, t0: performance.now(), ms: Math.min(900, 300 + diff * 40) };
+  tr.classList.remove('gain');
+  void tr.offsetWidth;
+  tr.classList.add('gain');
+  run(el);
+}
+function run(el) {
+  const c = counting;
+  const step = now => {
+    const k = Math.min(1, (now - c.t0) / c.ms);
+    el.textContent = String(Math.round(c.from + c.diff * (1 - (1 - k) * (1 - k))));
+    if (k < 1) countRaf = requestAnimationFrame(step);
+    else counting = null;
+  };
+  step(performance.now());
 }
 
 // Kleine Symbole als SVG (keine Schriftzeichen/Emojis).
