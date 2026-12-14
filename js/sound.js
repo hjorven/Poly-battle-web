@@ -6,6 +6,7 @@ const KEY = 'pb_mute';
 const VOL_KEY = 'pb_volume';
 let ctx = null;
 let master = null;
+let comp = null;
 let muted = false;
 // Lautstärke der Effekte: 0.35 leise, 0.7 mittel (Standard), 1 laut.
 let volume = 0.7;
@@ -23,7 +24,7 @@ function audio() {
     ctx = new AC();
     // Alles über eine Hauptlautstärke und einen Kompressor: mehrere Effekte
     // gleichzeitig übersteuern dann nicht.
-    const comp = ctx.createDynamicsCompressor();
+    comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14;
     comp.ratio.value = 6;
     master = ctx.createGain();
@@ -132,6 +133,16 @@ export function sfx(name, opts = {}) {
     play(a);
   } catch (e) { /* Audio ist Beiwerk – Fehler nie ans Spiel weitergeben */ }
   pitch = 1;
+}
+
+/**
+ * Für die Musik (music.js): Audio-Kontext und Eingang hinter der
+ * Effekt-Lautstärke, oder null (stumm, kein WebAudio).
+ * @returns {{ ctx: AudioContext, out: AudioNode } | null}
+ */
+export function audioBus() {
+  const a = audio();
+  return a && comp ? { ctx: a, out: comp } : null;
 }
 
 export function getVolume() {

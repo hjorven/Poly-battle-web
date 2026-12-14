@@ -288,7 +288,7 @@ async function runDevice(dev) {
     if (t === 'board') { await page.click('[data-board="weekly"]').catch(() => {}); await record(page, dev, 'Menü: Bestenliste Woche'); }
     if (t === 'settings') {
       // Jeden Knopf drücken, der nichts neu lädt (Sprache) und nichts erfragt (Mitteilung).
-      const prefs = await page.$$eval('#mpane-settings [data-mute], #mpane-settings [data-volume], #mpane-settings [data-gfx], #mpane-settings [data-shake], #mpane-settings [data-fast], #mpane-settings [data-tips], #mpane-settings [data-theme-pick]', l => l.map(e => { const a = [...e.attributes].find(x => x.name.startsWith('data-')); return `[${a.name}="${a.value}"]`; }));
+      const prefs = await page.$$eval('#mpane-settings [data-mute], #mpane-settings [data-volume], #mpane-settings [data-music], #mpane-settings [data-gfx], #mpane-settings [data-shake], #mpane-settings [data-fast], #mpane-settings [data-tips], #mpane-settings [data-theme-pick]', l => l.map(e => { const a = [...e.attributes].find(x => x.name.startsWith('data-')); return `[${a.name}="${a.value}"]`; }));
       for (const c of prefs) await page.click(c, { timeout: 8000 }).catch(e => results.push({ device: dev.label, state: 'Menü: Einstellung ' + c, issues: [{ kind: 'nicht klickbar', el: c, info: e.message.split('\n')[0] }], count: 1 }));
       await page.click('[data-theme-pick="light"]').catch(() => {});
       await page.click('[data-gfx="high"]').catch(() => {});
