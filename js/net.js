@@ -242,6 +242,14 @@ export const submitScore = (kind, period, score, tribe, round, actions) =>
 // Eintrag); Anschauen legt keine neue an.
 export const leaderboard = (kind, period) => rpc('pb_leaderboard', { p_kind: kind, p_period: period, p_token: existingToken() });
 
+// Admin-Schlüssel prüfen: Den Prüfwert kennt nur der Server.
+// true/false; null, wenn der Server nicht erreichbar ist.
+export async function verifyAdminKey(key) {
+  const res = await rpc('pb_admin_verify', { p_key: key });
+  if (res.error) return null;
+  return res.data === true;
+}
+
 // Profil-Code: die geheime Kennung dieses Browsers (zum Übertragen auf ein anderes Gerät).
 export function profileCode() {
   return getToken();

@@ -4,7 +4,7 @@
 create or replace function pg_temp.fails(q text) returns text language plpgsql as $$
 begin execute q; return 'KEIN FEHLER'; exception when others then return sqlerrm; end $$;
 -- Testschlüssel statt des echten Admin-Passworts
-create or replace function public.pb_admin_check() returns text language sql immutable set search_path = '' as $$ select encode(sha256(convert_to(repeat('a', 64), 'UTF8')), 'hex') $$;
+insert into pb_private.config (key, value) values ('admin_check', encode(sha256(convert_to(repeat('a', 64), 'UTF8')), 'hex')) on conflict (key) do update set value = excluded.value;
 grant execute on function pg_temp.fails(text) to anon;
 
 set role anon;
@@ -24,6 +24,11 @@ select 'Testpartie falscher Schlüssel: ' || pg_temp.fails($$select public.save_
 select 'unplausibel: ' || pg_temp.fails($$select public.save_match('$$ || :'mid' || $$', 'BBBBBBBBBBBBBBBBBBBB', jsonb_set(jsonb_set('$$ || :'st' || $$'::jsonb, '{rev}', '2'), '{stars,player_2}', '99999'))$$);
 select 'unplausibel mit Schlüssel: ' || public.save_match(:'mid', 'BBBBBBBBBBBBBBBBBBBB', jsonb_set(jsonb_set(jsonb_set(:'st'::jsonb, '{rev}', '2'), '{stars,player_2}', '99999'), '{admin}', 'true'), repeat('a', 64))::text;
 select 'Admin-Anlegen ohne Schlüssel: ' || pg_temp.fails($$select public.create_match(jsonb_set('$$ || :'st' || $$'::jsonb, '{admin}', 'true'), 'AAAAAAAAAAAAAAAAAAAA')$$);
+select 'Admin prüfen richtig: ' || public.pb_admin_verify(repeat('a', 64));
+select 'Admin prüfen falsch: ' || public.pb_admin_verify(repeat('b', 64));
+select 'Admin prüfen leer: ' || public.pb_admin_verify(null);
+select 'Prüfwert lesen: ' || pg_temp.fails('select * from pb_private.config');
+select 'Prüfwert-Funktion: ' || pg_temp.fails('select public.pb_admin_check()');
 reset role;
 select 'Klingeln: ' || count(*) filter (where private) || ' letzte=' || max(topic) || ', öffentlich für alte Clients: ' || count(*) filter (where not private) from realtime.sent;
 -- Zweite Partie für Zugzeit und Aufgeben

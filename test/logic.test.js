@@ -2082,17 +2082,15 @@ const freeHex = (st, wantWet) => {
   return hit;
 };
 
-test('Admin: Passwort, Schlüssel und Prüfwert', async () => {
-  assert.strictEqual(A.ADMIN_CHECK.length, 64);
-  assert.strictEqual(await A.checkCode('falsch'), null);
-  // Eigener Prüfwert: richtiges Passwort liefert den Schlüssel, der Prüfwert selbst schaltet nicht frei.
+test('Admin: Schlüssel aus dem Passwort, kein Prüfwert im Code', async () => {
+  assert.strictEqual(A.ADMIN_CHECK, undefined, 'Prüfwert gehört nur auf den Server');
   const key = await A.keyFor('Mein Passwort 1');
-  const check = await A.sha256Hex(key);
-  assert.strictEqual(await A.checkCode('Mein Passwort 1', check), key);
-  assert.strictEqual(await A.checkCode('mein passwort 1', check), null);
-  assert.strictEqual(await A.checkKey(key, check), true);
-  assert.strictEqual(await A.checkKey(check, check), false, 'abgeschriebener Prüfwert reicht nicht');
-  assert.strictEqual(await A.checkKey('kaputt', check), false);
+  assert.ok(A.isKeyShape(key));
+  assert.strictEqual(key, await A.keyFor('  Mein Passwort 1 '), 'Leerzeichen am Rand zählen nicht');
+  assert.notStrictEqual(key, await A.keyFor('mein passwort 1'));
+  assert.strictEqual(key, await A.sha256Hex('pb-admin:Mein Passwort 1'));
+  assert.strictEqual(A.isKeyShape('kaputt'), false);
+  assert.strictEqual(A.isKeyShape(null), false);
 });
 
 test('Admin: Sterne, Technik mit Voraussetzungen, Markierung', () => {
