@@ -33,6 +33,19 @@ let lastActive = 0;
 let forceFrame = true;
 let idleTick = 0;
 let effects = [];
+// Spielgefühl: Kamerawackeln (0 = aus), Tempo der Animationen (KI-Züge schneller),
+// kurzes Einfrieren beim Treffer (Hitstop).
+const SHAKE_KEY = 'pb_shake';
+let shakeOn = true;
+try {
+  const v = localStorage.getItem(SHAKE_KEY);
+  const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  shakeOn = v === null ? !calm : v === '1';
+} catch (e) { shakeOn = true; }
+let trauma = 0;
+let timeScale = 1;
+let freezeUntil = 0;
+let lastTweenStep = 0;
 let onPick = null;
 let pointerDownAt = null;
 let initialized = false;
@@ -41,7 +54,28 @@ let initialized = false;
 // Auflösung: auf Handys höchstens 1,5 (spart Akku, kaum sichtbar), sonst 2.
 function maxPixelRatio() {
   const phone = document.documentElement.classList.contains('phone');
-  return Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2);
+  const cap = gfx === 'low' ? 1 : gfx === 'medium' ? (phone ? 1.25 : 1.5) : (phone ? 1.5 : 2);
+  return Math.min(window.devicePixelRatio || 1, cap);
+}
+
+// Grafikstufe (Menü „Einstellungen“): high, medium, low. Gemerkt im Browser.
+const GFX_KEY = 'pb_gfx';
+let gfx = 'high';
+try { const v = localStorage.getItem(GFX_KEY); if (v === 'low' || v === 'medium' || v === 'high') gfx = v; } catch (e) { gfx = 'high'; }
+let sunLight = null;
+
+export function getGraphics() {
+  return gfx;
+}
+
+/** @param {string} level */
+export function setGraphics(level) {
+  if (level !== 'low' && level !== 'medium' && level !== 'high') return;
+  gfx = level;
+  try { localStorage.setItem(GFX_KEY, level); } catch (e) { /* egal */ }
+  if (sunLight) sunLight.castShadow = gfx !== 'low';
+  shadowDirty = true;
+  resize();
 }
 
 
@@ -97,7 +131,8 @@ export function initRender(canvas, opts = {}) {
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff3dd, 1.2);
   sun.position.set(28, 40, 16);
-  sun.castShadow = true;
+  sun.castShadow = gfx !== 'low';
+  sunLight = sun;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.camera.left = -44;
   sun.shadow.camera.right = 44;
@@ -196,7 +231,7 @@ export function initRender(canvas, opts = {}) {
     clampTarget();
     // Kamera-Matrizen auch in Bildern ohne Zeichnen aktuell halten (project, pick).
     camera.updateMatrixWorld();
-    if (tweens.length || effects.length || shadowDirty) lastActive = now;
+    if (tweens.length || effects.length || shadowDirty || trauma > 0) lastActive = now;
     const idle = now - lastActive > 1500;
     const skip = covered() ? !forceFrame : idle && !forceFrame && (++idleTick & 1);
     // Solange das Bau-Fenster seine eigene 3D-Ansicht zeigt, ruht das Hauptbild.
@@ -207,7 +242,9 @@ export function initRender(canvas, opts = {}) {
       frameNo++;
       renderer.shadowMap.needsUpdate = shadowDirty || tweens.length > 0 || frameNo % 4 === 0;
       shadowDirty = false;
+      const shook = applyShake(now, dt);
       renderer.render(scene, camera);
+      if (shook) { camera.position.sub(shakeOffset); camera.updateMatrixWorld(); }
     }
   }
   requestAnimationFrame(loop);
@@ -1561,14 +1598,119 @@ export function setMovePath(unitId, path) {
 }
 function easeOutBack(t) { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
 
+// Kamerawackeln nach dem Trauma-Modell: Stärke = Trauma², klingt schnell ab,
+// Verlauf aus überlagerten Sinuswellen (ruhiger als reiner Zufall). Wirkt nur
+// beim Zeichnen, die Kamerasteuerung merkt davon nichts.
+const shakeOffset = new THREE.Vector3();
+function applyShake(now, dt) {
+  if (trauma <= 0) return false;
+  trauma = Math.max(0, trauma - dt * 1.7);
+  const k = trauma * trauma * 0.16;
+  const t = now / 1000;
+  shakeOffset.set(
+    k * (Math.sin(t * 47) + 0.5 * Math.sin(t * 83 + 1.3)),
+    k * 0.6 * (Math.sin(t * 59 + 2.1) + 0.5 * Math.sin(t * 97)),
+    k * (Math.sin(t * 53 + 0.7) + 0.5 * Math.sin(t * 89 + 2.9))
+  );
+  camera.position.add(shakeOffset);
+  camera.updateMatrixWorld();
+  return true;
+}
+
+/** Kamera kurz wackeln lassen (0 bis 1, addiert sich, höchstens 1). */
+export function shake(amount) {
+  if (!shakeOn || !initialized) return;
+  trauma = Math.min(1, trauma + amount);
+  lastActive = performance.now();
+}
+
+export function setShake(on) {
+  shakeOn = !!on;
+  if (!shakeOn) trauma = 0;
+  try { localStorage.setItem(SHAKE_KEY, shakeOn ? '1' : '0'); } catch (e) { /* egal */ }
+}
+
+export function getShake() {
+  return shakeOn;
+}
+
+/** Tempo der Animationen: 1 normal, kleiner = schneller (für KI-Züge). */
+export function setTimeScale(k) {
+  timeScale = Math.max(0.2, Math.min(1, k));
+}
+
+export function getTimeScale() {
+  return timeScale;
+}
+
+const scaled = ms => ms * timeScale;
+
+// Hitstop: alle laufenden Animationen kurz anhalten.
+function freeze(ms) {
+  freezeUntil = Math.max(freezeUntil, performance.now() + ms * timeScale);
+}
+
+// Kleine Splitter, Staub oder Rauch: Würfelchen fliegen auseinander, fallen
+// und schrumpfen. Materialien werden je Farbe geteilt.
+const burstMats = new Map();
+function burstMat(color) {
+  if (!burstMats.has(color)) burstMats.set(color, new THREE.MeshLambertMaterial({ color, flatShading: true }));
+  return burstMats.get(color);
+}
+function burst(pos, { colors = [0xd6d3d1], n = 10, out = 1, up = 1.4, size = 0.06, dur = 650, gravity = 3, rise = 0 } = {}) {
+  if (!initialized) return;
+  const group = new THREE.Group();
+  group.position.copy(pos);
+  const parts = [];
+  if (gfx === 'low') n = Math.ceil(n / 2);
+  const g = geo('burst', () => new THREE.BoxGeometry(1, 1, 1));
+  for (let i = 0; i < n; i++) {
+    const m = new THREE.Mesh(g, burstMat(colors[i % colors.length]));
+    const a = Math.random() * Math.PI * 2, o = out * (0.4 + Math.random() * 0.6);
+    m.userData.v = new THREE.Vector3(Math.cos(a) * o, up * (0.5 + Math.random() * 0.5) + rise, Math.sin(a) * o);
+    m.userData.s = size * (0.6 + Math.random() * 0.8);
+    m.userData.spin = (Math.random() - 0.5) * 14;
+    m.scale.setScalar(m.userData.s);
+    group.add(m);
+    parts.push(m);
+  }
+  scene.add(group);
+  effects.push({
+    start: performance.now(), dur: scaled(dur),
+    update: t => {
+      for (const m of parts) {
+        const v = m.userData.v;
+        m.position.set(v.x * t, Math.max(-0.05, v.y * t - gravity * t * t), v.z * t);
+        m.rotation.x = m.rotation.z = t * m.userData.spin;
+        m.scale.setScalar(Math.max(0.001, m.userData.s * (1 - t * t)));
+      }
+      if (t >= 1) scene.remove(group);
+    }
+  });
+}
+
+/** Staubwolke über einem Feld (Eroberung, Einsturz). */
+export function dust(q, r, big = false) {
+  if (!initialized) return;
+  burst(worldOf(q, r).add(new THREE.Vector3(0, 0.15, 0)), { colors: [0xa8a29e, 0xd6d3d1, 0x78716c], n: big ? 22 : 10, out: big ? 1.3 : 0.7, up: 0.5, rise: 0.4, size: big ? 0.13 : 0.08, gravity: 0.2, dur: big ? 1100 : 700 });
+}
+
 function addTween(tw) {
+  tw.dur = scaled(tw.dur);
   tw.start = performance.now();
   tw.t = 0;
   tweens.push(tw);
 }
 
 function stepTweens(now) {
+  const frameMs = lastTweenStep ? now - lastTweenStep : 0;
+  lastTweenStep = now;
   if (!tweens.length) return;
+  // Während des Hitstops laufen die Animationen nicht weiter.
+  if (now < freezeUntil) {
+    for (const tw of tweens) tw.start += frameMs;
+    return;
+  }
   const keep = [];
   for (const tw of tweens) {
     // Der Bildzeitstempel kann knapp vor dem Start liegen: nie negativ.
@@ -1728,7 +1870,16 @@ export function syncBoard(state, viewer = null) {
             const hop = air ? 0.04 : water ? 0.03 : (n > 1 ? 0.12 : 0.45 * (1 - t * 0.3));
             pos.y += Math.sin(Math.PI * k) * hop;
           },
-          resolve: () => { node.moving = false; resolve(undefined); }
+          resolve: () => {
+            node.moving = false;
+            // Landen: kurz stauchen und zurückfedern, bei Landeinheiten etwas Staub.
+            if (!air && !water) {
+              const g = node.group;
+              addTween({ dur: 220, update: t => { if (!node.dying) { const k = Math.sin(Math.PI * t) * (1 - t); g.scale.set(1 + 0.22 * k, 1 - 0.3 * k, 1 + 0.22 * k); } }, resolve: () => { if (!node.dying) g.scale.setScalar(1); } });
+              burst(pos.clone(), { colors: [0xa8a29e, 0xd6d3d1], n: 5, out: 0.5, up: 0.5, size: 0.05, gravity: 1.2, dur: 420 });
+            }
+            resolve(undefined);
+          }
         });
       }));
     }
@@ -1864,13 +2015,18 @@ function projectileMesh(type) {
 function strike(fromId, toId, dmg, color) {
   const a = unitNodes.get(fromId), d = unitNodes.get(toId);
   const impact = () => {
+    freeze(70);
     if (d) {
+      burst(d.group.position.clone().add(new THREE.Vector3(0, 0.35, 0)), { colors: [0xf5f5f4, d.baseColor, 0x9ca3af], n: 9, out: 0.9, up: 1.2, size: 0.05, dur: 520 });
       d.flashUntil = performance.now() + 280;
       // Rückstoß vom Angreifer weg und zurück.
       if (a && !d.moving) {
         const dp = d.group.position, base = dp.clone();
         const away = new THREE.Vector3(dp.x - a.group.position.x, 0, dp.z - a.group.position.z).normalize().multiplyScalar(0.14);
         addTween({ dur: 220, update: t => { if (!d.moving && !d.dying) dp.copy(base).addScaledVector(away, Math.sin(Math.PI * t)); } });
+        // Leicht stauchen beim Treffer.
+        const g = d.group;
+        addTween({ dur: 200, update: t => { if (!d.dying) { const k = Math.sin(Math.PI * t); g.scale.set(1 + 0.12 * k, 1 - 0.16 * k, 1 + 0.12 * k); } }, resolve: () => { if (!d.dying) g.scale.setScalar(1); } });
       }
     }
     floatText(nodePos(toId), '-' + dmg, color);
@@ -1884,6 +2040,10 @@ function strike(fromId, toId, dmg, color) {
     const from = ap.clone().add(new THREE.Vector3(0, hasAbility(a.type, 'air') ? 0.75 : 0.4, 0));
     const to = dp.clone().add(new THREE.Vector3(0, 0.3, 0));
     const peak = a.type === 'fireballoon' ? 0 : 0.5 + dist * 0.18;
+    // Ausholen: kurz zurücklehnen, dann abschießen.
+    const abase = ap.clone();
+    const back = new THREE.Vector3(ap.x - dp.x, 0, ap.z - dp.z).normalize().multiplyScalar(0.08);
+    addTween({ dur: 160, update: t => { if (!a.moving) ap.copy(abase).addScaledVector(back, Math.sin(Math.PI * t)); } });
     scene.add(pj);
     const dur = 300 + dist * 40;
     addTween({
@@ -1898,14 +2058,22 @@ function strike(fromId, toId, dmg, color) {
       },
       resolve: () => { scene.remove(pj); impact(); }
     });
-    return dur;
+    return scaled(dur);
   }
-  // Nahkampf: kurzer Ausfallschritt zum Ziel und zurück.
+  // Nahkampf: ausholen (kurz zurück), dann Ausfallschritt zum Ziel und zurück.
   const base = ap.clone();
   const dir = new THREE.Vector3(dp.x - ap.x, 0, dp.z - ap.z).normalize().multiplyScalar(0.28);
-  addTween({ dur: 260, update: t => { if (!a.moving) ap.copy(base).addScaledVector(dir, Math.sin(Math.PI * t)); } });
-  setTimeout(impact, 130);
-  return 140;
+  addTween({
+    dur: 380,
+    update: t => {
+      if (a.moving) return;
+      // 0–0,3: zurücklehnen; 0,3–1: vorschnellen und zurück.
+      const k = t < 0.3 ? -0.3 * Math.sin(Math.PI * t / 0.6) : Math.sin(Math.PI * (t - 0.3) / 0.7);
+      ap.copy(base).addScaledVector(dir, k);
+    }
+  });
+  setTimeout(impact, scaled(240));
+  return scaled(250);
 }
 
 export function playCombat(events) {
@@ -1917,7 +2085,18 @@ export function playCombat(events) {
   const a = hit ? unitNodes.get(hit.from) : null;
   if (a && d) turnNode(d, a.group.position.x - d.group.position.x, a.group.position.z - d.group.position.z);
   const t1 = hit ? strike(hit.from, hit.to, hit.dmg, '#ff8080') : 0;
-  let total = t1 + 420;
+  let total = t1 + scaled(420);
+  // Ein Kill wackelt die Kamera leicht, die Eroberung (main.js) stärker.
+  const kills = events.filter(ev => ev.kind === 'kill');
+  for (const ev of kills) {
+    // Fällt der Verteidiger, sofort beim Einschlag; fällt der Angreifer, erst nach dem Gegenschlag.
+    const victim = ev.unit && unitNodes.get(ev.unit.id);
+    const when = hit && ev.unit && ev.unit.id === hit.to ? t1 : t1 + scaled(330 + 250);
+    setTimeout(() => {
+      shake(0.38);
+      if (victim) burst(victim.group.position.clone().add(new THREE.Vector3(0, 0.1, 0)), { colors: [0xa8a29e, 0xd6d3d1, victim.baseColor], n: 14, out: 0.8, up: 0.6, rise: 0.3, size: 0.08, gravity: 0.6, dur: 900 });
+    }, when);
+  }
   // Brandsatz: Flammen springen auf die Nachbarn des Ziels über.
   const splash = events.filter(ev => ev.kind === 'splash');
   if (splash.length) {
@@ -1927,13 +2106,13 @@ export function playCombat(events) {
         if (n) n.flashUntil = performance.now() + 280;
         floatText(nodePos(ev.to), '-' + ev.dmg, '#ff8a1f');
       }
-    }, t1 + 140);
-    total = Math.max(total, t1 + 560);
+    }, t1 + scaled(140));
+    total = Math.max(total, t1 + scaled(560));
   }
   if (back) {
-    const delay = t1 + 260;
+    const delay = t1 + scaled(330);
     setTimeout(() => strike(back.from, back.to, back.dmg, '#ffd24d'), delay);
-    total = delay + 520;
+    total = delay + scaled(600);
   }
   return new Promise(resolve => setTimeout(resolve, total));
 }

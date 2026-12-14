@@ -38,7 +38,9 @@ Die Karte ist die Hauptsache; alles Weitere liegt in schwebenden Kärtchen an de
 
 **Übersicht:** Reiter für Städte (Stufe, Einkommen und was gerade zu tun ist: Belohnung wählen, ausbilden, bedroht), Armee, Diplomatie und Monumente mit Fortschritt („12 von 20 Technologien“). Ein Tipp auf eine Stadt oder Einheit springt dorthin.
 
-**Hell oder dunkel:** im Menü unter „Spielen“, Spieleinstellungen, „Darstellung“: Wie System, Hell oder Dunkel.
+**Hell oder dunkel:** im Menü unter „Einstellungen“, „Darstellung“: Wie System, Hell oder Dunkel.
+
+**Einstellungen:** Der Reiter „Einstellungen“ im Menü sammelt Ton an/aus und Lautstärke, Grafik-Qualität (Hoch, Mittel, Sparsam: weniger Auflösung, keine Schatten, weniger Effekte), Kamerawackeln, schnelle Gegnerzüge (Animationen und Pausen der KI laufen etwa dreimal so schnell), Spielhinweise, Mitteilungen, Sprache, Ansicht und Darstellung.
 
 ## Städte ausbauen
 

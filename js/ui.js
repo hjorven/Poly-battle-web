@@ -11,7 +11,8 @@ import {
   hpCap, unitCost, tribeOf, cityAt, unitAt, cityPorts, improvementIncome, tradeOption, hireOption, incomeFor, tileYield, improvePreview, monumentProgress, threatenedCities, loadOptions, unloadOptions, upgradeOption, improvementCost, defenseOf, players as playersOf, alive, atPeace, hasMet, canOfferPeace, pendingOffer
 } from './rules.js';
 import { DIRS, toWorld, hexDistance } from './hex.js';
-import { openCityView, closeCityView, cityViewPick, cityViewProject, setCityViewMarks, project, setViewInset } from './render.js';
+import { openCityView, closeCityView, cityViewPick, cityViewProject, setCityViewMarks, project, setViewInset, getShake, setShake, getGraphics, setGraphics } from './render.js';
+import { getVolume, setVolume, isMuted, setMuted, sfx as playSfx } from './sound.js';
 import * as I18N from './i18n.js';
 
 // Himmelsrichtungen der sechs Hex-Richtungen (Kamera blickt nach Norden).
@@ -185,7 +186,7 @@ export function markTips() {
 }
 
 function buildSettings() {
-  const wrap = $('settings-box');
+  const wrap = $('menu-overlay');
   if (!wrap) return;
   // Mitteilung bei Online-Zug: „An“ fragt den Browser um Erlaubnis.
   const notifyBtns = wrap.querySelectorAll('[data-notify]');
@@ -233,6 +234,33 @@ function buildSettings() {
     markView();
   }));
   markView();
+  // Ton an/aus (gleich wie der Lautsprecher-Knopf oben).
+  wrap.querySelectorAll('[data-mute]').forEach(b => b.addEventListener('click', () => {
+    setMuted(b.dataset.mute === '1');
+    setSoundIcon(isMuted());
+    if (!isMuted()) playSfx('select');
+  }));
+  setSoundIcon(isMuted());
+  // Grafik: Hoch, Mittel (weniger Auflösung), Sparsam (ohne Schatten, weniger Effekte).
+  const gfxBtns = wrap.querySelectorAll('[data-gfx]');
+  const markGfx = () => gfxBtns.forEach(b => b.classList.toggle('active', b.dataset.gfx === getGraphics()));
+  gfxBtns.forEach(b => b.addEventListener('click', () => { setGraphics(b.dataset.gfx); markGfx(); }));
+  markGfx();
+  // Lautstärke der Effekte (sound.js), mit Hörprobe.
+  const volBtns = wrap.querySelectorAll('[data-volume]');
+  const markVol = () => volBtns.forEach(b => b.classList.toggle('active', Math.abs(Number(b.dataset.volume) - getVolume()) < 0.01));
+  volBtns.forEach(b => b.addEventListener('click', () => { setVolume(Number(b.dataset.volume)); markVol(); playSfx('coin'); }));
+  markVol();
+  // Gegnerzüge: Schnell kürzt Animationen und Pausen der KI (main.js maybeBot).
+  const fastBtns = wrap.querySelectorAll('[data-fast]');
+  const markFast = () => { let on = false; try { on = localStorage.getItem('pb_fast') === '1'; } catch (e) { on = false; } fastBtns.forEach(b => b.classList.toggle('active', (b.dataset.fast === '1') === on)); };
+  fastBtns.forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('pb_fast', b.dataset.fast); } catch (e) { /* ignore */ } markFast(); }));
+  markFast();
+  // Kamerawackeln bei Kills und Eroberungen (Standard aus bei „Bewegung reduzieren“).
+  const shakeBtns = wrap.querySelectorAll('[data-shake]');
+  const markShake = () => shakeBtns.forEach(b => b.classList.toggle('active', (b.dataset.shake === '1') === getShake()));
+  shakeBtns.forEach(b => b.addEventListener('click', () => { setShake(b.dataset.shake === '1'); markShake(); }));
+  markShake();
   // Spielhinweise in normalen Partien (main.js tipTick).
   wrap.querySelectorAll('[data-tips]').forEach(b => b.addEventListener('click', () => {
     try { localStorage.setItem('pb_tips', b.dataset.tips); } catch (e) { /* ignore */ }
@@ -386,6 +414,7 @@ export function setSoundIcon(muted) {
   btn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">${SPEAKER}${muted ? CROSS : WAVES}</svg>`;
   btn.title = muted ? 'Ton ist aus – einschalten' : 'Ton ist an – ausschalten';
   btn.setAttribute('aria-label', btn.title);
+  document.querySelectorAll('[data-mute]').forEach(b => b.classList.toggle('active', (b.dataset.mute === '1') === muted));
 }
 
 // --- Tutorial -------------------------------------------------------------------

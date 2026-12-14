@@ -948,6 +948,11 @@ body.adm-picking #gameCanvas { cursor: crosshair; }
 .settings-box .seg { flex-wrap: nowrap; }
 .settings-box .chip-btn { min-height: 36px; padding: 5px 11px; }
 .settings-box .setting-row { padding: 3px 0; }
+.prefs-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; align-items: start; }
+.prefs-grid > div > .menu-h:first-child { margin-top: 0; }
+#menu-overlay .prefs-box { grid-template-columns: 1fr; }
+#menu-overlay .prefs-box .setting-row { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+@media (max-width: 620px) { .prefs-grid { grid-template-columns: 1fr; } .prefs-grid > div + div > .menu-h:first-child { margin-top: 16px; } }
 
 .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
 .help-pane ul { list-style: none; font-size: 13px; line-height: 1.55; color: var(--muted); columns: 2 340px; column-gap: 28px; }

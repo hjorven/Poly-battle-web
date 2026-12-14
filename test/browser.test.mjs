@@ -207,13 +207,13 @@ await test('Handy: Minikarte auf Wunsch, Ansicht im Menü umstellbar', async () 
   assert.ok(await page.isVisible('#minimap'), 'Minikarte eingeschaltet');
   await page.click('#menuBtn');
   assert.ok(!(await page.$eval('#topbar', e => e.classList.contains('more-open'))), 'Mehr klappt nach Menü zu');
-  await page.click('[data-mtab="play"]').catch(() => {});
+  await page.click('[data-mtab="settings"]').catch(() => {});
   await page.click('[data-view-pick="large"]');
   assert.ok(!(await page.evaluate(() => document.documentElement.classList.contains('phone'))), 'Groß gewählt');
   await page.reload();
   await page.waitForTimeout(300);
   assert.ok(!(await page.evaluate(() => document.documentElement.classList.contains('phone'))), 'Wahl bleibt nach Neuladen');
-  await page.click('[data-mtab="play"]').catch(() => {});
+  await page.click('[data-mtab="settings"]').catch(() => {});
   await page.click('[data-view-pick="auto"]');
   assert.ok(await page.evaluate(() => document.documentElement.classList.contains('phone')), 'Automatisch erkennt das Handy');
   noErrors(page);
@@ -605,7 +605,7 @@ await test('Nach drei Siegen in Folge: schwerere Stufe angeboten und gestartet',
 await test('Online am Zug: Mitteilung und blinkender Titel im Hintergrund', async () => {
   const page = await open('pc');
   await page.context().grantPermissions(['notifications']);
-  await page.click('[data-mtab="play"]');
+  await page.click('[data-mtab="settings"]');
   await page.click('[data-notify="1"]');
   // Der Klick-Handler ist async (fragt ggf. um Erlaubnis), also auf das Ergebnis warten.
   await page.waitForFunction(() => document.querySelector('[data-notify="1"]').classList.contains('active'), null, { timeout: 4000 }).catch(() => {});
@@ -659,7 +659,7 @@ await test('Darstellung: Dunkel wirkt sofort und bleibt nach Neuladen', async ()
   const page = await open('pc');
   const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const light = await bg();
-  await page.click('[data-mtab="play"]');
+  await page.click('[data-mtab="settings"]');
   await page.click('[data-theme-pick="dark"]');
   const dark = await bg();
   assert.notStrictEqual(dark, light);

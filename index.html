@@ -101,6 +101,7 @@
         <button class="menu-tab" role="tab" data-mtab="campaign" id="mtab-campaign" aria-controls="mpane-campaign">Kampagne</button>
         <button class="menu-tab" role="tab" data-mtab="board" id="mtab-board" aria-controls="mpane-board">Bestenliste</button>
         <button class="menu-tab" role="tab" data-mtab="profile" id="mtab-profile" aria-controls="mpane-profile">Profil</button>
+        <button class="menu-tab" role="tab" data-mtab="settings" id="mtab-settings" aria-controls="mpane-settings">Einstellungen</button>
         <button class="menu-tab" role="tab" data-mtab="help" id="mtab-help" aria-controls="mpane-help">Anleitung</button>
       </div>
 
@@ -189,43 +190,6 @@
             </div>
           </div>
           <div class="setting-row">
-            <span class="setting-label">Mitteilung, wenn du online am Zug bist</span>
-            <div class="seg" role="group" aria-label="Mitteilung, wenn du online am Zug bist">
-              <button data-notify="0" class="chip-btn">Aus</button>
-              <button data-notify="1" class="chip-btn">An</button>
-            </div>
-          </div>
-          <div class="setting-row">
-            <span class="setting-label">Spielhinweise</span>
-            <div class="seg" role="group" aria-label="Spielhinweise">
-              <button data-tips="0" class="chip-btn">Aus</button>
-              <button data-tips="1" class="chip-btn">An</button>
-            </div>
-          </div>
-          <div class="setting-row">
-            <span class="setting-label">Sprache</span>
-            <div class="seg" role="group" aria-label="Sprache" data-no-i18n>
-              <button data-lang-pick="de" class="chip-btn" lang="de">Deutsch</button>
-              <button data-lang-pick="en" class="chip-btn" lang="en">English</button>
-            </div>
-          </div>
-          <div class="setting-row">
-            <span class="setting-label">Ansicht</span>
-            <div class="seg" role="group" aria-label="Ansicht">
-              <button data-view-pick="auto" class="chip-btn">Automatisch</button>
-              <button data-view-pick="phone" class="chip-btn">Handy</button>
-              <button data-view-pick="large" class="chip-btn">Groß</button>
-            </div>
-          </div>
-          <div class="setting-row">
-            <span class="setting-label">Darstellung</span>
-            <div class="seg" role="group" aria-label="Darstellung">
-              <button data-theme-pick="system" class="chip-btn">Wie System</button>
-              <button data-theme-pick="light" class="chip-btn">Hell</button>
-              <button data-theme-pick="dark" class="chip-btn">Dunkel</button>
-            </div>
-          </div>
-          <div class="setting-row">
             <span class="setting-label">Start-Sterne</span>
             <div class="seg" role="group" aria-label="Start-Sterne">
               <button data-stars="knapp" class="chip-btn">Knapp (2)</button>
@@ -259,6 +223,101 @@
             <div id="looks"></div>
             <h3 class="menu-h">Statistik</h3>
             <div id="stats"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu-pane hidden" role="tabpanel" id="mpane-settings" aria-labelledby="mtab-settings">
+        <div class="prefs-grid">
+          <div>
+            <h3 class="menu-h">Audio</h3>
+            <div class="settings-box prefs-box">
+            <div class="setting-row">
+              <span class="setting-label">Ton</span>
+              <div class="seg" role="group" aria-label="Ton">
+                <button data-mute="1" class="chip-btn">Aus</button>
+                <button data-mute="0" class="chip-btn">An</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Lautstärke</span>
+              <div class="seg" role="group" aria-label="Lautstärke">
+                <button data-volume="0.35" class="chip-btn">Leise</button>
+                <button data-volume="0.7" class="chip-btn">Mittel</button>
+                <button data-volume="1" class="chip-btn">Laut</button>
+              </div>
+            </div>
+            </div>
+            <h3 class="menu-h">Grafik</h3>
+            <div class="settings-box prefs-box">
+            <div class="setting-row">
+              <span class="setting-label">Qualität</span>
+              <div class="seg" role="group" aria-label="Qualität">
+                <button data-gfx="low" class="chip-btn">Sparsam</button>
+                <button data-gfx="medium" class="chip-btn">Mittel</button>
+                <button data-gfx="high" class="chip-btn">Hoch</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Kamerawackeln</span>
+              <div class="seg" role="group" aria-label="Kamerawackeln">
+                <button data-shake="0" class="chip-btn">Aus</button>
+                <button data-shake="1" class="chip-btn">An</button>
+              </div>
+            </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="menu-h">Spiel</h3>
+            <div class="settings-box prefs-box">
+            <div class="setting-row">
+              <span class="setting-label">Gegnerzüge</span>
+              <div class="seg" role="group" aria-label="Gegnerzüge">
+                <button data-fast="0" class="chip-btn">Normal</button>
+                <button data-fast="1" class="chip-btn">Schnell</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Spielhinweise</span>
+              <div class="seg" role="group" aria-label="Spielhinweise">
+                <button data-tips="0" class="chip-btn">Aus</button>
+                <button data-tips="1" class="chip-btn">An</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Mitteilung, wenn du online am Zug bist</span>
+              <div class="seg" role="group" aria-label="Mitteilung, wenn du online am Zug bist">
+                <button data-notify="0" class="chip-btn">Aus</button>
+                <button data-notify="1" class="chip-btn">An</button>
+              </div>
+            </div>
+            </div>
+            <h3 class="menu-h">Anzeige</h3>
+            <div class="settings-box prefs-box">
+            <div class="setting-row">
+              <span class="setting-label">Sprache</span>
+              <div class="seg" role="group" aria-label="Sprache" data-no-i18n>
+                <button data-lang-pick="de" class="chip-btn" lang="de">Deutsch</button>
+                <button data-lang-pick="en" class="chip-btn" lang="en">English</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Ansicht</span>
+              <div class="seg" role="group" aria-label="Ansicht">
+                <button data-view-pick="auto" class="chip-btn">Automatisch</button>
+                <button data-view-pick="phone" class="chip-btn">Handy</button>
+                <button data-view-pick="large" class="chip-btn">Groß</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Darstellung</span>
+              <div class="seg" role="group" aria-label="Darstellung">
+                <button data-theme-pick="system" class="chip-btn">Wie System</button>
+                <button data-theme-pick="light" class="chip-btn">Hell</button>
+                <button data-theme-pick="dark" class="chip-btn">Dunkel</button>
+              </div>
+            </div>
+            </div>
           </div>
         </div>
       </section>
