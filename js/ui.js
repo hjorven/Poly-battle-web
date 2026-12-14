@@ -123,6 +123,7 @@ export function initUI(h) {
   $('reviewShare').addEventListener('click', () => handlers.onShare());
   $('winnerRetry').addEventListener('click', () => handlers.onRetry(false));
   $('listBtn').addEventListener('click', () => handlers.onToggleListed());
+  $('newsOk').addEventListener('click', () => { setNews(false); handlers.onNewsSeen?.(); });
   $('openListBtn').addEventListener('click', () => handlers.onOpenList());
   $('join-form').addEventListener('submit', e => { e.preventDefault(); handlers.onJoinCode($('joinCode').value); });
   $('overviewBtn').addEventListener('click', () => handlers.onOpenOverview());
@@ -2173,6 +2174,23 @@ export function setUndo(on) {
 // Erster Besuch: Karte „Neu hier?“ über den Spielmodi.
 export function setWelcome(on) {
   $('welcome')?.classList.toggle('hidden', !on);
+}
+
+// „Was ist neu“: kurz, höchstens drei Punkte, einmal je Ausgabe. Bei einer
+// neuen Ausgabe NEWS.id ändern und die Punkte ersetzen (Übersetzung in en.js).
+export const NEWS = {
+  id: '2026-12',
+  items: [
+    'Einstellungen im Menü: Lautstärke, Musik, Grafikstufe und Tempo.',
+    'Gebietsgrenzen auf der Karte, Gefahrenkarte mit Taste G und Rückgängig mit Taste Z.',
+    'Online: Partie-Code zum Beitreten, offene Partien und Revanche nach dem Spiel.'
+  ]
+};
+export function setNews(on) {
+  const box = $('whatsnew');
+  if (!box) return;
+  if (on) $('newsList').innerHTML = NEWS.items.map(x => `<li>${esc(I18N.t(x))}</li>`).join('');
+  box.classList.toggle('hidden', !on);
 }
 
 export function setContinue(info) {

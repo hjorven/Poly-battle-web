@@ -647,13 +647,25 @@ function persist() {
   saveGame(app.mode, app.state);
 }
 
+const NEWS_KEY = 'pb_news';
+function newsSeen() {
+  try { return localStorage.getItem(NEWS_KEY); } catch (e) { return ui.NEWS.id; }
+}
+function markNewsSeen() {
+  try { localStorage.setItem(NEWS_KEY, ui.NEWS.id); } catch (e) { /* ohne Speicher: nichts merken */ }
+}
+
 function showMenu() {
   const profile = P.loadProfile();
   ui.renderProfile(profile, P.levelProgress(profile.xp), P.dailyChallenge(), P.ACHIEVEMENTS, P.weeklyChallenge());
   ui.renderLooks(profile, P.COSMETICS, P.cosmeticUnlocked, P.cosmeticHint, P.lookOf(profile));
   ui.renderCampaign(profile, K.MISSIONS, K.missionUnlocked, K.campaignStars(profile));
   ui.setContinue(saveInfo());
-  ui.setWelcome(!profile.games && !saveInfo() && !T.doneLessons().length);
+  const fresh = !profile.games && !saveInfo() && !T.doneLessons().length;
+  ui.setWelcome(fresh);
+  // Neue Spieler kennen nichts anderes: Neuigkeiten gelten für sie als gesehen.
+  if (fresh) markNewsSeen();
+  ui.setNews(!fresh && newsSeen() !== ui.NEWS.id);
   ui.renderOnlineActions(onlineActions());
   ui.showMenu();
   loadMyMatches();
@@ -2501,7 +2513,8 @@ function uiHandlers() {
     onOpenMatch: openMatch,
     onOpenList: showOpenMatches,
     onJoinCode: joinByCode,
-    onToggleListed: toggleListed
+    onToggleListed: toggleListed,
+    onNewsSeen: markNewsSeen
   };
 }
 

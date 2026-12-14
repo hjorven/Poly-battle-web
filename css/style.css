@@ -935,6 +935,8 @@ body.adm-picking #gameCanvas { cursor: crosshair; }
 .welcome-text b { color: var(--text); }
 .welcome-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .welcome-actions .btn { min-height: 40px; }
+.news-list { margin: 4px 0 0; padding-left: 18px; }
+.news-list li { margin: 2px 0; }
 #menu-overlay .quick-btn { display: flex; align-items: baseline; justify-content: center; gap: 8px; flex-wrap: wrap; font-weight: 700; }
 #menu-overlay .quick-btn .sub { font-size: 12px; font-weight: 500; opacity: 0.75; }
 .online-actions { display: flex; flex-wrap: wrap; gap: 6px; }
