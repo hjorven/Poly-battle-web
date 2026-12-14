@@ -6,7 +6,7 @@ The game is available in English and German. Button names are shown as in the Ge
 
 ## The goal
 
-In **Eroberung** (Domination) mode, the last tribe that still owns cities wins. In **Perfektion** (Perfection) mode, the game ends after 30 turns and the highest score wins. You earn points for cities, population, technologies, units, explored land, buildings, ruins, lighthouses and monuments.
+In **Eroberung** (Domination) mode, the last tribe that still owns cities wins. In **Perfektion** (Perfection) mode, the game ends after 30 turns and the highest score wins. You earn points for cities, population, technologies, units, explored land, buildings, ruins, lighthouses and monuments. In the last five turns the turn counter at the top glows orange and the music speeds up.
 
 ## A turn
 

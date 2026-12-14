@@ -143,6 +143,12 @@ function turnStartFeedback() {
     render.markStart(home.q, home.r, R.playerColor(st, p));
     ui.toast(I18N.t('Das bist du: {a}. Deine Hauptstadt ist markiert.', { a: needName(st, p) }), 'good');
   }
+  // Endspurt im Perfektionsmodus: die letzten fünf Runden ansagen.
+  if (st.turnLimit && !st.tutorial) {
+    const left = st.turnLimit - st.round + 1;
+    if (left === 5) ui.toast(I18N.t('Endspurt: noch {n} Runden. Danach zählt die Punktzahl.', { n: left }), 'warn');
+    else if (left === 1) ui.toast(I18N.t('Letzte Runde! Hol dir jetzt noch Punkte.'), 'warn');
+  }
   const grace = R.graceUntil(st);
   const bots = st.players.filter(o => R.isBot(st, o) && R.alive(st, o));
   if (!grace || !bots.some(o => R.graceProtects(st, o, p))) return;
