@@ -10,6 +10,7 @@ Poly Battle is plain HTML, CSS and JavaScript (ES modules) with no build step fo
 npm install          # once: Playwright for the browser tests
 npm run serve        # static server at http://localhost:8080
 npm test             # logic tests
+npm run coverage     # logic tests with coverage (c8, report in coverage/index.html)
 npm run test:browser # the real game in Chromium: menu, city, unit, research, overview, combat, random test
 npm run wiki         # regenerate the wiki data pages (English and German)
 npm run screenshots  # retake the screenshots under docs/ (docs/*.png)
@@ -102,7 +103,7 @@ Retention (cleaned up on every new match, submission and name choice, see `pb_cl
 
 ## Tests
 
-`npm test` checks rules, combat, AI games, game state, profile and admin tools, including a random test (fuzzing) of the rules. `npm run test:browser` plays the real game in Chromium. GitHub runs the logic, browser and database tests on every pull request and every push to `main` (`.github/workflows/tests.yml`). Interface changes should also be tried in the browser on PC and tablet.
+`npm test` checks rules, combat, AI games, game state, profile and admin tools, including a random test (fuzzing) of the rules. `npm run test:browser` plays the real game in Chromium. `npm run coverage` measures which lines and branches of the logic files the tests reach (settings and minimum values in `.c8rc.json`); GitHub shows the table in each run's summary and keeps the full report as the `testabdeckung` artifact. GitHub runs the logic, browser and database tests on every pull request and every push to `main` (`.github/workflows/tests.yml`). Interface changes should also be tried in the browser on PC and tablet.
 
 ## Wiki and documentation
 

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node test/logic.test.js",
+    "coverage": "c8 node test/logic.test.js",
     "serve": "python3 -m http.server 8080",
     "wiki": "node scripts/gen-wiki.mjs",
     "admin-passwort": "node scripts/set-admin-password.mjs",
@@ -14,6 +15,7 @@
     "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": {
+    "c8": "12.0.0",
     "playwright": "1.63.0"
   }
 }

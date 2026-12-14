@@ -1,0 +1,14 @@
+{
+  "include": [
+    "js/rules.js", "js/ai.js", "js/config.js", "js/hex.js", "js/save.js", "js/profile.js",
+    "js/campaign.js", "js/actionlog.js", "js/names.js", "js/admin.js"
+  ],
+  "all": true,
+  "reporter": ["text", "html", "json-summary", "lcov"],
+  "reports-dir": "coverage",
+  "check-coverage": true,
+  "lines": 95,
+  "statements": 95,
+  "branches": 88,
+  "functions": 90
+}
