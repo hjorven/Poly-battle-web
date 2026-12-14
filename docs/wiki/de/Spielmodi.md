@@ -38,3 +38,7 @@ KI-Gegner in Online-Partien rechnet das Gerät des Spielers, der gerade seinen Z
 ## Herausforderungen und Kampagne
 
 Details zu Missionen und Wochenregeln: [Kampagne und Herausforderungen](Kampagne-und-Herausforderungen).
+
+## Nach der Partie
+
+Der Ergebnis-Bildschirm zeigt bis zu drei Abzeichen für die Partie (zum Beispiel „Blitzsieg“, „Hauchdünn“ oder „Uneinnehmbar“), wie viel Erfahrung bis zur nächsten Stufe fehlt und, in Herausforderungen, wie weit du von deinem Bestwert entfernt bist und wann die nächste Herausforderung startet. Beim Teilen hängt das Spiel eine Zeile farbiger Kästchen an, die deinen Platz im Lauf der Partie zeigt (grün vorne, gelb Mitte, rot hinten).

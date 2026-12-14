@@ -15,6 +15,7 @@ import { openCityView, closeCityView, cityViewPick, cityViewProject, setCityView
 import { getVolume, setVolume, isMuted, setMuted, sfx as playSfx } from './sound.js';
 import { getMusic, setMusic, startMusic } from './music.js';
 import * as I18N from './i18n.js';
+import { msUntilNext } from './profile.js';
 
 // Himmelsrichtungen der sechs Hex-Richtungen (Kamera blickt nach Norden).
 const DIR_NAMES = ['Osten', 'Nordosten', 'Nordwesten', 'Westen', 'Südwesten', 'Südosten'];
@@ -745,7 +746,27 @@ export function showProfileResult(res, lp, achievements) {
     ${res.achievements.length ? `<div class="wp-ach">${res.achievements.map(id => `<span>Erfolg: ${esc(achievements[id].name)}</span>`).join('')}</div>` : ''}
     ${res.mission ? `<div class="wp-daily">Mission: ${res.mission.stars} von 3 Sternen${res.mission.improved ? ' – neuer Bestwert!' : ''}</div>` : ''}
     ${res.weekly ? `<div class="wp-daily">Wochen-Herausforderung: ${res.weekly.score} Punkte${res.weekly.improved ? ' – neuer Wochenbestwert!' : ` (Bestwert ${res.weekly.best})`}</div>` : ''}
-    ${res.daily ? `<div class="wp-daily">Tagesherausforderung ${fmtDate(res.daily.key)}: ${res.daily.score} Punkte${res.daily.improved ? ' – neuer Bestwert!' : ` (Bestwert ${res.daily.best})`} · Tagesserie ${res.daily.streak}</div>` : ''}`;
+    ${res.daily ? `<div class="wp-daily">Tagesherausforderung ${fmtDate(res.daily.key)}: ${res.daily.score} Punkte${res.daily.improved ? ' – neuer Bestwert!' : ` (Bestwert ${res.daily.best})`} · Tagesserie ${res.daily.streak}</div>` : ''}
+    ${nearHtml(res, lp)}
+    ${(res.badges || []).length ? `<div class="wp-badges">${res.badges.map(b => `<span class="badge" title="${esc(b.text)}"><b>${esc(b.name)}</b><span>${esc(b.text)}</span></span>`).join('')}</div>` : ''}`;
+}
+
+// Ehrliche Abstände: was bis zum nächsten Ziel fehlt, und wann die nächste Herausforderung kommt.
+function nearHtml(res, lp) {
+  const lines = [];
+  if (res.levelAfter <= res.levelBefore && lp.need > lp.into) lines.push(I18N.t('Noch {n} Erfahrung bis Stufe {m}', { n: lp.need - lp.into, m: lp.level + 1 }));
+  const gap = r => r && !r.improved && r.best > r.score ? r.best - r.score : 0;
+  if (gap(res.daily)) lines.push(I18N.t('{n} Punkte unter deinem Tagesbestwert', { n: gap(res.daily) }));
+  if (gap(res.weekly)) lines.push(I18N.t('{n} Punkte unter deinem Wochenbestwert', { n: gap(res.weekly) }));
+  const until = kind => {
+    const min = Math.ceil(msUntilNext(kind) / 60000);
+    const d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60;
+    if (kind === 'weekly' && d > 0) return I18N.t('Neue Wochen-Herausforderung in {n} Tagen und {m} Std.', { n: d, m: h });
+    return I18N.t(kind === 'weekly' ? 'Neue Wochen-Herausforderung in {n} Std. {m} Min.' : 'Neue Tagesherausforderung in {n} Std. {m} Min.', { n: d * 24 + h, m });
+  };
+  if (res.daily) lines.push(until('daily'));
+  if (res.weekly) lines.push(until('weekly'));
+  return lines.length ? `<div class="wp-near">${lines.map(l => `<div>${esc(l)}</div>`).join('')}</div>` : '';
 }
 
 // Rückblick: Liste {text, q?, r?}; antippen springt zum Ort.

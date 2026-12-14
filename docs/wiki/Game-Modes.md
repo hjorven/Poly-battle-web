@@ -38,3 +38,7 @@ AI opponents in online matches are computed by the device of the player who just
 ## Challenges and campaign
 
 Details on missions and weekly rules: [Campaign and Challenges](Campaign-and-Challenges).
+
+## After the match
+
+The result screen shows up to three badges for the match (for example "Lightning win", "Narrow win" or "Impregnable"), how much XP you still need for the next level and, in challenges, how far you are from your best score and when the next challenge starts. When you share, the game adds a row of coloured squares showing your place over the course of the match (green in front, yellow in the middle, red at the back).

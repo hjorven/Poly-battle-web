@@ -3076,6 +3076,27 @@ test('Reichweite fremder Einheiten: volle Bewegung plus Angriffsweite, auch nach
   assert.deepStrictEqual(R.threatReach(st, { id: 'x', owner: 'player_2', type: 'nope', q: 1, r: 1 }), { move: new Map(), hit: [] });
 });
 
+test('Nach der Partie: Abzeichen, Countdown und Platzierungs-Kästchen', async () => {
+  const P = await import('../js/profile.js');
+  const base = { won: true, conquest: true, round: 18, margin: 0.05, comeback: false, lost: 0, siegeCaptures: 0, captures: 6, kills: 3, peakCities: 5, monuments: 0, techs: 5, techTotal: 45, ruins: 1, lighthouses: 0, trades: 0 };
+  assert.deepStrictEqual(P.gameBadges(base).map(b => b.id), ['blitz', 'close', 'fortress'], 'höchstens drei, wichtigste zuerst');
+  assert.deepStrictEqual(P.gameBadges({ ...base, won: false, round: 31, captures: 0, lost: 2 }).map(b => b.id), ['tough']);
+  assert.deepStrictEqual(P.gameBadges({}), []);
+  // Sonntag 31.5.2026 23:30 -> Tagesaufgabe in 30 Min., Wochenaufgabe (Montag 1.6.) ebenso.
+  const sun = new Date(2026, 4, 31, 23, 30);
+  assert.strictEqual(P.msUntilNext('daily', sun), 30 * 60000);
+  assert.strictEqual(P.msUntilNext('weekly', sun), 30 * 60000);
+  // Montag 0 Uhr: nächste Woche in 7 Tagen.
+  assert.strictEqual(P.msUntilNext('weekly', new Date(2026, 5, 1, 0, 0)), 7 * 86400000);
+  const st = { players: ['player_1', 'player_2', 'player_3'], history: [
+    { round: 1, scores: { player_1: 5, player_2: 1, player_3: 1 } },
+    { round: 2, scores: { player_1: 5, player_2: 9, player_3: 1 } },
+    { round: 3, scores: { player_1: 1, player_2: 9, player_3: 8 } }] };
+  const strip = [...P.rankStrip(st, 'player_1', 2)];
+  assert.deepStrictEqual(strip, ['\u{1F7E8}', '\u{1F7E5}'], 'Mitte, dann hinten');
+  assert.strictEqual(P.rankStrip({ players: [], history: [] }, 'player_1'), '');
+});
+
 test('Bekehren in der Stadt des Gegners: Einheit zieht hinaus, Stadt bleibt frei', () => {
   const st = makeState();
   st.cities = [{ q: 6, r: 5, owner: 'player_2', pop: 1 }];
