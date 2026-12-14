@@ -381,3 +381,59 @@ export function recordGame(profile, facts) {
     achievements: fresh, daily, weekly, mission
   };
 }
+
+// --- Nach der Partie: Abzeichen, Abstände, Countdown --------------------------
+
+// Abzeichen sagen, was diese eine Partie besonders gemacht hat (höchstens drei,
+// wichtigste zuerst). Sie zählen nichts, sie beschreiben nur.
+const BADGES = [
+  { id: 'blitz', name: 'Blitzsieg', text: 'Sieg durch Eroberung bis Runde 20', ok: f => f.won && f.conquest && f.round <= 20 },
+  { id: 'close', name: 'Hauchdünn', text: 'weniger als 10 % Vorsprung', ok: f => f.won && f.margin != null && f.margin < 0.1 },
+  { id: 'comeback', name: 'Comeback', text: 'nach Rückstand gewonnen', ok: f => f.won && f.comeback },
+  { id: 'fortress', name: 'Uneinnehmbar', text: 'keine Stadt verloren', ok: f => f.won && f.lost === 0 && f.round >= 10 },
+  { id: 'siege', name: 'Belagerer', text: 'Stadt mit Belagerungsgerät erobert', ok: f => f.siegeCaptures > 0 },
+  { id: 'conqueror', name: 'Eroberer', text: '5 oder mehr Städte erobert', ok: f => f.captures >= 5 },
+  { id: 'warlord', name: 'Feldherr', text: '10 oder mehr Gegner besiegt', ok: f => f.kills >= 10 },
+  { id: 'empire', name: 'Großreich', text: '8 oder mehr Städte gleichzeitig', ok: f => f.peakCities >= 8 },
+  { id: 'builder', name: 'Baumeister', text: 'Monument errichtet', ok: f => f.monuments > 0 },
+  { id: 'scholar', name: 'Gelehrter', text: 'mehr als die Hälfte aller Technologien', ok: f => f.techTotal > 0 && f.techs / f.techTotal > 0.5 },
+  { id: 'explorer', name: 'Entdecker', text: 'Ruinen und Leuchttürme: 4 oder mehr', ok: f => f.ruins + f.lighthouses >= 4 },
+  { id: 'trader', name: 'Händler', text: '3 oder mehr Handelsgeschäfte', ok: f => f.trades >= 3 },
+  { id: 'tough', name: 'Zäh', text: '30 Runden durchgehalten', ok: f => !f.won && f.round >= 30 }
+];
+
+/**
+ * @param {any} facts gameFacts(...) plus `margin` (Vorsprung, Anteil) und `lost` (verlorene Städte)
+ * @returns {{ id: string, name: string, text: string }[]}
+ */
+export function gameBadges(facts) {
+  return BADGES.filter(b => { try { return b.ok(facts); } catch (e) { return false; } }).slice(0, 3)
+    .map(({ id, name, text }) => ({ id, name, text }));
+}
+
+/** Millisekunden bis zur nächsten Tages- (Mitternacht) bzw. Wochenherausforderung (Montag 0 Uhr), Ortszeit. */
+export function msUntilNext(kind, now = new Date()) {
+  const day = now.getDay() || 7;
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (kind === 'weekly' ? 8 - day : 1));
+  return Math.max(0, next.getTime() - now.getTime());
+}
+
+/**
+ * Verlauf der eigenen Platzierung als Kästchenreihe zum Teilen (verrät keine
+ * Karte): je Abschnitt grün = vorne, gelb = Mitte, rot = hinten.
+ * @param {any} state
+ * @param {string} me
+ */
+export function rankStrip(state, me, cells = 6) {
+  const hist = (state.history || []).filter(h => h && h.scores);
+  const players = state.players || [];
+  if (hist.length < 2 || !players.includes(me)) return '';
+  const out = [];
+  for (let i = 1; i <= cells; i++) {
+    const h = hist[Math.min(hist.length - 1, Math.round(i * (hist.length - 1) / cells))];
+    const mine = h.scores[me] || 0;
+    const better = players.filter(p => p !== me && (h.scores[p] || 0) > mine).length;
+    out.push(better === 0 ? '\u{1F7E9}' : better >= players.length - 1 ? '\u{1F7E5}' : '\u{1F7E8}');
+  }
+  return out.join('');
+}

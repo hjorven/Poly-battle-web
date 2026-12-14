@@ -446,6 +446,15 @@ function checkWinnerUI() {
 }
 
 // Beendete Partie einmal ins Profil eintragen (Solo gegen KI und online).
+// Vorsprung vor dem Zweiten als Anteil der eigenen Punkte (nur wenn vorne).
+function leadMargin(st, me) {
+  const pts = p => (st.finalScores && st.finalScores[p] != null ? st.finalScores[p] : R.score(st, p));
+  const mine = pts(me);
+  const rest = (st.players || []).filter(p => p !== me).map(pts);
+  if (!rest.length || mine <= Math.max(...rest)) return null;
+  return (mine - Math.max(...rest)) / Math.max(1, mine);
+}
+
 function recordProfile() {
   const st = app.state;
   const me = app.mode === 'online' ? app.myRole : app.mode === 'bot' ? 'player_1' : null;
@@ -463,7 +472,9 @@ function recordProfile() {
     // Online-Partien bleiben nach dem Ende abrufbar: jede nur einmal zählen.
     const gid = app.online ? 'online:' + app.gameId : null;
     if (gid && (profile.seen || []).includes(gid)) { app.lastResult = null; ui.showProfileResult(null); return; }
-    app.lastResult = P.recordGame(profile, P.gameFacts(st, me, { won: st.winner === me, mode: app.mode, score }));
+    const facts = P.gameFacts(st, me, { won: st.winner === me, mode: app.mode, score });
+    app.lastResult = P.recordGame(profile, facts);
+    app.lastResult.badges = P.gameBadges({ ...facts, margin: leadMargin(st, me), lost: (st.lostBy && st.lostBy[me]) || 0 });
     if (gid) profile.seen = [...(profile.seen || []), gid].slice(-50);
     P.saveProfile(profile);
     syncOnline(profile, st, me, score);
@@ -2341,13 +2352,16 @@ function uiHandlers() {
       const headline = me ? (won ? 'Sieg!' : 'Besiegt') : `${needName(st, st.winner)} gewinnt`;
       const pts = me ? (st.finalScores && st.finalScores[me] != null ? st.finalScores[me] : R.score(st, me)) : null;
       const text = me
-        ? (won ? `Ich habe Poly Battle als ${needName(st, me)} in Runde ${st.round} gewonnen` : `Ich habe als ${needName(st, me)} ${st.round} Runden in Poly Battle durchgehalten`) + ` – ${pts} Punkte${st.daily ? ` in der Tagesherausforderung ${st.daily.split('-').reverse().join('.')}` : ''}. Schaffst du mehr?`
+        ? (won ? `Ich habe Poly Battle als ${needName(st, me)} in Runde ${st.round} gewonnen` : `Ich habe als ${needName(st, me)} ${st.round} Runden in Poly Battle durchgehalten`) + ` – ${pts} Punkte${st.daily ? ` in der Tagesherausforderung ${st.daily.split('-').reverse().join('.')}` : st.weekly ? ` in der Wochen-Herausforderung, Woche ${Number(st.weekly.split('-W')[1])}` : ''}. Schaffst du mehr?`
         : `${needName(st, st.winner)} hat Poly Battle in Runde ${st.round} gewonnen.`;
+      // Kurzer Verlauf der eigenen Platzierung als Kästchenreihe (verrät keine Karte).
+      const strip = me ? P.rankStrip(st, me) : '';
+      const shareText = I18N.tx(text) + (strip ? '\n' + strip : '');
       let photo = null;
       try { photo = render.snapshotMap(st, 2160, 1240); } catch (e) { photo = null; }
       // Danach wieder die normale Sicht (mit Nebel, außer in der Kartenansicht).
       render.syncBoard(st, viewer());
-      const res = await shareResult(st, me, headline, I18N.tx(text), photo);
+      const res = await shareResult(st, me, headline, shareText, photo);
       if (res === 'geladen') ui.toast('Bild gespeichert, Text in die Zwischenablage kopiert', 'good');
       else if (res === 'fehler') ui.toast('Bild konnte nicht erstellt werden', 'warn');
     },
