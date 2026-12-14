@@ -1,3 +1,4 @@
+// @ts-check
 // Datenmodell orientiert an den echten Polytopia-Spieldaten
 // (GameLogicData28.txt) – Werte in Anzeigeeinheiten (Rohwert / 10).
 

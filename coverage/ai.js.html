@@ -1,0 +1,3676 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for ai.js</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="prettify.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="index.html">All files</a> ai.js</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>1197/1197</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">96.46% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>955/990</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>67/67</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>1197/1197</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a>
+<a name='L160'></a><a href='#L160'>160</a>
+<a name='L161'></a><a href='#L161'>161</a>
+<a name='L162'></a><a href='#L162'>162</a>
+<a name='L163'></a><a href='#L163'>163</a>
+<a name='L164'></a><a href='#L164'>164</a>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a>
+<a name='L167'></a><a href='#L167'>167</a>
+<a name='L168'></a><a href='#L168'>168</a>
+<a name='L169'></a><a href='#L169'>169</a>
+<a name='L170'></a><a href='#L170'>170</a>
+<a name='L171'></a><a href='#L171'>171</a>
+<a name='L172'></a><a href='#L172'>172</a>
+<a name='L173'></a><a href='#L173'>173</a>
+<a name='L174'></a><a href='#L174'>174</a>
+<a name='L175'></a><a href='#L175'>175</a>
+<a name='L176'></a><a href='#L176'>176</a>
+<a name='L177'></a><a href='#L177'>177</a>
+<a name='L178'></a><a href='#L178'>178</a>
+<a name='L179'></a><a href='#L179'>179</a>
+<a name='L180'></a><a href='#L180'>180</a>
+<a name='L181'></a><a href='#L181'>181</a>
+<a name='L182'></a><a href='#L182'>182</a>
+<a name='L183'></a><a href='#L183'>183</a>
+<a name='L184'></a><a href='#L184'>184</a>
+<a name='L185'></a><a href='#L185'>185</a>
+<a name='L186'></a><a href='#L186'>186</a>
+<a name='L187'></a><a href='#L187'>187</a>
+<a name='L188'></a><a href='#L188'>188</a>
+<a name='L189'></a><a href='#L189'>189</a>
+<a name='L190'></a><a href='#L190'>190</a>
+<a name='L191'></a><a href='#L191'>191</a>
+<a name='L192'></a><a href='#L192'>192</a>
+<a name='L193'></a><a href='#L193'>193</a>
+<a name='L194'></a><a href='#L194'>194</a>
+<a name='L195'></a><a href='#L195'>195</a>
+<a name='L196'></a><a href='#L196'>196</a>
+<a name='L197'></a><a href='#L197'>197</a>
+<a name='L198'></a><a href='#L198'>198</a>
+<a name='L199'></a><a href='#L199'>199</a>
+<a name='L200'></a><a href='#L200'>200</a>
+<a name='L201'></a><a href='#L201'>201</a>
+<a name='L202'></a><a href='#L202'>202</a>
+<a name='L203'></a><a href='#L203'>203</a>
+<a name='L204'></a><a href='#L204'>204</a>
+<a name='L205'></a><a href='#L205'>205</a>
+<a name='L206'></a><a href='#L206'>206</a>
+<a name='L207'></a><a href='#L207'>207</a>
+<a name='L208'></a><a href='#L208'>208</a>
+<a name='L209'></a><a href='#L209'>209</a>
+<a name='L210'></a><a href='#L210'>210</a>
+<a name='L211'></a><a href='#L211'>211</a>
+<a name='L212'></a><a href='#L212'>212</a>
+<a name='L213'></a><a href='#L213'>213</a>
+<a name='L214'></a><a href='#L214'>214</a>
+<a name='L215'></a><a href='#L215'>215</a>
+<a name='L216'></a><a href='#L216'>216</a>
+<a name='L217'></a><a href='#L217'>217</a>
+<a name='L218'></a><a href='#L218'>218</a>
+<a name='L219'></a><a href='#L219'>219</a>
+<a name='L220'></a><a href='#L220'>220</a>
+<a name='L221'></a><a href='#L221'>221</a>
+<a name='L222'></a><a href='#L222'>222</a>
+<a name='L223'></a><a href='#L223'>223</a>
+<a name='L224'></a><a href='#L224'>224</a>
+<a name='L225'></a><a href='#L225'>225</a>
+<a name='L226'></a><a href='#L226'>226</a>
+<a name='L227'></a><a href='#L227'>227</a>
+<a name='L228'></a><a href='#L228'>228</a>
+<a name='L229'></a><a href='#L229'>229</a>
+<a name='L230'></a><a href='#L230'>230</a>
+<a name='L231'></a><a href='#L231'>231</a>
+<a name='L232'></a><a href='#L232'>232</a>
+<a name='L233'></a><a href='#L233'>233</a>
+<a name='L234'></a><a href='#L234'>234</a>
+<a name='L235'></a><a href='#L235'>235</a>
+<a name='L236'></a><a href='#L236'>236</a>
+<a name='L237'></a><a href='#L237'>237</a>
+<a name='L238'></a><a href='#L238'>238</a>
+<a name='L239'></a><a href='#L239'>239</a>
+<a name='L240'></a><a href='#L240'>240</a>
+<a name='L241'></a><a href='#L241'>241</a>
+<a name='L242'></a><a href='#L242'>242</a>
+<a name='L243'></a><a href='#L243'>243</a>
+<a name='L244'></a><a href='#L244'>244</a>
+<a name='L245'></a><a href='#L245'>245</a>
+<a name='L246'></a><a href='#L246'>246</a>
+<a name='L247'></a><a href='#L247'>247</a>
+<a name='L248'></a><a href='#L248'>248</a>
+<a name='L249'></a><a href='#L249'>249</a>
+<a name='L250'></a><a href='#L250'>250</a>
+<a name='L251'></a><a href='#L251'>251</a>
+<a name='L252'></a><a href='#L252'>252</a>
+<a name='L253'></a><a href='#L253'>253</a>
+<a name='L254'></a><a href='#L254'>254</a>
+<a name='L255'></a><a href='#L255'>255</a>
+<a name='L256'></a><a href='#L256'>256</a>
+<a name='L257'></a><a href='#L257'>257</a>
+<a name='L258'></a><a href='#L258'>258</a>
+<a name='L259'></a><a href='#L259'>259</a>
+<a name='L260'></a><a href='#L260'>260</a>
+<a name='L261'></a><a href='#L261'>261</a>
+<a name='L262'></a><a href='#L262'>262</a>
+<a name='L263'></a><a href='#L263'>263</a>
+<a name='L264'></a><a href='#L264'>264</a>
+<a name='L265'></a><a href='#L265'>265</a>
+<a name='L266'></a><a href='#L266'>266</a>
+<a name='L267'></a><a href='#L267'>267</a>
+<a name='L268'></a><a href='#L268'>268</a>
+<a name='L269'></a><a href='#L269'>269</a>
+<a name='L270'></a><a href='#L270'>270</a>
+<a name='L271'></a><a href='#L271'>271</a>
+<a name='L272'></a><a href='#L272'>272</a>
+<a name='L273'></a><a href='#L273'>273</a>
+<a name='L274'></a><a href='#L274'>274</a>
+<a name='L275'></a><a href='#L275'>275</a>
+<a name='L276'></a><a href='#L276'>276</a>
+<a name='L277'></a><a href='#L277'>277</a>
+<a name='L278'></a><a href='#L278'>278</a>
+<a name='L279'></a><a href='#L279'>279</a>
+<a name='L280'></a><a href='#L280'>280</a>
+<a name='L281'></a><a href='#L281'>281</a>
+<a name='L282'></a><a href='#L282'>282</a>
+<a name='L283'></a><a href='#L283'>283</a>
+<a name='L284'></a><a href='#L284'>284</a>
+<a name='L285'></a><a href='#L285'>285</a>
+<a name='L286'></a><a href='#L286'>286</a>
+<a name='L287'></a><a href='#L287'>287</a>
+<a name='L288'></a><a href='#L288'>288</a>
+<a name='L289'></a><a href='#L289'>289</a>
+<a name='L290'></a><a href='#L290'>290</a>
+<a name='L291'></a><a href='#L291'>291</a>
+<a name='L292'></a><a href='#L292'>292</a>
+<a name='L293'></a><a href='#L293'>293</a>
+<a name='L294'></a><a href='#L294'>294</a>
+<a name='L295'></a><a href='#L295'>295</a>
+<a name='L296'></a><a href='#L296'>296</a>
+<a name='L297'></a><a href='#L297'>297</a>
+<a name='L298'></a><a href='#L298'>298</a>
+<a name='L299'></a><a href='#L299'>299</a>
+<a name='L300'></a><a href='#L300'>300</a>
+<a name='L301'></a><a href='#L301'>301</a>
+<a name='L302'></a><a href='#L302'>302</a>
+<a name='L303'></a><a href='#L303'>303</a>
+<a name='L304'></a><a href='#L304'>304</a>
+<a name='L305'></a><a href='#L305'>305</a>
+<a name='L306'></a><a href='#L306'>306</a>
+<a name='L307'></a><a href='#L307'>307</a>
+<a name='L308'></a><a href='#L308'>308</a>
+<a name='L309'></a><a href='#L309'>309</a>
+<a name='L310'></a><a href='#L310'>310</a>
+<a name='L311'></a><a href='#L311'>311</a>
+<a name='L312'></a><a href='#L312'>312</a>
+<a name='L313'></a><a href='#L313'>313</a>
+<a name='L314'></a><a href='#L314'>314</a>
+<a name='L315'></a><a href='#L315'>315</a>
+<a name='L316'></a><a href='#L316'>316</a>
+<a name='L317'></a><a href='#L317'>317</a>
+<a name='L318'></a><a href='#L318'>318</a>
+<a name='L319'></a><a href='#L319'>319</a>
+<a name='L320'></a><a href='#L320'>320</a>
+<a name='L321'></a><a href='#L321'>321</a>
+<a name='L322'></a><a href='#L322'>322</a>
+<a name='L323'></a><a href='#L323'>323</a>
+<a name='L324'></a><a href='#L324'>324</a>
+<a name='L325'></a><a href='#L325'>325</a>
+<a name='L326'></a><a href='#L326'>326</a>
+<a name='L327'></a><a href='#L327'>327</a>
+<a name='L328'></a><a href='#L328'>328</a>
+<a name='L329'></a><a href='#L329'>329</a>
+<a name='L330'></a><a href='#L330'>330</a>
+<a name='L331'></a><a href='#L331'>331</a>
+<a name='L332'></a><a href='#L332'>332</a>
+<a name='L333'></a><a href='#L333'>333</a>
+<a name='L334'></a><a href='#L334'>334</a>
+<a name='L335'></a><a href='#L335'>335</a>
+<a name='L336'></a><a href='#L336'>336</a>
+<a name='L337'></a><a href='#L337'>337</a>
+<a name='L338'></a><a href='#L338'>338</a>
+<a name='L339'></a><a href='#L339'>339</a>
+<a name='L340'></a><a href='#L340'>340</a>
+<a name='L341'></a><a href='#L341'>341</a>
+<a name='L342'></a><a href='#L342'>342</a>
+<a name='L343'></a><a href='#L343'>343</a>
+<a name='L344'></a><a href='#L344'>344</a>
+<a name='L345'></a><a href='#L345'>345</a>
+<a name='L346'></a><a href='#L346'>346</a>
+<a name='L347'></a><a href='#L347'>347</a>
+<a name='L348'></a><a href='#L348'>348</a>
+<a name='L349'></a><a href='#L349'>349</a>
+<a name='L350'></a><a href='#L350'>350</a>
+<a name='L351'></a><a href='#L351'>351</a>
+<a name='L352'></a><a href='#L352'>352</a>
+<a name='L353'></a><a href='#L353'>353</a>
+<a name='L354'></a><a href='#L354'>354</a>
+<a name='L355'></a><a href='#L355'>355</a>
+<a name='L356'></a><a href='#L356'>356</a>
+<a name='L357'></a><a href='#L357'>357</a>
+<a name='L358'></a><a href='#L358'>358</a>
+<a name='L359'></a><a href='#L359'>359</a>
+<a name='L360'></a><a href='#L360'>360</a>
+<a name='L361'></a><a href='#L361'>361</a>
+<a name='L362'></a><a href='#L362'>362</a>
+<a name='L363'></a><a href='#L363'>363</a>
+<a name='L364'></a><a href='#L364'>364</a>
+<a name='L365'></a><a href='#L365'>365</a>
+<a name='L366'></a><a href='#L366'>366</a>
+<a name='L367'></a><a href='#L367'>367</a>
+<a name='L368'></a><a href='#L368'>368</a>
+<a name='L369'></a><a href='#L369'>369</a>
+<a name='L370'></a><a href='#L370'>370</a>
+<a name='L371'></a><a href='#L371'>371</a>
+<a name='L372'></a><a href='#L372'>372</a>
+<a name='L373'></a><a href='#L373'>373</a>
+<a name='L374'></a><a href='#L374'>374</a>
+<a name='L375'></a><a href='#L375'>375</a>
+<a name='L376'></a><a href='#L376'>376</a>
+<a name='L377'></a><a href='#L377'>377</a>
+<a name='L378'></a><a href='#L378'>378</a>
+<a name='L379'></a><a href='#L379'>379</a>
+<a name='L380'></a><a href='#L380'>380</a>
+<a name='L381'></a><a href='#L381'>381</a>
+<a name='L382'></a><a href='#L382'>382</a>
+<a name='L383'></a><a href='#L383'>383</a>
+<a name='L384'></a><a href='#L384'>384</a>
+<a name='L385'></a><a href='#L385'>385</a>
+<a name='L386'></a><a href='#L386'>386</a>
+<a name='L387'></a><a href='#L387'>387</a>
+<a name='L388'></a><a href='#L388'>388</a>
+<a name='L389'></a><a href='#L389'>389</a>
+<a name='L390'></a><a href='#L390'>390</a>
+<a name='L391'></a><a href='#L391'>391</a>
+<a name='L392'></a><a href='#L392'>392</a>
+<a name='L393'></a><a href='#L393'>393</a>
+<a name='L394'></a><a href='#L394'>394</a>
+<a name='L395'></a><a href='#L395'>395</a>
+<a name='L396'></a><a href='#L396'>396</a>
+<a name='L397'></a><a href='#L397'>397</a>
+<a name='L398'></a><a href='#L398'>398</a>
+<a name='L399'></a><a href='#L399'>399</a>
+<a name='L400'></a><a href='#L400'>400</a>
+<a name='L401'></a><a href='#L401'>401</a>
+<a name='L402'></a><a href='#L402'>402</a>
+<a name='L403'></a><a href='#L403'>403</a>
+<a name='L404'></a><a href='#L404'>404</a>
+<a name='L405'></a><a href='#L405'>405</a>
+<a name='L406'></a><a href='#L406'>406</a>
+<a name='L407'></a><a href='#L407'>407</a>
+<a name='L408'></a><a href='#L408'>408</a>
+<a name='L409'></a><a href='#L409'>409</a>
+<a name='L410'></a><a href='#L410'>410</a>
+<a name='L411'></a><a href='#L411'>411</a>
+<a name='L412'></a><a href='#L412'>412</a>
+<a name='L413'></a><a href='#L413'>413</a>
+<a name='L414'></a><a href='#L414'>414</a>
+<a name='L415'></a><a href='#L415'>415</a>
+<a name='L416'></a><a href='#L416'>416</a>
+<a name='L417'></a><a href='#L417'>417</a>
+<a name='L418'></a><a href='#L418'>418</a>
+<a name='L419'></a><a href='#L419'>419</a>
+<a name='L420'></a><a href='#L420'>420</a>
+<a name='L421'></a><a href='#L421'>421</a>
+<a name='L422'></a><a href='#L422'>422</a>
+<a name='L423'></a><a href='#L423'>423</a>
+<a name='L424'></a><a href='#L424'>424</a>
+<a name='L425'></a><a href='#L425'>425</a>
+<a name='L426'></a><a href='#L426'>426</a>
+<a name='L427'></a><a href='#L427'>427</a>
+<a name='L428'></a><a href='#L428'>428</a>
+<a name='L429'></a><a href='#L429'>429</a>
+<a name='L430'></a><a href='#L430'>430</a>
+<a name='L431'></a><a href='#L431'>431</a>
+<a name='L432'></a><a href='#L432'>432</a>
+<a name='L433'></a><a href='#L433'>433</a>
+<a name='L434'></a><a href='#L434'>434</a>
+<a name='L435'></a><a href='#L435'>435</a>
+<a name='L436'></a><a href='#L436'>436</a>
+<a name='L437'></a><a href='#L437'>437</a>
+<a name='L438'></a><a href='#L438'>438</a>
+<a name='L439'></a><a href='#L439'>439</a>
+<a name='L440'></a><a href='#L440'>440</a>
+<a name='L441'></a><a href='#L441'>441</a>
+<a name='L442'></a><a href='#L442'>442</a>
+<a name='L443'></a><a href='#L443'>443</a>
+<a name='L444'></a><a href='#L444'>444</a>
+<a name='L445'></a><a href='#L445'>445</a>
+<a name='L446'></a><a href='#L446'>446</a>
+<a name='L447'></a><a href='#L447'>447</a>
+<a name='L448'></a><a href='#L448'>448</a>
+<a name='L449'></a><a href='#L449'>449</a>
+<a name='L450'></a><a href='#L450'>450</a>
+<a name='L451'></a><a href='#L451'>451</a>
+<a name='L452'></a><a href='#L452'>452</a>
+<a name='L453'></a><a href='#L453'>453</a>
+<a name='L454'></a><a href='#L454'>454</a>
+<a name='L455'></a><a href='#L455'>455</a>
+<a name='L456'></a><a href='#L456'>456</a>
+<a name='L457'></a><a href='#L457'>457</a>
+<a name='L458'></a><a href='#L458'>458</a>
+<a name='L459'></a><a href='#L459'>459</a>
+<a name='L460'></a><a href='#L460'>460</a>
+<a name='L461'></a><a href='#L461'>461</a>
+<a name='L462'></a><a href='#L462'>462</a>
+<a name='L463'></a><a href='#L463'>463</a>
+<a name='L464'></a><a href='#L464'>464</a>
+<a name='L465'></a><a href='#L465'>465</a>
+<a name='L466'></a><a href='#L466'>466</a>
+<a name='L467'></a><a href='#L467'>467</a>
+<a name='L468'></a><a href='#L468'>468</a>
+<a name='L469'></a><a href='#L469'>469</a>
+<a name='L470'></a><a href='#L470'>470</a>
+<a name='L471'></a><a href='#L471'>471</a>
+<a name='L472'></a><a href='#L472'>472</a>
+<a name='L473'></a><a href='#L473'>473</a>
+<a name='L474'></a><a href='#L474'>474</a>
+<a name='L475'></a><a href='#L475'>475</a>
+<a name='L476'></a><a href='#L476'>476</a>
+<a name='L477'></a><a href='#L477'>477</a>
+<a name='L478'></a><a href='#L478'>478</a>
+<a name='L479'></a><a href='#L479'>479</a>
+<a name='L480'></a><a href='#L480'>480</a>
+<a name='L481'></a><a href='#L481'>481</a>
+<a name='L482'></a><a href='#L482'>482</a>
+<a name='L483'></a><a href='#L483'>483</a>
+<a name='L484'></a><a href='#L484'>484</a>
+<a name='L485'></a><a href='#L485'>485</a>
+<a name='L486'></a><a href='#L486'>486</a>
+<a name='L487'></a><a href='#L487'>487</a>
+<a name='L488'></a><a href='#L488'>488</a>
+<a name='L489'></a><a href='#L489'>489</a>
+<a name='L490'></a><a href='#L490'>490</a>
+<a name='L491'></a><a href='#L491'>491</a>
+<a name='L492'></a><a href='#L492'>492</a>
+<a name='L493'></a><a href='#L493'>493</a>
+<a name='L494'></a><a href='#L494'>494</a>
+<a name='L495'></a><a href='#L495'>495</a>
+<a name='L496'></a><a href='#L496'>496</a>
+<a name='L497'></a><a href='#L497'>497</a>
+<a name='L498'></a><a href='#L498'>498</a>
+<a name='L499'></a><a href='#L499'>499</a>
+<a name='L500'></a><a href='#L500'>500</a>
+<a name='L501'></a><a href='#L501'>501</a>
+<a name='L502'></a><a href='#L502'>502</a>
+<a name='L503'></a><a href='#L503'>503</a>
+<a name='L504'></a><a href='#L504'>504</a>
+<a name='L505'></a><a href='#L505'>505</a>
+<a name='L506'></a><a href='#L506'>506</a>
+<a name='L507'></a><a href='#L507'>507</a>
+<a name='L508'></a><a href='#L508'>508</a>
+<a name='L509'></a><a href='#L509'>509</a>
+<a name='L510'></a><a href='#L510'>510</a>
+<a name='L511'></a><a href='#L511'>511</a>
+<a name='L512'></a><a href='#L512'>512</a>
+<a name='L513'></a><a href='#L513'>513</a>
+<a name='L514'></a><a href='#L514'>514</a>
+<a name='L515'></a><a href='#L515'>515</a>
+<a name='L516'></a><a href='#L516'>516</a>
+<a name='L517'></a><a href='#L517'>517</a>
+<a name='L518'></a><a href='#L518'>518</a>
+<a name='L519'></a><a href='#L519'>519</a>
+<a name='L520'></a><a href='#L520'>520</a>
+<a name='L521'></a><a href='#L521'>521</a>
+<a name='L522'></a><a href='#L522'>522</a>
+<a name='L523'></a><a href='#L523'>523</a>
+<a name='L524'></a><a href='#L524'>524</a>
+<a name='L525'></a><a href='#L525'>525</a>
+<a name='L526'></a><a href='#L526'>526</a>
+<a name='L527'></a><a href='#L527'>527</a>
+<a name='L528'></a><a href='#L528'>528</a>
+<a name='L529'></a><a href='#L529'>529</a>
+<a name='L530'></a><a href='#L530'>530</a>
+<a name='L531'></a><a href='#L531'>531</a>
+<a name='L532'></a><a href='#L532'>532</a>
+<a name='L533'></a><a href='#L533'>533</a>
+<a name='L534'></a><a href='#L534'>534</a>
+<a name='L535'></a><a href='#L535'>535</a>
+<a name='L536'></a><a href='#L536'>536</a>
+<a name='L537'></a><a href='#L537'>537</a>
+<a name='L538'></a><a href='#L538'>538</a>
+<a name='L539'></a><a href='#L539'>539</a>
+<a name='L540'></a><a href='#L540'>540</a>
+<a name='L541'></a><a href='#L541'>541</a>
+<a name='L542'></a><a href='#L542'>542</a>
+<a name='L543'></a><a href='#L543'>543</a>
+<a name='L544'></a><a href='#L544'>544</a>
+<a name='L545'></a><a href='#L545'>545</a>
+<a name='L546'></a><a href='#L546'>546</a>
+<a name='L547'></a><a href='#L547'>547</a>
+<a name='L548'></a><a href='#L548'>548</a>
+<a name='L549'></a><a href='#L549'>549</a>
+<a name='L550'></a><a href='#L550'>550</a>
+<a name='L551'></a><a href='#L551'>551</a>
+<a name='L552'></a><a href='#L552'>552</a>
+<a name='L553'></a><a href='#L553'>553</a>
+<a name='L554'></a><a href='#L554'>554</a>
+<a name='L555'></a><a href='#L555'>555</a>
+<a name='L556'></a><a href='#L556'>556</a>
+<a name='L557'></a><a href='#L557'>557</a>
+<a name='L558'></a><a href='#L558'>558</a>
+<a name='L559'></a><a href='#L559'>559</a>
+<a name='L560'></a><a href='#L560'>560</a>
+<a name='L561'></a><a href='#L561'>561</a>
+<a name='L562'></a><a href='#L562'>562</a>
+<a name='L563'></a><a href='#L563'>563</a>
+<a name='L564'></a><a href='#L564'>564</a>
+<a name='L565'></a><a href='#L565'>565</a>
+<a name='L566'></a><a href='#L566'>566</a>
+<a name='L567'></a><a href='#L567'>567</a>
+<a name='L568'></a><a href='#L568'>568</a>
+<a name='L569'></a><a href='#L569'>569</a>
+<a name='L570'></a><a href='#L570'>570</a>
+<a name='L571'></a><a href='#L571'>571</a>
+<a name='L572'></a><a href='#L572'>572</a>
+<a name='L573'></a><a href='#L573'>573</a>
+<a name='L574'></a><a href='#L574'>574</a>
+<a name='L575'></a><a href='#L575'>575</a>
+<a name='L576'></a><a href='#L576'>576</a>
+<a name='L577'></a><a href='#L577'>577</a>
+<a name='L578'></a><a href='#L578'>578</a>
+<a name='L579'></a><a href='#L579'>579</a>
+<a name='L580'></a><a href='#L580'>580</a>
+<a name='L581'></a><a href='#L581'>581</a>
+<a name='L582'></a><a href='#L582'>582</a>
+<a name='L583'></a><a href='#L583'>583</a>
+<a name='L584'></a><a href='#L584'>584</a>
+<a name='L585'></a><a href='#L585'>585</a>
+<a name='L586'></a><a href='#L586'>586</a>
+<a name='L587'></a><a href='#L587'>587</a>
+<a name='L588'></a><a href='#L588'>588</a>
+<a name='L589'></a><a href='#L589'>589</a>
+<a name='L590'></a><a href='#L590'>590</a>
+<a name='L591'></a><a href='#L591'>591</a>
+<a name='L592'></a><a href='#L592'>592</a>
+<a name='L593'></a><a href='#L593'>593</a>
+<a name='L594'></a><a href='#L594'>594</a>
+<a name='L595'></a><a href='#L595'>595</a>
+<a name='L596'></a><a href='#L596'>596</a>
+<a name='L597'></a><a href='#L597'>597</a>
+<a name='L598'></a><a href='#L598'>598</a>
+<a name='L599'></a><a href='#L599'>599</a>
+<a name='L600'></a><a href='#L600'>600</a>
+<a name='L601'></a><a href='#L601'>601</a>
+<a name='L602'></a><a href='#L602'>602</a>
+<a name='L603'></a><a href='#L603'>603</a>
+<a name='L604'></a><a href='#L604'>604</a>
+<a name='L605'></a><a href='#L605'>605</a>
+<a name='L606'></a><a href='#L606'>606</a>
+<a name='L607'></a><a href='#L607'>607</a>
+<a name='L608'></a><a href='#L608'>608</a>
+<a name='L609'></a><a href='#L609'>609</a>
+<a name='L610'></a><a href='#L610'>610</a>
+<a name='L611'></a><a href='#L611'>611</a>
+<a name='L612'></a><a href='#L612'>612</a>
+<a name='L613'></a><a href='#L613'>613</a>
+<a name='L614'></a><a href='#L614'>614</a>
+<a name='L615'></a><a href='#L615'>615</a>
+<a name='L616'></a><a href='#L616'>616</a>
+<a name='L617'></a><a href='#L617'>617</a>
+<a name='L618'></a><a href='#L618'>618</a>
+<a name='L619'></a><a href='#L619'>619</a>
+<a name='L620'></a><a href='#L620'>620</a>
+<a name='L621'></a><a href='#L621'>621</a>
+<a name='L622'></a><a href='#L622'>622</a>
+<a name='L623'></a><a href='#L623'>623</a>
+<a name='L624'></a><a href='#L624'>624</a>
+<a name='L625'></a><a href='#L625'>625</a>
+<a name='L626'></a><a href='#L626'>626</a>
+<a name='L627'></a><a href='#L627'>627</a>
+<a name='L628'></a><a href='#L628'>628</a>
+<a name='L629'></a><a href='#L629'>629</a>
+<a name='L630'></a><a href='#L630'>630</a>
+<a name='L631'></a><a href='#L631'>631</a>
+<a name='L632'></a><a href='#L632'>632</a>
+<a name='L633'></a><a href='#L633'>633</a>
+<a name='L634'></a><a href='#L634'>634</a>
+<a name='L635'></a><a href='#L635'>635</a>
+<a name='L636'></a><a href='#L636'>636</a>
+<a name='L637'></a><a href='#L637'>637</a>
+<a name='L638'></a><a href='#L638'>638</a>
+<a name='L639'></a><a href='#L639'>639</a>
+<a name='L640'></a><a href='#L640'>640</a>
+<a name='L641'></a><a href='#L641'>641</a>
+<a name='L642'></a><a href='#L642'>642</a>
+<a name='L643'></a><a href='#L643'>643</a>
+<a name='L644'></a><a href='#L644'>644</a>
+<a name='L645'></a><a href='#L645'>645</a>
+<a name='L646'></a><a href='#L646'>646</a>
+<a name='L647'></a><a href='#L647'>647</a>
+<a name='L648'></a><a href='#L648'>648</a>
+<a name='L649'></a><a href='#L649'>649</a>
+<a name='L650'></a><a href='#L650'>650</a>
+<a name='L651'></a><a href='#L651'>651</a>
+<a name='L652'></a><a href='#L652'>652</a>
+<a name='L653'></a><a href='#L653'>653</a>
+<a name='L654'></a><a href='#L654'>654</a>
+<a name='L655'></a><a href='#L655'>655</a>
+<a name='L656'></a><a href='#L656'>656</a>
+<a name='L657'></a><a href='#L657'>657</a>
+<a name='L658'></a><a href='#L658'>658</a>
+<a name='L659'></a><a href='#L659'>659</a>
+<a name='L660'></a><a href='#L660'>660</a>
+<a name='L661'></a><a href='#L661'>661</a>
+<a name='L662'></a><a href='#L662'>662</a>
+<a name='L663'></a><a href='#L663'>663</a>
+<a name='L664'></a><a href='#L664'>664</a>
+<a name='L665'></a><a href='#L665'>665</a>
+<a name='L666'></a><a href='#L666'>666</a>
+<a name='L667'></a><a href='#L667'>667</a>
+<a name='L668'></a><a href='#L668'>668</a>
+<a name='L669'></a><a href='#L669'>669</a>
+<a name='L670'></a><a href='#L670'>670</a>
+<a name='L671'></a><a href='#L671'>671</a>
+<a name='L672'></a><a href='#L672'>672</a>
+<a name='L673'></a><a href='#L673'>673</a>
+<a name='L674'></a><a href='#L674'>674</a>
+<a name='L675'></a><a href='#L675'>675</a>
+<a name='L676'></a><a href='#L676'>676</a>
+<a name='L677'></a><a href='#L677'>677</a>
+<a name='L678'></a><a href='#L678'>678</a>
+<a name='L679'></a><a href='#L679'>679</a>
+<a name='L680'></a><a href='#L680'>680</a>
+<a name='L681'></a><a href='#L681'>681</a>
+<a name='L682'></a><a href='#L682'>682</a>
+<a name='L683'></a><a href='#L683'>683</a>
+<a name='L684'></a><a href='#L684'>684</a>
+<a name='L685'></a><a href='#L685'>685</a>
+<a name='L686'></a><a href='#L686'>686</a>
+<a name='L687'></a><a href='#L687'>687</a>
+<a name='L688'></a><a href='#L688'>688</a>
+<a name='L689'></a><a href='#L689'>689</a>
+<a name='L690'></a><a href='#L690'>690</a>
+<a name='L691'></a><a href='#L691'>691</a>
+<a name='L692'></a><a href='#L692'>692</a>
+<a name='L693'></a><a href='#L693'>693</a>
+<a name='L694'></a><a href='#L694'>694</a>
+<a name='L695'></a><a href='#L695'>695</a>
+<a name='L696'></a><a href='#L696'>696</a>
+<a name='L697'></a><a href='#L697'>697</a>
+<a name='L698'></a><a href='#L698'>698</a>
+<a name='L699'></a><a href='#L699'>699</a>
+<a name='L700'></a><a href='#L700'>700</a>
+<a name='L701'></a><a href='#L701'>701</a>
+<a name='L702'></a><a href='#L702'>702</a>
+<a name='L703'></a><a href='#L703'>703</a>
+<a name='L704'></a><a href='#L704'>704</a>
+<a name='L705'></a><a href='#L705'>705</a>
+<a name='L706'></a><a href='#L706'>706</a>
+<a name='L707'></a><a href='#L707'>707</a>
+<a name='L708'></a><a href='#L708'>708</a>
+<a name='L709'></a><a href='#L709'>709</a>
+<a name='L710'></a><a href='#L710'>710</a>
+<a name='L711'></a><a href='#L711'>711</a>
+<a name='L712'></a><a href='#L712'>712</a>
+<a name='L713'></a><a href='#L713'>713</a>
+<a name='L714'></a><a href='#L714'>714</a>
+<a name='L715'></a><a href='#L715'>715</a>
+<a name='L716'></a><a href='#L716'>716</a>
+<a name='L717'></a><a href='#L717'>717</a>
+<a name='L718'></a><a href='#L718'>718</a>
+<a name='L719'></a><a href='#L719'>719</a>
+<a name='L720'></a><a href='#L720'>720</a>
+<a name='L721'></a><a href='#L721'>721</a>
+<a name='L722'></a><a href='#L722'>722</a>
+<a name='L723'></a><a href='#L723'>723</a>
+<a name='L724'></a><a href='#L724'>724</a>
+<a name='L725'></a><a href='#L725'>725</a>
+<a name='L726'></a><a href='#L726'>726</a>
+<a name='L727'></a><a href='#L727'>727</a>
+<a name='L728'></a><a href='#L728'>728</a>
+<a name='L729'></a><a href='#L729'>729</a>
+<a name='L730'></a><a href='#L730'>730</a>
+<a name='L731'></a><a href='#L731'>731</a>
+<a name='L732'></a><a href='#L732'>732</a>
+<a name='L733'></a><a href='#L733'>733</a>
+<a name='L734'></a><a href='#L734'>734</a>
+<a name='L735'></a><a href='#L735'>735</a>
+<a name='L736'></a><a href='#L736'>736</a>
+<a name='L737'></a><a href='#L737'>737</a>
+<a name='L738'></a><a href='#L738'>738</a>
+<a name='L739'></a><a href='#L739'>739</a>
+<a name='L740'></a><a href='#L740'>740</a>
+<a name='L741'></a><a href='#L741'>741</a>
+<a name='L742'></a><a href='#L742'>742</a>
+<a name='L743'></a><a href='#L743'>743</a>
+<a name='L744'></a><a href='#L744'>744</a>
+<a name='L745'></a><a href='#L745'>745</a>
+<a name='L746'></a><a href='#L746'>746</a>
+<a name='L747'></a><a href='#L747'>747</a>
+<a name='L748'></a><a href='#L748'>748</a>
+<a name='L749'></a><a href='#L749'>749</a>
+<a name='L750'></a><a href='#L750'>750</a>
+<a name='L751'></a><a href='#L751'>751</a>
+<a name='L752'></a><a href='#L752'>752</a>
+<a name='L753'></a><a href='#L753'>753</a>
+<a name='L754'></a><a href='#L754'>754</a>
+<a name='L755'></a><a href='#L755'>755</a>
+<a name='L756'></a><a href='#L756'>756</a>
+<a name='L757'></a><a href='#L757'>757</a>
+<a name='L758'></a><a href='#L758'>758</a>
+<a name='L759'></a><a href='#L759'>759</a>
+<a name='L760'></a><a href='#L760'>760</a>
+<a name='L761'></a><a href='#L761'>761</a>
+<a name='L762'></a><a href='#L762'>762</a>
+<a name='L763'></a><a href='#L763'>763</a>
+<a name='L764'></a><a href='#L764'>764</a>
+<a name='L765'></a><a href='#L765'>765</a>
+<a name='L766'></a><a href='#L766'>766</a>
+<a name='L767'></a><a href='#L767'>767</a>
+<a name='L768'></a><a href='#L768'>768</a>
+<a name='L769'></a><a href='#L769'>769</a>
+<a name='L770'></a><a href='#L770'>770</a>
+<a name='L771'></a><a href='#L771'>771</a>
+<a name='L772'></a><a href='#L772'>772</a>
+<a name='L773'></a><a href='#L773'>773</a>
+<a name='L774'></a><a href='#L774'>774</a>
+<a name='L775'></a><a href='#L775'>775</a>
+<a name='L776'></a><a href='#L776'>776</a>
+<a name='L777'></a><a href='#L777'>777</a>
+<a name='L778'></a><a href='#L778'>778</a>
+<a name='L779'></a><a href='#L779'>779</a>
+<a name='L780'></a><a href='#L780'>780</a>
+<a name='L781'></a><a href='#L781'>781</a>
+<a name='L782'></a><a href='#L782'>782</a>
+<a name='L783'></a><a href='#L783'>783</a>
+<a name='L784'></a><a href='#L784'>784</a>
+<a name='L785'></a><a href='#L785'>785</a>
+<a name='L786'></a><a href='#L786'>786</a>
+<a name='L787'></a><a href='#L787'>787</a>
+<a name='L788'></a><a href='#L788'>788</a>
+<a name='L789'></a><a href='#L789'>789</a>
+<a name='L790'></a><a href='#L790'>790</a>
+<a name='L791'></a><a href='#L791'>791</a>
+<a name='L792'></a><a href='#L792'>792</a>
+<a name='L793'></a><a href='#L793'>793</a>
+<a name='L794'></a><a href='#L794'>794</a>
+<a name='L795'></a><a href='#L795'>795</a>
+<a name='L796'></a><a href='#L796'>796</a>
+<a name='L797'></a><a href='#L797'>797</a>
+<a name='L798'></a><a href='#L798'>798</a>
+<a name='L799'></a><a href='#L799'>799</a>
+<a name='L800'></a><a href='#L800'>800</a>
+<a name='L801'></a><a href='#L801'>801</a>
+<a name='L802'></a><a href='#L802'>802</a>
+<a name='L803'></a><a href='#L803'>803</a>
+<a name='L804'></a><a href='#L804'>804</a>
+<a name='L805'></a><a href='#L805'>805</a>
+<a name='L806'></a><a href='#L806'>806</a>
+<a name='L807'></a><a href='#L807'>807</a>
+<a name='L808'></a><a href='#L808'>808</a>
+<a name='L809'></a><a href='#L809'>809</a>
+<a name='L810'></a><a href='#L810'>810</a>
+<a name='L811'></a><a href='#L811'>811</a>
+<a name='L812'></a><a href='#L812'>812</a>
+<a name='L813'></a><a href='#L813'>813</a>
+<a name='L814'></a><a href='#L814'>814</a>
+<a name='L815'></a><a href='#L815'>815</a>
+<a name='L816'></a><a href='#L816'>816</a>
+<a name='L817'></a><a href='#L817'>817</a>
+<a name='L818'></a><a href='#L818'>818</a>
+<a name='L819'></a><a href='#L819'>819</a>
+<a name='L820'></a><a href='#L820'>820</a>
+<a name='L821'></a><a href='#L821'>821</a>
+<a name='L822'></a><a href='#L822'>822</a>
+<a name='L823'></a><a href='#L823'>823</a>
+<a name='L824'></a><a href='#L824'>824</a>
+<a name='L825'></a><a href='#L825'>825</a>
+<a name='L826'></a><a href='#L826'>826</a>
+<a name='L827'></a><a href='#L827'>827</a>
+<a name='L828'></a><a href='#L828'>828</a>
+<a name='L829'></a><a href='#L829'>829</a>
+<a name='L830'></a><a href='#L830'>830</a>
+<a name='L831'></a><a href='#L831'>831</a>
+<a name='L832'></a><a href='#L832'>832</a>
+<a name='L833'></a><a href='#L833'>833</a>
+<a name='L834'></a><a href='#L834'>834</a>
+<a name='L835'></a><a href='#L835'>835</a>
+<a name='L836'></a><a href='#L836'>836</a>
+<a name='L837'></a><a href='#L837'>837</a>
+<a name='L838'></a><a href='#L838'>838</a>
+<a name='L839'></a><a href='#L839'>839</a>
+<a name='L840'></a><a href='#L840'>840</a>
+<a name='L841'></a><a href='#L841'>841</a>
+<a name='L842'></a><a href='#L842'>842</a>
+<a name='L843'></a><a href='#L843'>843</a>
+<a name='L844'></a><a href='#L844'>844</a>
+<a name='L845'></a><a href='#L845'>845</a>
+<a name='L846'></a><a href='#L846'>846</a>
+<a name='L847'></a><a href='#L847'>847</a>
+<a name='L848'></a><a href='#L848'>848</a>
+<a name='L849'></a><a href='#L849'>849</a>
+<a name='L850'></a><a href='#L850'>850</a>
+<a name='L851'></a><a href='#L851'>851</a>
+<a name='L852'></a><a href='#L852'>852</a>
+<a name='L853'></a><a href='#L853'>853</a>
+<a name='L854'></a><a href='#L854'>854</a>
+<a name='L855'></a><a href='#L855'>855</a>
+<a name='L856'></a><a href='#L856'>856</a>
+<a name='L857'></a><a href='#L857'>857</a>
+<a name='L858'></a><a href='#L858'>858</a>
+<a name='L859'></a><a href='#L859'>859</a>
+<a name='L860'></a><a href='#L860'>860</a>
+<a name='L861'></a><a href='#L861'>861</a>
+<a name='L862'></a><a href='#L862'>862</a>
+<a name='L863'></a><a href='#L863'>863</a>
+<a name='L864'></a><a href='#L864'>864</a>
+<a name='L865'></a><a href='#L865'>865</a>
+<a name='L866'></a><a href='#L866'>866</a>
+<a name='L867'></a><a href='#L867'>867</a>
+<a name='L868'></a><a href='#L868'>868</a>
+<a name='L869'></a><a href='#L869'>869</a>
+<a name='L870'></a><a href='#L870'>870</a>
+<a name='L871'></a><a href='#L871'>871</a>
+<a name='L872'></a><a href='#L872'>872</a>
+<a name='L873'></a><a href='#L873'>873</a>
+<a name='L874'></a><a href='#L874'>874</a>
+<a name='L875'></a><a href='#L875'>875</a>
+<a name='L876'></a><a href='#L876'>876</a>
+<a name='L877'></a><a href='#L877'>877</a>
+<a name='L878'></a><a href='#L878'>878</a>
+<a name='L879'></a><a href='#L879'>879</a>
+<a name='L880'></a><a href='#L880'>880</a>
+<a name='L881'></a><a href='#L881'>881</a>
+<a name='L882'></a><a href='#L882'>882</a>
+<a name='L883'></a><a href='#L883'>883</a>
+<a name='L884'></a><a href='#L884'>884</a>
+<a name='L885'></a><a href='#L885'>885</a>
+<a name='L886'></a><a href='#L886'>886</a>
+<a name='L887'></a><a href='#L887'>887</a>
+<a name='L888'></a><a href='#L888'>888</a>
+<a name='L889'></a><a href='#L889'>889</a>
+<a name='L890'></a><a href='#L890'>890</a>
+<a name='L891'></a><a href='#L891'>891</a>
+<a name='L892'></a><a href='#L892'>892</a>
+<a name='L893'></a><a href='#L893'>893</a>
+<a name='L894'></a><a href='#L894'>894</a>
+<a name='L895'></a><a href='#L895'>895</a>
+<a name='L896'></a><a href='#L896'>896</a>
+<a name='L897'></a><a href='#L897'>897</a>
+<a name='L898'></a><a href='#L898'>898</a>
+<a name='L899'></a><a href='#L899'>899</a>
+<a name='L900'></a><a href='#L900'>900</a>
+<a name='L901'></a><a href='#L901'>901</a>
+<a name='L902'></a><a href='#L902'>902</a>
+<a name='L903'></a><a href='#L903'>903</a>
+<a name='L904'></a><a href='#L904'>904</a>
+<a name='L905'></a><a href='#L905'>905</a>
+<a name='L906'></a><a href='#L906'>906</a>
+<a name='L907'></a><a href='#L907'>907</a>
+<a name='L908'></a><a href='#L908'>908</a>
+<a name='L909'></a><a href='#L909'>909</a>
+<a name='L910'></a><a href='#L910'>910</a>
+<a name='L911'></a><a href='#L911'>911</a>
+<a name='L912'></a><a href='#L912'>912</a>
+<a name='L913'></a><a href='#L913'>913</a>
+<a name='L914'></a><a href='#L914'>914</a>
+<a name='L915'></a><a href='#L915'>915</a>
+<a name='L916'></a><a href='#L916'>916</a>
+<a name='L917'></a><a href='#L917'>917</a>
+<a name='L918'></a><a href='#L918'>918</a>
+<a name='L919'></a><a href='#L919'>919</a>
+<a name='L920'></a><a href='#L920'>920</a>
+<a name='L921'></a><a href='#L921'>921</a>
+<a name='L922'></a><a href='#L922'>922</a>
+<a name='L923'></a><a href='#L923'>923</a>
+<a name='L924'></a><a href='#L924'>924</a>
+<a name='L925'></a><a href='#L925'>925</a>
+<a name='L926'></a><a href='#L926'>926</a>
+<a name='L927'></a><a href='#L927'>927</a>
+<a name='L928'></a><a href='#L928'>928</a>
+<a name='L929'></a><a href='#L929'>929</a>
+<a name='L930'></a><a href='#L930'>930</a>
+<a name='L931'></a><a href='#L931'>931</a>
+<a name='L932'></a><a href='#L932'>932</a>
+<a name='L933'></a><a href='#L933'>933</a>
+<a name='L934'></a><a href='#L934'>934</a>
+<a name='L935'></a><a href='#L935'>935</a>
+<a name='L936'></a><a href='#L936'>936</a>
+<a name='L937'></a><a href='#L937'>937</a>
+<a name='L938'></a><a href='#L938'>938</a>
+<a name='L939'></a><a href='#L939'>939</a>
+<a name='L940'></a><a href='#L940'>940</a>
+<a name='L941'></a><a href='#L941'>941</a>
+<a name='L942'></a><a href='#L942'>942</a>
+<a name='L943'></a><a href='#L943'>943</a>
+<a name='L944'></a><a href='#L944'>944</a>
+<a name='L945'></a><a href='#L945'>945</a>
+<a name='L946'></a><a href='#L946'>946</a>
+<a name='L947'></a><a href='#L947'>947</a>
+<a name='L948'></a><a href='#L948'>948</a>
+<a name='L949'></a><a href='#L949'>949</a>
+<a name='L950'></a><a href='#L950'>950</a>
+<a name='L951'></a><a href='#L951'>951</a>
+<a name='L952'></a><a href='#L952'>952</a>
+<a name='L953'></a><a href='#L953'>953</a>
+<a name='L954'></a><a href='#L954'>954</a>
+<a name='L955'></a><a href='#L955'>955</a>
+<a name='L956'></a><a href='#L956'>956</a>
+<a name='L957'></a><a href='#L957'>957</a>
+<a name='L958'></a><a href='#L958'>958</a>
+<a name='L959'></a><a href='#L959'>959</a>
+<a name='L960'></a><a href='#L960'>960</a>
+<a name='L961'></a><a href='#L961'>961</a>
+<a name='L962'></a><a href='#L962'>962</a>
+<a name='L963'></a><a href='#L963'>963</a>
+<a name='L964'></a><a href='#L964'>964</a>
+<a name='L965'></a><a href='#L965'>965</a>
+<a name='L966'></a><a href='#L966'>966</a>
+<a name='L967'></a><a href='#L967'>967</a>
+<a name='L968'></a><a href='#L968'>968</a>
+<a name='L969'></a><a href='#L969'>969</a>
+<a name='L970'></a><a href='#L970'>970</a>
+<a name='L971'></a><a href='#L971'>971</a>
+<a name='L972'></a><a href='#L972'>972</a>
+<a name='L973'></a><a href='#L973'>973</a>
+<a name='L974'></a><a href='#L974'>974</a>
+<a name='L975'></a><a href='#L975'>975</a>
+<a name='L976'></a><a href='#L976'>976</a>
+<a name='L977'></a><a href='#L977'>977</a>
+<a name='L978'></a><a href='#L978'>978</a>
+<a name='L979'></a><a href='#L979'>979</a>
+<a name='L980'></a><a href='#L980'>980</a>
+<a name='L981'></a><a href='#L981'>981</a>
+<a name='L982'></a><a href='#L982'>982</a>
+<a name='L983'></a><a href='#L983'>983</a>
+<a name='L984'></a><a href='#L984'>984</a>
+<a name='L985'></a><a href='#L985'>985</a>
+<a name='L986'></a><a href='#L986'>986</a>
+<a name='L987'></a><a href='#L987'>987</a>
+<a name='L988'></a><a href='#L988'>988</a>
+<a name='L989'></a><a href='#L989'>989</a>
+<a name='L990'></a><a href='#L990'>990</a>
+<a name='L991'></a><a href='#L991'>991</a>
+<a name='L992'></a><a href='#L992'>992</a>
+<a name='L993'></a><a href='#L993'>993</a>
+<a name='L994'></a><a href='#L994'>994</a>
+<a name='L995'></a><a href='#L995'>995</a>
+<a name='L996'></a><a href='#L996'>996</a>
+<a name='L997'></a><a href='#L997'>997</a>
+<a name='L998'></a><a href='#L998'>998</a>
+<a name='L999'></a><a href='#L999'>999</a>
+<a name='L1000'></a><a href='#L1000'>1000</a>
+<a name='L1001'></a><a href='#L1001'>1001</a>
+<a name='L1002'></a><a href='#L1002'>1002</a>
+<a name='L1003'></a><a href='#L1003'>1003</a>
+<a name='L1004'></a><a href='#L1004'>1004</a>
+<a name='L1005'></a><a href='#L1005'>1005</a>
+<a name='L1006'></a><a href='#L1006'>1006</a>
+<a name='L1007'></a><a href='#L1007'>1007</a>
+<a name='L1008'></a><a href='#L1008'>1008</a>
+<a name='L1009'></a><a href='#L1009'>1009</a>
+<a name='L1010'></a><a href='#L1010'>1010</a>
+<a name='L1011'></a><a href='#L1011'>1011</a>
+<a name='L1012'></a><a href='#L1012'>1012</a>
+<a name='L1013'></a><a href='#L1013'>1013</a>
+<a name='L1014'></a><a href='#L1014'>1014</a>
+<a name='L1015'></a><a href='#L1015'>1015</a>
+<a name='L1016'></a><a href='#L1016'>1016</a>
+<a name='L1017'></a><a href='#L1017'>1017</a>
+<a name='L1018'></a><a href='#L1018'>1018</a>
+<a name='L1019'></a><a href='#L1019'>1019</a>
+<a name='L1020'></a><a href='#L1020'>1020</a>
+<a name='L1021'></a><a href='#L1021'>1021</a>
+<a name='L1022'></a><a href='#L1022'>1022</a>
+<a name='L1023'></a><a href='#L1023'>1023</a>
+<a name='L1024'></a><a href='#L1024'>1024</a>
+<a name='L1025'></a><a href='#L1025'>1025</a>
+<a name='L1026'></a><a href='#L1026'>1026</a>
+<a name='L1027'></a><a href='#L1027'>1027</a>
+<a name='L1028'></a><a href='#L1028'>1028</a>
+<a name='L1029'></a><a href='#L1029'>1029</a>
+<a name='L1030'></a><a href='#L1030'>1030</a>
+<a name='L1031'></a><a href='#L1031'>1031</a>
+<a name='L1032'></a><a href='#L1032'>1032</a>
+<a name='L1033'></a><a href='#L1033'>1033</a>
+<a name='L1034'></a><a href='#L1034'>1034</a>
+<a name='L1035'></a><a href='#L1035'>1035</a>
+<a name='L1036'></a><a href='#L1036'>1036</a>
+<a name='L1037'></a><a href='#L1037'>1037</a>
+<a name='L1038'></a><a href='#L1038'>1038</a>
+<a name='L1039'></a><a href='#L1039'>1039</a>
+<a name='L1040'></a><a href='#L1040'>1040</a>
+<a name='L1041'></a><a href='#L1041'>1041</a>
+<a name='L1042'></a><a href='#L1042'>1042</a>
+<a name='L1043'></a><a href='#L1043'>1043</a>
+<a name='L1044'></a><a href='#L1044'>1044</a>
+<a name='L1045'></a><a href='#L1045'>1045</a>
+<a name='L1046'></a><a href='#L1046'>1046</a>
+<a name='L1047'></a><a href='#L1047'>1047</a>
+<a name='L1048'></a><a href='#L1048'>1048</a>
+<a name='L1049'></a><a href='#L1049'>1049</a>
+<a name='L1050'></a><a href='#L1050'>1050</a>
+<a name='L1051'></a><a href='#L1051'>1051</a>
+<a name='L1052'></a><a href='#L1052'>1052</a>
+<a name='L1053'></a><a href='#L1053'>1053</a>
+<a name='L1054'></a><a href='#L1054'>1054</a>
+<a name='L1055'></a><a href='#L1055'>1055</a>
+<a name='L1056'></a><a href='#L1056'>1056</a>
+<a name='L1057'></a><a href='#L1057'>1057</a>
+<a name='L1058'></a><a href='#L1058'>1058</a>
+<a name='L1059'></a><a href='#L1059'>1059</a>
+<a name='L1060'></a><a href='#L1060'>1060</a>
+<a name='L1061'></a><a href='#L1061'>1061</a>
+<a name='L1062'></a><a href='#L1062'>1062</a>
+<a name='L1063'></a><a href='#L1063'>1063</a>
+<a name='L1064'></a><a href='#L1064'>1064</a>
+<a name='L1065'></a><a href='#L1065'>1065</a>
+<a name='L1066'></a><a href='#L1066'>1066</a>
+<a name='L1067'></a><a href='#L1067'>1067</a>
+<a name='L1068'></a><a href='#L1068'>1068</a>
+<a name='L1069'></a><a href='#L1069'>1069</a>
+<a name='L1070'></a><a href='#L1070'>1070</a>
+<a name='L1071'></a><a href='#L1071'>1071</a>
+<a name='L1072'></a><a href='#L1072'>1072</a>
+<a name='L1073'></a><a href='#L1073'>1073</a>
+<a name='L1074'></a><a href='#L1074'>1074</a>
+<a name='L1075'></a><a href='#L1075'>1075</a>
+<a name='L1076'></a><a href='#L1076'>1076</a>
+<a name='L1077'></a><a href='#L1077'>1077</a>
+<a name='L1078'></a><a href='#L1078'>1078</a>
+<a name='L1079'></a><a href='#L1079'>1079</a>
+<a name='L1080'></a><a href='#L1080'>1080</a>
+<a name='L1081'></a><a href='#L1081'>1081</a>
+<a name='L1082'></a><a href='#L1082'>1082</a>
+<a name='L1083'></a><a href='#L1083'>1083</a>
+<a name='L1084'></a><a href='#L1084'>1084</a>
+<a name='L1085'></a><a href='#L1085'>1085</a>
+<a name='L1086'></a><a href='#L1086'>1086</a>
+<a name='L1087'></a><a href='#L1087'>1087</a>
+<a name='L1088'></a><a href='#L1088'>1088</a>
+<a name='L1089'></a><a href='#L1089'>1089</a>
+<a name='L1090'></a><a href='#L1090'>1090</a>
+<a name='L1091'></a><a href='#L1091'>1091</a>
+<a name='L1092'></a><a href='#L1092'>1092</a>
+<a name='L1093'></a><a href='#L1093'>1093</a>
+<a name='L1094'></a><a href='#L1094'>1094</a>
+<a name='L1095'></a><a href='#L1095'>1095</a>
+<a name='L1096'></a><a href='#L1096'>1096</a>
+<a name='L1097'></a><a href='#L1097'>1097</a>
+<a name='L1098'></a><a href='#L1098'>1098</a>
+<a name='L1099'></a><a href='#L1099'>1099</a>
+<a name='L1100'></a><a href='#L1100'>1100</a>
+<a name='L1101'></a><a href='#L1101'>1101</a>
+<a name='L1102'></a><a href='#L1102'>1102</a>
+<a name='L1103'></a><a href='#L1103'>1103</a>
+<a name='L1104'></a><a href='#L1104'>1104</a>
+<a name='L1105'></a><a href='#L1105'>1105</a>
+<a name='L1106'></a><a href='#L1106'>1106</a>
+<a name='L1107'></a><a href='#L1107'>1107</a>
+<a name='L1108'></a><a href='#L1108'>1108</a>
+<a name='L1109'></a><a href='#L1109'>1109</a>
+<a name='L1110'></a><a href='#L1110'>1110</a>
+<a name='L1111'></a><a href='#L1111'>1111</a>
+<a name='L1112'></a><a href='#L1112'>1112</a>
+<a name='L1113'></a><a href='#L1113'>1113</a>
+<a name='L1114'></a><a href='#L1114'>1114</a>
+<a name='L1115'></a><a href='#L1115'>1115</a>
+<a name='L1116'></a><a href='#L1116'>1116</a>
+<a name='L1117'></a><a href='#L1117'>1117</a>
+<a name='L1118'></a><a href='#L1118'>1118</a>
+<a name='L1119'></a><a href='#L1119'>1119</a>
+<a name='L1120'></a><a href='#L1120'>1120</a>
+<a name='L1121'></a><a href='#L1121'>1121</a>
+<a name='L1122'></a><a href='#L1122'>1122</a>
+<a name='L1123'></a><a href='#L1123'>1123</a>
+<a name='L1124'></a><a href='#L1124'>1124</a>
+<a name='L1125'></a><a href='#L1125'>1125</a>
+<a name='L1126'></a><a href='#L1126'>1126</a>
+<a name='L1127'></a><a href='#L1127'>1127</a>
+<a name='L1128'></a><a href='#L1128'>1128</a>
+<a name='L1129'></a><a href='#L1129'>1129</a>
+<a name='L1130'></a><a href='#L1130'>1130</a>
+<a name='L1131'></a><a href='#L1131'>1131</a>
+<a name='L1132'></a><a href='#L1132'>1132</a>
+<a name='L1133'></a><a href='#L1133'>1133</a>
+<a name='L1134'></a><a href='#L1134'>1134</a>
+<a name='L1135'></a><a href='#L1135'>1135</a>
+<a name='L1136'></a><a href='#L1136'>1136</a>
+<a name='L1137'></a><a href='#L1137'>1137</a>
+<a name='L1138'></a><a href='#L1138'>1138</a>
+<a name='L1139'></a><a href='#L1139'>1139</a>
+<a name='L1140'></a><a href='#L1140'>1140</a>
+<a name='L1141'></a><a href='#L1141'>1141</a>
+<a name='L1142'></a><a href='#L1142'>1142</a>
+<a name='L1143'></a><a href='#L1143'>1143</a>
+<a name='L1144'></a><a href='#L1144'>1144</a>
+<a name='L1145'></a><a href='#L1145'>1145</a>
+<a name='L1146'></a><a href='#L1146'>1146</a>
+<a name='L1147'></a><a href='#L1147'>1147</a>
+<a name='L1148'></a><a href='#L1148'>1148</a>
+<a name='L1149'></a><a href='#L1149'>1149</a>
+<a name='L1150'></a><a href='#L1150'>1150</a>
+<a name='L1151'></a><a href='#L1151'>1151</a>
+<a name='L1152'></a><a href='#L1152'>1152</a>
+<a name='L1153'></a><a href='#L1153'>1153</a>
+<a name='L1154'></a><a href='#L1154'>1154</a>
+<a name='L1155'></a><a href='#L1155'>1155</a>
+<a name='L1156'></a><a href='#L1156'>1156</a>
+<a name='L1157'></a><a href='#L1157'>1157</a>
+<a name='L1158'></a><a href='#L1158'>1158</a>
+<a name='L1159'></a><a href='#L1159'>1159</a>
+<a name='L1160'></a><a href='#L1160'>1160</a>
+<a name='L1161'></a><a href='#L1161'>1161</a>
+<a name='L1162'></a><a href='#L1162'>1162</a>
+<a name='L1163'></a><a href='#L1163'>1163</a>
+<a name='L1164'></a><a href='#L1164'>1164</a>
+<a name='L1165'></a><a href='#L1165'>1165</a>
+<a name='L1166'></a><a href='#L1166'>1166</a>
+<a name='L1167'></a><a href='#L1167'>1167</a>
+<a name='L1168'></a><a href='#L1168'>1168</a>
+<a name='L1169'></a><a href='#L1169'>1169</a>
+<a name='L1170'></a><a href='#L1170'>1170</a>
+<a name='L1171'></a><a href='#L1171'>1171</a>
+<a name='L1172'></a><a href='#L1172'>1172</a>
+<a name='L1173'></a><a href='#L1173'>1173</a>
+<a name='L1174'></a><a href='#L1174'>1174</a>
+<a name='L1175'></a><a href='#L1175'>1175</a>
+<a name='L1176'></a><a href='#L1176'>1176</a>
+<a name='L1177'></a><a href='#L1177'>1177</a>
+<a name='L1178'></a><a href='#L1178'>1178</a>
+<a name='L1179'></a><a href='#L1179'>1179</a>
+<a name='L1180'></a><a href='#L1180'>1180</a>
+<a name='L1181'></a><a href='#L1181'>1181</a>
+<a name='L1182'></a><a href='#L1182'>1182</a>
+<a name='L1183'></a><a href='#L1183'>1183</a>
+<a name='L1184'></a><a href='#L1184'>1184</a>
+<a name='L1185'></a><a href='#L1185'>1185</a>
+<a name='L1186'></a><a href='#L1186'>1186</a>
+<a name='L1187'></a><a href='#L1187'>1187</a>
+<a name='L1188'></a><a href='#L1188'>1188</a>
+<a name='L1189'></a><a href='#L1189'>1189</a>
+<a name='L1190'></a><a href='#L1190'>1190</a>
+<a name='L1191'></a><a href='#L1191'>1191</a>
+<a name='L1192'></a><a href='#L1192'>1192</a>
+<a name='L1193'></a><a href='#L1193'>1193</a>
+<a name='L1194'></a><a href='#L1194'>1194</a>
+<a name='L1195'></a><a href='#L1195'>1195</a>
+<a name='L1196'></a><a href='#L1196'>1196</a>
+<a name='L1197'></a><a href='#L1197'>1197</a>
+<a name='L1198'></a><a href='#L1198'>1198</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">19613x</span>
+<span class="cline-any cline-yes">19613x</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">19553x</span>
+<span class="cline-any cline-yes">19553x</span>
+<span class="cline-any cline-yes">19613x</span>
+<span class="cline-any cline-yes">19553x</span>
+<span class="cline-any cline-yes">19553x</span>
+<span class="cline-any cline-yes">19613x</span>
+<span class="cline-any cline-yes">19613x</span>
+<span class="cline-any cline-yes">19553x</span>
+<span class="cline-any cline-yes">19613x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">617347x</span>
+<span class="cline-any cline-yes">617347x</span>
+<span class="cline-any cline-yes">617347x</span>
+<span class="cline-any cline-yes">617347x</span>
+<span class="cline-any cline-yes">617347x</span>
+<span class="cline-any cline-yes">140532x</span>
+<span class="cline-any cline-yes">617347x</span>
+<span class="cline-any cline-yes">617347x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">401434x</span>
+<span class="cline-any cline-yes">401434x</span>
+<span class="cline-any cline-yes">401434x</span>
+<span class="cline-any cline-yes">401434x</span>
+<span class="cline-any cline-yes">401434x</span>
+<span class="cline-any cline-yes">401434x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">28721x</span>
+<span class="cline-any cline-yes">28721x</span>
+<span class="cline-any cline-yes">553982x</span>
+<span class="cline-any cline-yes">267844x</span>
+<span class="cline-any cline-yes">553982x</span>
+<span class="cline-any cline-yes">28721x</span>
+<span class="cline-any cline-yes">28721x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">376820x</span>
+<span class="cline-any cline-yes">376820x</span>
+<span class="cline-any cline-yes">376820x</span>
+<span class="cline-any cline-yes">376820x</span>
+<span class="cline-any cline-yes">354683x</span>
+<span class="cline-any cline-yes">354683x</span>
+<span class="cline-any cline-yes">354683x</span>
+<span class="cline-any cline-yes">354683x</span>
+<span class="cline-any cline-yes">1014x</span>
+<span class="cline-any cline-yes">1014x</span>
+<span class="cline-any cline-yes">1014x</span>
+<span class="cline-any cline-yes">354683x</span>
+<span class="cline-any cline-yes">354683x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">17914x</span>
+<span class="cline-any cline-yes">17914x</span>
+<span class="cline-any cline-yes">17914x</span>
+<span class="cline-any cline-yes">17914x</span>
+<span class="cline-any cline-yes">17914x</span>
+<span class="cline-any cline-yes">17914x</span>
+<span class="cline-any cline-yes">71591x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">71591x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">71591x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">71591x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">71591x</span>
+<span class="cline-any cline-yes">17912x</span>
+<span class="cline-any cline-yes">17914x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">17912x</span>
+<span class="cline-any cline-yes">17912x</span>
+<span class="cline-any cline-yes">17912x</span>
+<span class="cline-any cline-yes">17912x</span>
+<span class="cline-any cline-yes">71572x</span>
+<span class="cline-any cline-yes">71572x</span>
+<span class="cline-any cline-yes">71572x</span>
+<span class="cline-any cline-yes">71572x</span>
+<span class="cline-any cline-yes">71572x</span>
+<span class="cline-any cline-yes">71572x</span>
+<span class="cline-any cline-yes">1584x</span>
+<span class="cline-any cline-yes">71572x</span>
+<span class="cline-any cline-yes">71572x</span>
+<span class="cline-any cline-yes">71572x</span>
+<span class="cline-any cline-yes">71572x</span>
+<span class="cline-any cline-yes">17905x</span>
+<span class="cline-any cline-yes">17912x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">38099x</span>
+<span class="cline-any cline-yes">38099x</span>
+<span class="cline-any cline-yes">38099x</span>
+<span class="cline-any cline-yes">38099x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">31109x</span>
+<span class="cline-any cline-yes">31109x</span>
+<span class="cline-any cline-yes">186997x</span>
+<span class="cline-any cline-yes">2042x</span>
+<span class="cline-any cline-yes">2042x</span>
+<span class="cline-any cline-yes">77472x</span>
+<span class="cline-any cline-yes">41027x</span>
+<span class="cline-any cline-yes">2042x</span>
+<span class="cline-any cline-yes">186997x</span>
+<span class="cline-any cline-yes">186997x</span>
+<span class="cline-any cline-yes">5228x</span>
+<span class="cline-any cline-yes">5228x</span>
+<span class="cline-any cline-yes">1165x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">31109x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">29265x</span>
+<span class="cline-any cline-yes">29265x</span>
+<span class="cline-any cline-yes">29265x</span>
+<span class="cline-any cline-yes">29265x</span>
+<span class="cline-any cline-yes">165963x</span>
+<span class="cline-any cline-yes">165963x</span>
+<span class="cline-any cline-yes">25929x</span>
+<span class="cline-any cline-yes">29265x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">29420x</span>
+<span class="cline-any cline-yes">29420x</span>
+<span class="cline-any cline-yes">29420x</span>
+<span class="cline-any cline-yes">29420x</span>
+<span class="cline-any cline-yes">29420x</span>
+<span class="cline-any cline-yes">29420x</span>
+<span class="cline-any cline-yes">935x</span>
+<span class="cline-any cline-yes">935x</span>
+<span class="cline-any cline-yes">318x</span>
+<span class="cline-any cline-yes">29420x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">18957x</span>
+<span class="cline-any cline-yes">18957x</span>
+<span class="cline-any cline-yes">18957x</span>
+<span class="cline-any cline-yes">18957x</span>
+<span class="cline-any cline-yes">18957x</span>
+<span class="cline-any cline-yes">18957x</span>
+<span class="cline-any cline-yes">18957x</span>
+<span class="cline-any cline-yes">1985x</span>
+<span class="cline-any cline-yes">18957x</span>
+<span class="cline-any cline-yes">12241x</span>
+<span class="cline-any cline-yes">12241x</span>
+<span class="cline-any cline-yes">12241x</span>
+<span class="cline-any cline-yes">12241x</span>
+<span class="cline-any cline-yes">12100x</span>
+<span class="cline-any cline-yes">12100x</span>
+<span class="cline-any cline-yes">12100x</span>
+<span class="cline-any cline-yes">12241x</span>
+<span class="cline-any cline-yes">12241x</span>
+<span class="cline-any cline-yes">12241x</span>
+<span class="cline-any cline-yes">18957x</span>
+<span class="cline-any cline-yes">18957x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">8094x</span>
+<span class="cline-any cline-yes">8094x</span>
+<span class="cline-any cline-yes">8094x</span>
+<span class="cline-any cline-yes">8094x</span>
+<span class="cline-any cline-yes">8094x</span>
+<span class="cline-any cline-yes">8094x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">6495x</span>
+<span class="cline-any cline-yes">6495x</span>
+<span class="cline-any cline-yes">6495x</span>
+<span class="cline-any cline-yes">6495x</span>
+<span class="cline-any cline-yes">6495x</span>
+<span class="cline-any cline-yes">6495x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1599x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">24744x</span>
+<span class="cline-any cline-yes">24744x</span>
+<span class="cline-any cline-yes">24744x</span>
+<span class="cline-any cline-yes">17070x</span>
+<span class="cline-any cline-yes">24744x</span>
+<span class="cline-any cline-yes">24744x</span>
+<span class="cline-any cline-yes">874878x</span>
+<span class="cline-any cline-yes">510760x</span>
+<span class="cline-any cline-yes">510760x</span>
+<span class="cline-any cline-yes">874878x</span>
+<span class="cline-any cline-yes">15323x</span>
+<span class="cline-any cline-yes">15191x</span>
+<span class="cline-any cline-yes">15323x</span>
+<span class="cline-any cline-yes">15323x</span>
+<span class="cline-any cline-yes">510755x</span>
+<span class="cline-any cline-yes">16431x</span>
+<span class="cline-any cline-yes">24744x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">9000x</span>
+<span class="cline-any cline-yes">9000x</span>
+<span class="cline-any cline-yes">9000x</span>
+<span class="cline-any cline-yes">9000x</span>
+<span class="cline-any cline-yes">2399x</span>
+<span class="cline-any cline-yes">2399x</span>
+<span class="cline-any cline-yes">14742x</span>
+<span class="cline-any cline-yes">186654x</span>
+<span class="cline-any cline-yes">186654x</span>
+<span class="cline-any cline-yes">14611x</span>
+<span class="cline-any cline-yes">2268x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">9000x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">28634x</span>
+<span class="cline-any cline-yes">28634x</span>
+<span class="cline-any cline-yes">6972x</span>
+<span class="cline-any cline-yes">8869x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">22655x</span>
+<span class="cline-any cline-yes">22562x</span>
+<span class="cline-any cline-yes">22562x</span>
+<span class="cline-any cline-yes">22655x</span>
+<span class="cline-any cline-yes">22655x</span>
+<span class="cline-any cline-yes">282807x</span>
+<span class="cline-any cline-yes">282807x</span>
+<span class="cline-any cline-yes">2108221x</span>
+<span class="cline-any cline-yes">2108221x</span>
+<span class="cline-any cline-yes">387025x</span>
+<span class="cline-any cline-yes">2108221x</span>
+<span class="cline-any cline-yes">2108221x</span>
+<span class="cline-any cline-yes">2108221x</span>
+<span class="cline-any cline-yes">333402x</span>
+<span class="cline-any cline-yes">2108221x</span>
+<span class="cline-any cline-yes">43386x</span>
+<span class="cline-any cline-yes">2108221x</span>
+<span class="cline-any cline-yes">2108221x</span>
+<span class="cline-any cline-yes">2108221x</span>
+<span class="cline-any cline-yes">39932x</span>
+<span class="cline-any cline-yes">39932x</span>
+<span class="cline-any cline-yes">110959x</span>
+<span class="cline-any cline-yes">22562x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">4633x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">5753x</span>
+<span class="cline-any cline-yes">5753x</span>
+<span class="cline-any cline-yes">30095x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">5992x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">1514x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">183x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">182x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">149164x</span>
+<span class="cline-any cline-yes">149164x</span>
+<span class="cline-any cline-yes">149164x</span>
+<span class="cline-any cline-yes">149164x</span>
+<span class="cline-any cline-yes">95330x</span>
+<span class="cline-any cline-yes">149164x</span>
+<span class="cline-any cline-yes">88565x</span>
+<span class="cline-any cline-yes">149164x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">80873x</span>
+<span class="cline-any cline-yes">80873x</span>
+<span class="cline-any cline-yes">80873x</span>
+<span class="cline-any cline-yes">80873x</span>
+<span class="cline-any cline-yes">13460x</span>
+<span class="cline-any cline-yes">13460x</span>
+<span class="cline-any cline-yes">80630x</span>
+<span class="cline-any cline-yes">80630x</span>
+<span class="cline-any cline-yes">80630x</span>
+<span class="cline-any cline-yes">80630x</span>
+<span class="cline-any cline-yes">80630x</span>
+<span class="cline-any cline-yes">80630x</span>
+<span class="cline-any cline-yes">13460x</span>
+<span class="cline-any cline-yes">13460x</span>
+<span class="cline-any cline-yes">13460x</span>
+<span class="cline-any cline-yes">13460x</span>
+<span class="cline-any cline-yes">13460x</span>
+<span class="cline-any cline-yes">13460x</span>
+<span class="cline-any cline-yes">80873x</span>
+<span class="cline-any cline-yes">80873x</span>
+<span class="cline-any cline-yes">439466x</span>
+<span class="cline-any cline-yes">439466x</span>
+<span class="cline-any cline-yes">79668x</span>
+<span class="cline-any cline-yes">79668x</span>
+<span class="cline-any cline-yes">79668x</span>
+<span class="cline-any cline-yes">79668x</span>
+<span class="cline-any cline-yes">73262x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">1202x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">1202x</span>
+<span class="cline-any cline-yes">1205x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">2661x</span>
+<span class="cline-any cline-yes">2661x</span>
+<span class="cline-any cline-yes">2661x</span>
+<span class="cline-any cline-yes">1022x</span>
+<span class="cline-any cline-yes">2661x</span>
+<span class="cline-any cline-yes">1020x</span>
+<span class="cline-any cline-yes">400x</span>
+<span class="cline-any cline-yes">400x</span>
+<span class="cline-any cline-yes">400x</span>
+<span class="cline-any cline-yes">620x</span>
+<span class="cline-any cline-yes">620x</span>
+<span class="cline-any cline-yes">1020x</span>
+<span class="cline-any cline-yes">1020x</span>
+<span class="cline-any cline-yes">1640x</span>
+<span class="cline-any cline-yes">1640x</span>
+<span class="cline-any cline-yes">1580x</span>
+<span class="cline-any cline-yes">1640x</span>
+<span class="cline-any cline-yes">1640x</span>
+<span class="cline-any cline-yes">620x</span>
+<span class="cline-any cline-yes">620x</span>
+<span class="cline-any cline-yes">2661x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2661x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2661x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">7367x</span>
+<span class="cline-any cline-yes">7367x</span>
+<span class="cline-any cline-yes">7367x</span>
+<span class="cline-any cline-yes">7367x</span>
+<span class="cline-any cline-yes">7367x</span>
+<span class="cline-any cline-yes">7367x</span>
+<span class="cline-any cline-yes">7367x</span>
+<span class="cline-any cline-yes">16510x</span>
+<span class="cline-any cline-yes">16510x</span>
+<span class="cline-any cline-yes">16510x</span>
+<span class="cline-any cline-yes">657362x</span>
+<span class="cline-any cline-yes">657362x</span>
+<span class="cline-any cline-yes">657362x</span>
+<span class="cline-any cline-yes">16510x</span>
+<span class="cline-any cline-yes">320106x</span>
+<span class="cline-any cline-yes">320106x</span>
+<span class="cline-any cline-yes">320106x</span>
+<span class="cline-any cline-yes">320106x</span>
+<span class="cline-any cline-yes">16510x</span>
+<span class="cline-any cline-yes">16510x</span>
+<span class="cline-any cline-yes">16510x</span>
+<span class="cline-any cline-yes">16510x</span>
+<span class="cline-any cline-yes">16510x</span>
+<span class="cline-any cline-yes">7367x</span>
+<span class="cline-any cline-yes">7367x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">2854x</span>
+<span class="cline-any cline-yes">2854x</span>
+<span class="cline-any cline-yes">2854x</span>
+<span class="cline-any cline-yes">57160x</span>
+<span class="cline-any cline-yes">57160x</span>
+<span class="cline-any cline-yes">34190x</span>
+<span class="cline-any cline-yes">57160x</span>
+<span class="cline-any cline-yes">2854x</span>
+<span class="cline-any cline-yes">2854x</span>
+<span class="cline-any cline-yes">2842x</span>
+<span class="cline-any cline-yes">2842x</span>
+<span class="cline-any cline-yes">2842x</span>
+<span class="cline-any cline-yes">2842x</span>
+<span class="cline-any cline-yes">2842x</span>
+<span class="cline-any cline-yes">2854x</span>
+<span class="cline-any cline-yes">10749x</span>
+<span class="cline-any cline-yes">10749x</span>
+<span class="cline-any cline-yes">10749x</span>
+<span class="cline-any cline-yes">10749x</span>
+<span class="cline-any cline-yes">10749x</span>
+<span class="cline-any cline-yes">2842x</span>
+<span class="cline-any cline-yes">2854x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">22109x</span>
+<span class="cline-any cline-yes">22109x</span>
+<span class="cline-any cline-yes">22109x</span>
+<span class="cline-any cline-yes">22109x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">22109x</span>
+<span class="cline-any cline-yes">22109x</span>
+<span class="cline-any cline-yes">977544x</span>
+<span class="cline-any cline-yes">977544x</span>
+<span class="cline-any cline-yes">977544x</span>
+<span class="cline-any cline-yes">977544x</span>
+<span class="cline-any cline-yes">22109x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">752250x</span>
+<span class="cline-any cline-yes">1668668x</span>
+<span class="cline-any cline-yes">1668668x</span>
+<span class="cline-any cline-yes">752250x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">7030442x</span>
+<span class="cline-any cline-yes">7030442x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">351839x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">355643x</span>
+<span class="cline-any cline-yes">355643x</span>
+<span class="cline-any cline-yes">355643x</span>
+<span class="cline-any cline-yes">355643x</span>
+<span class="cline-any cline-yes">333383x</span>
+<span class="cline-any cline-yes">333383x</span>
+<span class="cline-any cline-yes">355643x</span>
+<span class="cline-any cline-yes">22260x</span>
+<span class="cline-any cline-yes">22260x</span>
+<span class="cline-any cline-yes">15342x</span>
+<span class="cline-any cline-yes">22260x</span>
+<span class="cline-any cline-yes">355643x</span>
+<span class="cline-any cline-yes">355643x</span>
+<span class="cline-any cline-yes">348725x</span>
+<span class="cline-any cline-yes">348725x</span>
+<span class="cline-any cline-yes">348725x</span>
+<span class="cline-any cline-yes">348725x</span>
+<span class="cline-any cline-yes">311980x</span>
+<span class="cline-any cline-yes">355643x</span>
+<span class="cline-any cline-yes">102822x</span>
+<span class="cline-any cline-yes">102822x</span>
+<span class="cline-any cline-yes">355643x</span>
+<span class="cline-any cline-yes">101223x</span>
+<span class="cline-any cline-yes">101223x</span>
+<span class="cline-any cline-yes">101223x</span>
+<span class="cline-any cline-yes">355643x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">101223x</span>
+<span class="cline-any cline-yes">101223x</span>
+<span class="cline-any cline-yes">101223x</span>
+<span class="cline-any cline-yes">101223x</span>
+<span class="cline-any cline-yes">101223x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">385222x</span>
+<span class="cline-any cline-yes">101223x</span>
+<span class="cline-any cline-yes">101223x</span>
+<span class="cline-any cline-yes">14011x</span>
+<span class="cline-any cline-yes">101223x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">356197x</span>
+<span class="cline-any cline-yes">356197x</span>
+<span class="cline-any cline-yes">4385x</span>
+<span class="cline-any cline-yes">4385x</span>
+<span class="cline-any cline-yes">356197x</span>
+<span class="cline-any cline-yes">356197x</span>
+<span class="cline-any cline-yes">3114x</span>
+<span class="cline-any cline-yes">3114x</span>
+<span class="cline-any cline-yes">3114x</span>
+<span class="cline-any cline-yes">3114x</span>
+<span class="cline-any cline-yes">356197x</span>
+<span class="cline-any cline-yes">356197x</span>
+<span class="cline-any cline-yes">356197x</span>
+<span class="cline-any cline-yes">2367x</span>
+<span class="cline-any cline-yes">356197x</span>
+<span class="cline-any cline-yes">18513x</span>
+<span class="cline-any cline-yes">18513x</span>
+<span class="cline-any cline-yes">18513x</span>
+<span class="cline-any cline-yes">18513x</span>
+<span class="cline-any cline-yes">2367x</span>
+<span class="cline-any cline-yes">356197x</span>
+<span class="cline-any cline-yes">356197x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">3207x</span>
+<span class="cline-any cline-yes">3207x</span>
+<span class="cline-any cline-yes">3207x</span>
+<span class="cline-any cline-yes">3207x</span>
+<span class="cline-any cline-yes">7277x</span>
+<span class="cline-any cline-yes">7277x</span>
+<span class="cline-any cline-yes">7277x</span>
+<span class="cline-any cline-yes">7277x</span>
+<span class="cline-any cline-yes">7277x</span>
+<span class="cline-any cline-yes">7277x</span>
+<span class="cline-any cline-yes">5978x</span>
+<span class="cline-any cline-yes">7277x</span>
+<span class="cline-any cline-yes">7277x</span>
+<span class="cline-any cline-yes">3207x</span>
+<span class="cline-any cline-yes">3207x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">2002x</span>
+<span class="cline-any cline-yes">2002x</span>
+<span class="cline-any cline-yes">2002x</span>
+<span class="cline-any cline-yes">590x</span>
+<span class="cline-any cline-yes">590x</span>
+<span class="cline-any cline-yes">2002x</span>
+<span class="cline-any cline-yes">3680x</span>
+<span class="cline-any cline-yes">12109x</span>
+<span class="cline-any cline-yes">12109x</span>
+<span class="cline-any cline-yes">12109x</span>
+<span class="cline-any cline-yes">3680x</span>
+<span class="cline-any cline-yes">590x</span>
+<span class="cline-any cline-yes">2002x</span>
+<span class="cline-any cline-yes">3207x</span>
+<span class="cline-any cline-yes">6798x</span>
+<span class="cline-any cline-yes">6798x</span>
+<span class="cline-any cline-yes">2704x</span>
+<span class="cline-any cline-yes">87x</span>
+<span class="cline-any cline-yes">2002x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">224865x</span>
+<span class="cline-any cline-yes">224865x</span>
+<span class="cline-any cline-yes">1065x</span>
+<span class="cline-any cline-yes">224865x</span>
+<span class="cline-any cline-yes">266x</span>
+<span class="cline-any cline-yes">266x</span>
+<span class="cline-any cline-yes">266x</span>
+<span class="cline-any cline-yes">224865x</span>
+<span class="cline-any cline-yes">536x</span>
+<span class="cline-any cline-yes">536x</span>
+<span class="cline-any cline-yes">276x</span>
+<span class="cline-any cline-yes">1065x</span>
+<span class="cline-any cline-yes">1065x</span>
+<span class="cline-any cline-yes">36166x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">454169x</span>
+<span class="cline-any cline-yes">454169x</span>
+<span class="cline-any cline-yes">434281x</span>
+<span class="cline-any cline-yes">434281x</span>
+<span class="cline-any cline-yes">64611x</span>
+<span class="cline-any cline-yes">64611x</span>
+<span class="cline-any cline-yes">434281x</span>
+<span class="cline-any cline-yes">454169x</span>
+<span class="cline-any cline-yes">962x</span>
+<span class="cline-any cline-yes">454169x</span>
+<span class="cline-any cline-yes">3919x</span>
+<span class="cline-any cline-yes">106x</span>
+<span class="cline-any cline-yes">106x</span>
+<span class="cline-any cline-yes">106x</span>
+<span class="cline-any cline-yes">3919x</span>
+<span class="cline-any cline-yes">856x</span>
+<span class="cline-any cline-yes">454169x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">631991x</span>
+<span class="cline-any cline-yes">631991x</span>
+<span class="cline-any cline-yes">619458x</span>
+<span class="cline-any cline-yes">619458x</span>
+<span class="cline-any cline-yes">631991x</span>
+<span class="cline-any cline-yes">631991x</span>
+<span class="cline-any cline-yes">426439x</span>
+<span class="cline-any cline-yes">791160x</span>
+<span class="cline-any cline-yes">145677x</span>
+<span class="cline-any cline-yes">145677x</span>
+<span class="cline-any cline-yes">426439x</span>
+<span class="cline-any cline-yes">631991x</span>
+<span class="cline-any cline-yes">973x</span>
+<span class="cline-any cline-yes">973x</span>
+<span class="cline-any cline-yes">973x</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">913x</span>
+<span class="cline-any cline-yes">631991x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">592x</span>
+<span class="cline-any cline-yes">592x</span>
+<span class="cline-any cline-yes">592x</span>
+<span class="cline-any cline-yes">592x</span>
+<span class="cline-any cline-yes">592x</span>
+<span class="cline-any cline-yes">40062x</span>
+<span class="cline-any cline-yes">40062x</span>
+<span class="cline-any cline-yes">40062x</span>
+<span class="cline-any cline-yes">592x</span>
+<span class="cline-any cline-yes">592x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">6140x</span>
+<span class="cline-any cline-yes">6140x</span>
+<span class="cline-any cline-yes">6140x</span>
+<span class="cline-any cline-yes">6140x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1262x</span>
+<span class="cline-any cline-yes">1262x</span>
+<span class="cline-any cline-yes">1262x</span>
+<span class="cline-any cline-yes">1262x</span>
+<span class="cline-any cline-yes">1251x</span>
+<span class="cline-any cline-yes">1251x</span>
+<span class="cline-any cline-yes">1251x</span>
+<span class="cline-any cline-yes">1251x</span>
+<span class="cline-any cline-yes">1262x</span>
+<span class="cline-any cline-yes">1126x</span>
+<span class="cline-any cline-yes">1262x</span>
+<span class="cline-any cline-yes">3139x</span>
+<span class="cline-any cline-yes">3139x</span>
+<span class="cline-any cline-yes">3139x</span>
+<span class="cline-any cline-yes">663x</span>
+<span class="cline-any cline-yes">3139x</span>
+<span class="cline-any cline-yes">3139x</span>
+<span class="cline-any cline-yes">1126x</span>
+<span class="cline-any cline-yes">1262x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">984x</span>
+<span class="cline-any cline-yes">984x</span>
+<span class="cline-any cline-yes">984x</span>
+<span class="cline-any cline-yes">984x</span>
+<span class="cline-any cline-yes">984x</span>
+<span class="cline-any cline-yes">983x</span>
+<span class="cline-any cline-yes">983x</span>
+<span class="cline-any cline-yes">983x</span>
+<span class="cline-any cline-yes">983x</span>
+<span class="cline-any cline-yes">3508x</span>
+<span class="cline-any cline-yes">3508x</span>
+<span class="cline-any cline-yes">3508x</span>
+<span class="cline-any cline-yes">3508x</span>
+<span class="cline-any cline-yes">3508x</span>
+<span class="cline-any cline-yes">983x</span>
+<span class="cline-any cline-yes">983x</span>
+<span class="cline-any cline-yes">983x</span>
+<span class="cline-any cline-yes">984x</span>
+<span class="cline-any cline-yes">2525x</span>
+<span class="cline-any cline-yes">2525x</span>
+<span class="cline-any cline-yes">2525x</span>
+<span class="cline-any cline-yes">2525x</span>
+<span class="cline-any cline-yes">984x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">984x</span>
+<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">984x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">75053x</span>
+<span class="cline-any cline-yes">75053x</span>
+<span class="cline-any cline-yes">75053x</span>
+<span class="cline-any cline-yes">75053x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">52x</span>
+<span class="cline-any cline-yes">52x</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">52x</span>
+<span class="cline-any cline-yes">54x</span>
+<span class="cline-any cline-yes">54x</span>
+<span class="cline-any cline-yes">54x</span>
+<span class="cline-any cline-yes">54x</span>
+<span class="cline-any cline-yes">54x</span>
+<span class="cline-any cline-yes">52x</span>
+<span class="cline-any cline-yes">52x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">1317416x</span>
+<span class="cline-any cline-yes">7969006x</span>
+<span class="cline-any cline-yes">7969006x</span>
+<span class="cline-any cline-yes">7969006x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">2942820x</span>
+<span class="cline-any cline-yes">1078469x</span>
+<span class="cline-any cline-yes">2942820x</span>
+<span class="cline-any cline-yes">1078469x</span>
+<span class="cline-any cline-yes">1078469x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">4397050x</span>
+<span class="cline-any cline-yes">4397050x</span>
+<span class="cline-any cline-yes">38972x</span>
+<span class="cline-any cline-yes">4397050x</span>
+<span class="cline-any cline-yes">4397050x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">37233x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">37206x</span>
+<span class="cline-any cline-yes">37233x</span>
+<span class="cline-any cline-yes">58392x</span>
+<span class="cline-any cline-yes">58392x</span>
+<span class="cline-any cline-yes">37233x</span>
+<span class="cline-any cline-yes">37233x</span>
+<span class="cline-any cline-yes">111573x</span>
+<span class="cline-any cline-yes">111573x</span>
+<span class="cline-any cline-yes">37191x</span>
+<span class="cline-any cline-yes">37233x</span>
+<span class="cline-any cline-yes">37233x</span>
+<span class="cline-any cline-yes">37233x</span>
+<span class="cline-any cline-yes">37233x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">36166x</span>
+<span class="cline-any cline-yes">36166x</span>
+<span class="cline-any cline-yes">36166x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">17914x</span>
+<span class="cline-any cline-yes">17914x</span>
+<span class="cline-any cline-yes">17912x</span>
+<span class="cline-any cline-yes">17914x</span>
+<span class="cline-any cline-yes">17914x</span>
+<span class="cline-any cline-yes">36157x</span>
+<span class="cline-any cline-yes">36157x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">1067531x</span>
+<span class="cline-any cline-yes">913654x</span>
+<span class="cline-any cline-yes">1067531x</span>
+<span class="cline-any cline-yes">1067531x</span>
+<span class="cline-any cline-yes">46428x</span>
+<span class="cline-any cline-yes">46385x</span>
+<span class="cline-any cline-yes">46428x</span>
+<span class="cline-any cline-yes">46428x</span>
+<span class="cline-any cline-yes">46428x</span>
+<span class="cline-any cline-yes">46428x</span>
+<span class="cline-any cline-yes">46428x</span>
+<span class="cline-any cline-yes">20416x</span>
+<span class="cline-any cline-yes">20416x</span>
+<span class="cline-any cline-yes">20416x</span>
+<span class="cline-any cline-yes">20416x</span>
+<span class="cline-any cline-yes">46428x</span>
+<span class="cline-any cline-yes">46428x</span>
+<span class="cline-any cline-yes">19613x</span>
+<span class="cline-any cline-yes">46428x</span>
+<span class="cline-any cline-yes">46428x</span>
+<span class="cline-any cline-yes">898313x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">5048x</span>
+<span class="cline-any cline-yes">5048x</span>
+<span class="cline-any cline-yes">5048x</span>
+<span class="cline-any cline-yes">5048x</span>
+<span class="cline-any cline-yes">5046x</span>
+<span class="cline-any cline-yes">5046x</span>
+<span class="cline-any cline-yes">31109x</span>
+<span class="cline-any cline-yes">31109x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">30232x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">29913x</span>
+<span class="cline-any cline-yes">29913x</span>
+<span class="cline-any cline-yes">29913x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">879244x</span>
+<span class="cline-any cline-yes">879244x</span>
+<span class="cline-any cline-yes">493x</span>
+<span class="cline-any cline-yes">493x</span>
+<span class="cline-any cline-yes">879244x</span>
+<span class="cline-any cline-yes">29420x</span>
+<span class="cline-any cline-yes">29420x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">29265x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">29249x</span>
+<span class="cline-any cline-yes">29249x</span>
+<span class="cline-any cline-yes">29249x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">4364x</span>
+<span class="cline-any cline-yes">4364x</span>
+<span class="cline-any cline-yes">4364x</span>
+<span class="cline-any cline-yes">28720x</span>
+<span class="cline-any cline-yes">28720x</span>
+<span class="cline-any cline-yes">28720x</span>
+<span class="cline-any cline-yes">28720x</span>
+<span class="cline-any cline-yes">28720x</span>
+<span class="cline-any cline-yes">28720x</span>
+<span class="cline-any cline-yes">28720x</span>
+<span class="cline-any cline-yes">28720x</span>
+<span class="cline-any cline-yes">28720x</span>
+<span class="cline-any cline-yes">28720x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">106773x</span>
+<span class="cline-any cline-yes">106773x</span>
+<span class="cline-any cline-yes">106773x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">106697x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">52x</span>
+<span class="cline-any cline-yes">52x</span>
+<span class="cline-any cline-yes">106645x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">106602x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">198x</span>
+<span class="cline-any cline-yes">198x</span>
+<span class="cline-any cline-yes">106404x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">106223x</span>
+<span class="cline-any cline-yes">106223x</span>
+<span class="cline-any cline-yes">106223x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">106109x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">932198x</span>
+<span class="cline-any cline-yes">258786x</span>
+<span class="cline-any cline-yes">258786x</span>
+<span class="cline-any cline-yes">932198x</span>
+<span class="cline-any cline-yes">932198x</span>
+<span class="cline-any cline-yes">932198x</span>
+<span class="cline-any cline-yes">932198x</span>
+<span class="cline-any cline-yes">91914x</span>
+<span class="cline-any cline-yes">91914x</span>
+<span class="cline-any cline-yes">932198x</span>
+<span class="cline-any cline-yes">932198x</span>
+<span class="cline-any cline-yes">103178x</span>
+<span class="cline-any cline-yes">103178x</span>
+<span class="cline-any cline-yes">103178x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">46006x</span>
+<span class="cline-any cline-yes">46006x</span>
+<span class="cline-any cline-yes">46006x</span>
+<span class="cline-any cline-yes">46006x</span>
+<span class="cline-any cline-yes">46006x</span>
+<span class="cline-any cline-yes">166894x</span>
+<span class="cline-any cline-yes">24974x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">747423x</span>
+<span class="cline-any cline-yes">454169x</span>
+<span class="cline-any cline-yes">747423x</span>
+<span class="cline-any cline-yes">747423x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">746091x</span>
+<span class="cline-any cline-yes">631991x</span>
+<span class="cline-any cline-yes">746091x</span>
+<span class="cline-any cline-yes">746091x</span>
+<span class="cline-any cline-yes">24744x</span>
+<span class="cline-any cline-yes">24744x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">24739x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">474492x</span>
+<span class="cline-any cline-yes">395652x</span>
+<span class="cline-any cline-yes">474492x</span>
+<span class="cline-any cline-yes">474492x</span>
+<span class="cline-any cline-yes">1262x</span>
+<span class="cline-any cline-yes">1262x</span>
+<span class="cline-any cline-yes">1262x</span>
+<span class="cline-any cline-yes">474492x</span>
+<span class="cline-any cline-yes">18957x</span>
+<span class="cline-any cline-yes">18957x</span>
+<span class="cline-any cline-yes">16983x</span>
+<span class="cline-any cline-yes">16983x</span>
+<span class="cline-any cline-yes">474492x</span>
+<span class="cline-any cline-yes">7367x</span>
+<span class="cline-any cline-yes">7367x</span>
+<span class="cline-any cline-yes">7134x</span>
+<span class="cline-any cline-yes">7134x</span>
+<span class="cline-any cline-yes">474492x</span>
+<span class="cline-any cline-yes">3028x</span>
+<span class="cline-any cline-yes">2854x</span>
+<span class="cline-any cline-yes">3028x</span>
+<span class="cline-any cline-yes">2572x</span>
+<span class="cline-any cline-yes">2572x</span>
+<span class="cline-any cline-yes">474492x</span>
+<span class="cline-any cline-yes">2661x</span>
+<span class="cline-any cline-yes">2661x</span>
+<span class="cline-any cline-yes">2222x</span>
+<span class="cline-any cline-yes">2222x</span>
+<span class="cline-any cline-yes">356197x</span>
+<span class="cline-any cline-yes">474492x</span>
+<span class="cline-any cline-yes">355643x</span>
+<span class="cline-any cline-yes">474492x</span>
+<span class="cline-any cline-yes">474492x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">122001x</span>
+<span class="cline-any cline-yes">984x</span>
+<span class="cline-any cline-yes">122001x</span>
+<span class="cline-any cline-yes">122001x</span>
+<span class="cline-any cline-yes">5669x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">27196x</span>
+<span class="cline-any cline-yes">27196x</span>
+<span class="cline-any cline-yes">1033x</span>
+<span class="cline-any cline-yes">1033x</span>
+<span class="cline-any cline-yes">27196x</span>
+<span class="cline-any cline-yes">4636x</span>
+<span class="cline-any cline-yes">4636x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">3137x</span>
+<span class="cline-any cline-yes">3137x</span>
+<span class="cline-any cline-yes">3137x</span>
+<span class="cline-any cline-yes">3137x</span>
+<span class="cline-any cline-yes">3137x</span>
+<span class="cline-any cline-yes">3137x</span>
+<span class="cline-any cline-yes">3137x</span>
+<span class="cline-any cline-yes">3137x</span>
+<span class="cline-any cline-yes">3137x</span>
+<span class="cline-any cline-yes">3137x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">2241x</span>
+<span class="cline-any cline-yes">2241x</span>
+<span class="cline-any cline-yes">3137x</span>
+<span class="cline-any cline-yes">3137x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">8226x</span>
+<span class="cline-any cline-yes">8226x</span>
+<span class="cline-any cline-yes">8226x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">108955x</span>
+<span class="cline-any cline-yes">108955x</span>
+<span class="cline-any cline-yes">1135x</span>
+<span class="cline-any cline-yes">1135x</span>
+<span class="cline-any cline-yes">108955x</span>
+<span class="cline-any cline-yes">2002x</span>
+<span class="cline-any cline-yes">2002x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">1499x</span>
+<span class="cline-any cline-yes">1499x</span>
+<span class="cline-any cline-yes">37231x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">19623x</span>
+<span class="cline-any cline-yes">19623x</span>
+<span class="cline-any cline-yes">19623x</span>
+<span class="cline-any cline-yes">19623x</span>
+<span class="cline-any cline-yes">19623x</span>
+<span class="cline-any cline-yes">28x</span>
+<span class="cline-any cline-yes">28x</span>
+<span class="cline-any cline-yes">28x</span>
+<span class="cline-any cline-yes">28x</span>
+<span class="cline-any cline-yes">28x</span>
+<span class="cline-any cline-yes">28x</span>
+<span class="cline-any cline-yes">19623x</span>
+<span class="cline-any cline-yes">19623x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">136x</span>
+<span class="cline-any cline-yes">136x</span>
+<span class="cline-any cline-yes">136x</span>
+<span class="cline-any cline-yes">136x</span>
+<span class="cline-any cline-yes">136x</span>
+<span class="cline-any cline-yes">136x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">503x</span>
+<span class="cline-any cline-yes">503x</span>
+<span class="cline-any cline-yes">503x</span>
+<span class="cline-any cline-yes">503x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-yes">35710x</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import * as R from './rules.js';
+import { UNITS, IMPROVEMENTS, TECHS, BRIDGE, ROAD, MAP_W, MAP_H, VISION } from './config.js';
+import { hexDistance, hk, forEachHex, neighbors as hexNeighbors } from './hex.js';
+&nbsp;
+const UNIT_VALUE_BASE = {
+  warrior: 2, archer: 3, rider: 3, defender: 3, swordsman: 5,
+  catapult: 5, mindbender: 4, knight: 6, giant: 7,
+  boat: 3, ship: 5, battleship: 7, settler: 1, spy: 2
+};
+// Wert einer Einheit für die KI; fehlende Arten nach ihren Kosten (nie NaN).
+const UNIT_VALUE = new Proxy(UNIT_VALUE_BASE, {
+  get: (t, k) =&gt; t[k] ?? (UNITS[k] ? Math.max(1, Math.round(UNITS[k].cost * 0.7)) <span class="branch-0 cbranch-no" title="branch not covered" >: 2)</span>
+});
+&nbsp;
+function attackScore(state, attacker, defender) {
+  if (UNITS[attacker.type].abilities.includes('convert')) {
+    return 30 + UNIT_VALUE[defender.type] * 3;
+  }
+  const { damage } = R.battleResults(state, attacker, defender);
+  let score = damage;
+  if (damage &gt;= defender.hp) score += 20 + UNIT_VALUE[defender.type] * 2;
+  score += UNIT_VALUE[defender.type];
+  score += Math.max(0, 12 - defender.hp) * 0.6;
+  if (attacker.hp &lt;= 2) score -= 6;
+  if (R.personaOf(state, attacker.owner) === 'conqueror') score += 3;
+  return score;
+}
+&nbsp;
+// Fremde Stadt, deren Feld der Stamm schon entdeckt hat.
+const knownCity = (state, player, c) =&gt; c.owner === player || R.isExplored(state, player, c.q, c.r);
+&nbsp;
+// Besitzer einer Stadt, wie der Stamm ihn kennt: in Sicht der echte, sonst
+// der aus dem Gedächtnis (cityMemory). So merkt die KI nicht, wenn eine Stadt
+// im Nebel den Besitzer wechselt. Den Verlust einer eigenen Stadt erfährt sie
+// dagegen sofort (wie der Mensch über die Meldung).
+function seenOwner(state, player, c) {
+  const vis = visibleOf.get(state);
+  if (!vis || c.owner === player || vis.has(vkey(c.q, c.r))) return c.owner;
+  const mem = state.cityMemory &amp;&amp; state.cityMemory[player] &amp;&amp; state.cityMemory[player][hk(c.q, c.r)];
+  if (mem &amp;&amp; mem.owner === player) return c.owner;
+  // Alte Spielstände ohne Gedächtnis: wie cityView als neutral behandeln.
+  return mem ? mem.owner : null;
+}
+&nbsp;
+// Daten, die innerhalb eines Planungsschritts gleich bleiben (planStep legt
+// für jeden Schritt ein neues Objekt an, nichts überdauert einen Schritt).
+let stepCtx = { state: null };
+const stepData = state =&gt; (stepCtx.state === state ? stepCtx <span class="branch-0 cbranch-no" title="branch not covered" >: (stepCtx = { state }))</span>;
+&nbsp;
+// Kriegsziele: bekannte Städte aller Stämme ohne Frieden (auch neutrale).
+function targetCities(state, player) {
+  const ctx = stepData(state);
+  const key = 'targets|' + player;
+  if (!ctx[key]) ctx[key] = findTargetCities(state, player);
+  return ctx[key];
+}
+&nbsp;
+function findTargetCities(state, player) {
+  return state.cities.filter(c =&gt; {
+    if (!knownCity(state, player, c)) return false;
+    const owner = seenOwner(state, player, c);
+    return R.hostile(state, player, owner) &amp;&amp; !R.graceProtects(state, player, owner);
+  });
+}
+&nbsp;
+// Erreichbare Felder ohne die Ziele, an denen diese Einheit in diesem Zug schon
+// gescheitert ist (versteckte Einheit im Nebel, siehe applyStep).
+const unitKey = u =&gt; (u.id <span class="branch-0 cbranch-no" title="branch not covered" >|| hk(u.q, u.r))</span> + '|';
+function blockedList(state, player) {
+  const b = state.aiBlocked;
+  return b &amp;&amp; b.round === state.round &amp;&amp; b.player === player ? b.keys : null;
+}
+function reachOf(state, unit) {
+  const m = R.reachableMap(state, unit);
+  const keys = blockedList(state, unit.owner);
+  if (keys &amp;&amp; keys.length &amp;&amp; m.size) {
+    const pre = unitKey(unit);
+    for (const k of keys) if (k.startsWith(pre)) m.delete(k.slice(pre.length));
+  }
+  return m;
+}
+&nbsp;
+// Schlüssel für die Diplomatie-Merker der KI (aiWarAt, aiPeaceAt): von → an.
+const dipKey = (from, to) =&gt; from + '&gt;' + to;
+&nbsp;
+// Ab diesem Stärkeverhältnis (Punkte des anderen zu den eigenen) bietet die
+// KI Frieden an: Händler früh, Eroberer erst, wenn es eng wird.
+const peaceRatio = persona =&gt; (persona === 'merchant' ? 1.1 : persona === 'conqueror' <span class="branch-0 cbranch-no" title="branch not covered" >? 1.6 </span>: 1.3);
+const clearlyStronger = (theirs, mine, persona) =&gt; theirs &gt; mine &amp;&amp; theirs &gt;= peaceRatio(persona) * mine;
+&nbsp;
+// Frieden brechen, wenn er die KI blockiert (keine anderen Ziele mehr) oder
+// sie klar überlegen ist – beides erst nach einer Wartezeit im Frieden.
+function warStep(state, player) {
+  const persona = R.personaOf(state, player);
+  // Eroberer brechen Frieden früher, Händler nie.
+  const ratio = persona === 'conqueror' ? 1.25 : persona === 'merchant' ? Infinity : 1.6;
+  const wait = persona === 'conqueror' ? 4 : 8;
+  for (const other of R.players(state)) {
+    if (!R.atPeace(state, player, other)) continue;
+    const since = state.peace[[player, other].sort().join('|')];
+    if (state.round - since &lt; wait) continue;
+    const mine = R.score(state, player), theirs = R.score(state, other);
+    if (mine &gt;= ratio * theirs) return { kind: 'war', target: other };
+    // Keine Ziele mehr: Händler bleiben friedlich, und gegen einen klar
+    // Stärkeren bricht niemand den Frieden (sonst bietet er ihn gleich wieder an).
+    if (persona !== 'merchant' &amp;&amp; !clearlyStronger(theirs, mine, persona) &amp;&amp; !targetCities(state, player).length) {
+      return { kind: 'war', target: other };
+    }
+  }
+  return null;
+}
+&nbsp;
+// Frieden anbieten, wenn der andere klar stärker ist oder mit mindestens zwei
+// Kämpfern vor einer eigenen Stadt steht (und nicht schwächer ist). Nicht kurz
+// nach der eigenen Kriegserklärung und höchstens alle 8 Runden demselben Stamm.
+// Ob ein KI-Stamm annimmt, entscheidet R.offerPeace; ein Mensch bekommt ein Angebot.
+function peaceStep(state, player) {
+  const persona = R.personaOf(state, player);
+  let mine = null;
+  for (const other of R.players(state)) {
+    if (!R.canOfferPeace(state, player, other).ok) continue;
+    const war = state.aiWarAt &amp;&amp; state.aiWarAt[dipKey(player, other)];
+    if (war != null &amp;&amp; state.round - war &lt; 12) continue;
+    const offer = state.aiPeaceAt &amp;&amp; state.aiPeaceAt[dipKey(player, other)];
+    if (offer != null &amp;&amp; state.round - offer &lt; 8) continue;
+    if (mine == null) mine = R.score(state, player);
+    const theirs = R.score(state, other);
+    const siege = theirs &gt;= mine &amp;&amp; R.citiesFor(state, player).some(c =&gt;
+      state.units.filter(e =&gt; e.owner === other &amp;&amp; R.canEverAttack(e.type) &amp;&amp; hexDistance(e.q, e.r, c.q, c.r) &lt;= 2).length &gt;= 2);
+    if (clearlyStronger(theirs, mine, persona) || siege) return { kind: 'peace', target: other };
+  }
+  return null;
+}
+&nbsp;
+// Bedrohte Stadt: feindliche Kampfeinheit höchstens 2 Felder entfernt.
+function threatTo(state, player, city) {
+  return state.units.some(e =&gt; R.hostile(state, player, e.owner) &amp;&amp; R.canEverAttack(e.type) &amp;&amp;
+    hexDistance(e.q, e.r, city.q, city.r) &lt;= 2);
+}
+&nbsp;
+// Leere, bedrohte Städte besetzen oder dort einen Verteidiger ausbilden.
+function defendStep(state, player) {
+  for (const city of R.citiesFor(state, player)) {
+    if (R.unitAt(state, city.q, city.r) || !threatTo(state, player, city)) continue;
+    const k = hk(city.q, city.r);
+    const guard = state.units.find(u =&gt; u.owner === player &amp;&amp; u.type !== 'settler' &amp;&amp; u.type !== 'spy' &amp;&amp; !R.isAir(u.type) &amp;&amp;
+      !u.carry &amp;&amp; UNITS[u.type].atk &gt; 0 &amp;&amp; !R.cityAt(state, u.q, u.r) &amp;&amp;
+      // Weiter als 2 Felder je Bewegung (Weg zu Weg) kommt keine Einheit.
+      hexDistance(u.q, u.r, city.q, city.r) &lt;= Math.round(2 * u.mp) &amp;&amp; reachOf(state, u).has(k));
+    if (guard) return { kind: 'move', unit: guard, q: city.q, r: city.r };
+    for (const t of ['defender', 'swordsman', 'archer', 'warrior']) {
+      if (R.canTrain(state, city, t, player).ok) return { kind: 'train', city, type: t };
+    }
+  }
+  return null;
+}
+&nbsp;
+// Ein Heißluftballon als Späher, sobald ein Ballonplatz steht.
+function balloonTrainStep(state, player) {
+  if (state.units.some(u =&gt; u.owner === player &amp;&amp; u.type === 'balloon')) return null;
+  if (state.stars[player] &lt; R.unitCost(state, player, 'balloon') + 6) return null;
+  for (const c of R.citiesFor(state, player)) {
+    if (R.canTrain(state, c, 'balloon', player).ok) return { kind: 'train', city: c, type: 'balloon' };
+  }
+  return null;
+}
+&nbsp;
+// Ein Spion pro KI ab Runde 3, solange noch Land unentdeckt ist.
+function spyTrainStep(state, player) {
+  if (state.round &lt; 3 || state.units.some(u =&gt; u.owner === player &amp;&amp; u.type === 'spy')) return null;
+  const explored = (state.explored &amp;&amp; state.explored[player]) || [];
+  if (explored.length &gt; state.terrain.length * 0.8) return null;
+  if (state.stars[player] &lt; R.unitCost(state, player, 'spy') + 4) return null;
+  for (const c of R.citiesFor(state, player)) {
+    if (R.canTrain(state, c, 'spy', player).ok) return { kind: 'train', city: c, type: 'spy' };
+  }
+  return null;
+}
+&nbsp;
+// Spion (oder Einheit ohne bekanntes Ziel) zieht dorthin, wo er am meisten
+// Unentdecktes aufdeckt.
+function spyMove(state, spy) {
+  const reach = reachOf(state, spy);
+  if (!reach.size) return null;
+  const known = new Set((state.explored &amp;&amp; state.explored[spy.owner]) <span class="branch-0 cbranch-no" title="branch not covered" >|| [])</span>;
+  const unknown = [];
+  forEachHex((q, r) =&gt; { if (!known.has(hk(q, r))) unknown.push([q, r]); });
+  if (!unknown.length) <span class="branch-0 cbranch-no" title="branch not covered" >return null;</span>
+  let best = null;
+  for (const [k] of reach) {
+    const [q, r] = k.split(',').map(Number);
+    // Spione erobern keine Städte.
+    const city = R.cityAt(state, q, r);
+    if (city &amp;&amp; city.owner !== spy.owner) continue;
+    const sight = R.unitSight(state, { ...spy, q, r });
+    const reveal = unknown.filter(([uq, ur]) =&gt; hexDistance(q, r, uq, ur) &lt;= sight).length;
+    const near = Math.min(...unknown.map(([uq, ur]) =&gt; hexDistance(q, r, uq, ur)));
+    const sc = reveal * 3 - near - (R.threatened(state, { ...spy, q, r }) ? 8 : 0);
+    if (!best || sc &gt; best.sc) best = { q, r, sc };
+  }
+  return best ? { kind: 'move', unit: spy, q: best.q, r: best.r } : null;
+}
+&nbsp;
+// Kampfeinheit ohne bekanntes Ziel: Unentdecktes aufdecken und dabei von der
+// eigenen Hauptstadt wegziehen, damit die Suche nicht im Kreis läuft.
+function exploreMove(state, unit, player) {
+  const reach = reachOf(state, unit);
+  if (!reach.size) <span class="branch-0 cbranch-no" title="branch not covered" >return null;</span>
+  const known = new Set((state.explored &amp;&amp; state.explored[player]) <span class="branch-0 cbranch-no" title="branch not covered" >|| [])</span>;
+  const unknown = [];
+  forEachHex((q, r) =&gt; { if (!known.has(hk(q, r))) unknown.push([q, r]); });
+  if (!unknown.length) <span class="branch-0 cbranch-no" title="branch not covered" >return null;</span>
+  const cap = R.citiesFor(state, player).find(c =&gt; c.isCapital) <span class="branch-0 cbranch-no" title="branch not covered" >|| unit;</span>
+  const mid = [Math.round(MAP_W / 2 - MAP_H / 4), Math.round(MAP_H / 2)];
+  const score = (q, r) =&gt; {
+    const sight = R.unitSight(state, { ...unit, q, r });
+    const reveal = unknown.filter(([uq, ur]) =&gt; hexDistance(q, r, uq, ur) &lt;= sight).length;
+    const near = Math.min(...unknown.map(([uq, ur]) =&gt; hexDistance(q, r, uq, ur)));
+    // Weg von der eigenen Hauptstadt und zur Kartenmitte: Die Startplätze
+    // liegen im Ring um die Mitte, dort trifft man am ehesten auf andere.
+    return reveal * 3 - near + hexDistance(q, r, cap.q, cap.r) * 0.5 - hexDistance(q, r, mid[0], mid[1]) - (R.threatened(state, { ...unit, q, r }) ? 8 : 0);
+  };
+  let best = { q: unit.q, r: unit.r, sc: score(unit.q, unit.r) };
+  for (const [k] of reach) {
+    const [q, r] = k.split(',').map(Number);
+    const city = R.cityAt(state, q, r);
+    if (city &amp;&amp; city.owner !== player) <span class="branch-0 cbranch-no" title="branch not covered" >continue;</span>
+    const sc = score(q, r);
+    if (sc &gt; best.sc) best = { q, r, sc };
+  }
+  return best.q !== unit.q || best.r !== unit.r ? { unit, q: best.q, r: best.r } : null;
+}
+&nbsp;
+// Brücke bauen, wenn sie eine Landeinheit dem Ziel deutlich näher bringt.
+function bridgeStep(state, player) {
+  if (!state.techs[player].includes(BRIDGE.tech)) return null;
+  if (state.aiBridgeRound &amp;&amp; state.aiBridgeRound[player] === state.round) return null;
+  const cities = targetCities(state, player);
+  if (!cities.length) return null;
+  for (const u of state.units) {
+    if (u.owner !== player || u.acted || u.type === 'settler' || u.type === 'spy') continue;
+    const target = cities.reduce((a, b) =&gt; hexDistance(u.q, u.r, a.q, a.r) &lt;= hexDistance(u.q, u.r, b.q, b.r) ? a : b);
+    const now = hexDistance(u.q, u.r, target.q, target.r);
+    for (const o of R.bridgeOptions(state, u)) {
+      if (state.stars[player] &lt; o.cost + 3) continue;
+      const [eq, er] = o.tiles[o.tiles.length - 1];
+      if (hexDistance(eq, er, target.q, target.r) &lt;= now - 2) return { kind: 'bridge', unit: u, dir: o.dir };
+    }
+  }
+  return null;
+}
+&nbsp;
+function bestBuilding(state, player) {
+  // Freigeschaltete Monumente sofort errichten – bevorzugt in kleinen Städten.
+  const monuments = R.readyMonuments(state, player);
+  if (monuments.length) {
+    const cities = R.citiesFor(state, player).slice().sort((a, b) =&gt; a.pop - b.pop);
+    for (const city of cities) {
+      for (const [q, r] of R.cityTiles(state, city)) {
+        if (R.canImprove(state, city, monuments[0], q, r).ok) return { kind: 'improve', city, type: monuments[0], q, r, score: 99 };
+      }
+    }
+  }
+  return generalBuilding(state, player);
+}
+&nbsp;
+// Bewertete Bauplätze je Partie (Kartenfeld als Schlüssel, die Nebel-Kopie
+// teilt es mit dem echten Stand) und Spieler. Der Schlüssel enthält alles, was
+// die Liste beeinflusst; Sterne und Einheiten auf den Feldern werden erst
+// danach geprüft. Ein Treffer liefert also genau dasselbe wie eine neue Rechnung
+// (wichtig fürs Nachspielen der Protokolle).
+const buildCache = new WeakMap();
+&nbsp;
+function buildKey(state, player, own) {
+  const parts = [player, state.winner <span class="branch-0 cbranch-no" title="branch not covered" >? 1 </span>: 0, state.techs[player].join('.')];
+  for (const c of state.cities) parts.push(c.q, c.r, c.owner, c.pop, c.isCapital ? 1 : 0, c.rewards ? Object.values(c.rewards).join('.') : '');
+  for (const k in state.improvements <span class="branch-0 cbranch-no" title="branch not covered" >|| {})</span> parts.push(k, state.improvements[k]);
+  parts.push('|', Object.keys(state.resources <span class="branch-0 cbranch-no" title="branch not covered" >|| {})</span>.join(';'), '|', Object.keys(state.bridges || {}).join(';'), '|');
+  // Wachturm nur bei Feinden in der Nähe.
+  for (const c of own) parts.push(towerFoe(state, player, c) ? 1 : 0);
+  return parts.join(',');
+}
+&nbsp;
+const towerFoe = (state, player, city) =&gt;
+  state.units.some(e =&gt; e.owner &amp;&amp; R.hostile(state, player, e.owner) &amp;&amp; hexDistance(e.q, e.r, city.q, city.r) &lt;= 5);
+&nbsp;
+function generalBuilding(state, player) {
+  const own = R.citiesFor(state, player);
+  const key = buildKey(state, player, own);
+  let perGame = buildCache.get(state.terrain);
+  if (!perGame) { perGame = new Map(); buildCache.set(state.terrain, perGame); }
+  let hit = perGame.get(player);
+  if (!hit || hit.key !== key) {
+    hit = { key, list: buildCandidates(state, player, own) };
+    perGame.set(player, hit);
+  }
+  // Bester bezahlbarer Platz, auf dem gerade keine Einheit steht.
+  const stars = state.stars[player];
+  for (const b of hit.list) {
+    if (stars &gt;= b.cost + 2 &amp;&amp; !R.unitAt(state, b.q, b.r)) return { kind: b.kind, city: b.city, type: b.type, q: b.q, r: b.r, score: b.score };
+  }
+  return null;
+}
+&nbsp;
+// Alle sinnvollen Bauplätze, beste zuerst (bei Gleichstand der zuerst gefundene),
+// mit Kosten: ob die Sterne reichen, prüft generalBuilding.
+function buildCandidates(state, player, own) {
+  // Ohne Einheiten prüfen: wer gerade auf einem Feld steht, entscheidet generalBuilding.
+  const bare = { ...state, units: [] };
+  // Stadtfelder, Häfen und Ballonplätze einmal pro Aufruf statt je Feld und Gebäude.
+  const tiles = new Map(own.map(c =&gt; [c, R.cityTiles(state, c)]));
+  const has = (c, imp) =&gt; tiles.get(c).some(([q, r]) =&gt; R.improvementAt(state, q, r) === imp);
+  const anyAirfield = own.some(c =&gt; has(c, 'airfield'));
+  // Ohne Hafen keine Schiffe: mit Segeln den ersten Hafen bevorzugen.
+  const needsPort = state.techs[player].includes('sailing') &amp;&amp; !own.some(c =&gt; has(c, 'port'));
+  // Mit Ballonfahrt den ersten Ballonplatz vorziehen (sonst belegen Farmen alle Felder).
+  const needsAirfield = state.techs[player].includes('ballooning') &amp;&amp; !anyAirfield;
+  const list = [];
+  for (const city of own) {
+    if (!needsPort &amp;&amp; city.pop &lt; 2 &amp;&amp; own.length &lt; 3) continue;
+    // Ein Hafen pro Stadt reicht – mehr bringt der KI nur leere Wasserfelder.
+    const hasPort = has(city, 'port');
+    const noTower = has(city, 'watchtower') || !towerFoe(state, player, city);
+    for (const [q, r] of tiles.get(city)) {
+      if (R.improvementAt(state, q, r) || R.resourceAt(state, q, r)) continue;
+      for (const type of Object.keys(IMPROVEMENTS)) {
+        const def = IMPROVEMENTS[type];
+        if (def.monument || (def.tech &amp;&amp; !state.techs[player].includes(def.tech))) continue;
+        // Ein Ballonplatz pro Stamm reicht.
+        if (type === 'airfield' &amp;&amp; anyAirfield) continue;
+        if (type === 'port' &amp;&amp; hasPort) continue;
+        if (type === 'watchtower' &amp;&amp; noTower) continue;
+        const cost = R.improvementCost(state, player, type);
+        if (!R.canImprove(bare, city, type, q, r).ok) continue;
+        // Ertrag je Stern, inklusive Nachbarschaftsbonus (Mühle, Schmelzhütte, Markt).
+        const gain = R.improvePreview(state, city, type, q, r).gain + (type === 'watchtower' ? 0.6 : 0);
+        const score = gain / cost + (type === 'port' &amp;&amp; needsPort ? 1 : 0) + (type === 'airfield' &amp;&amp; needsAirfield ? 1 : 0);
+        if (score &lt;= 0) continue;
+        list.push({ kind: 'improve', city, type, q, r, score, cost });
+      }
+    }
+  }
+  // Stabile Sortierung: wie bisher gewinnt bei gleicher Wertung der erste Fund.
+  return list.sort((a, b) =&gt; b.score - a.score);
+}
+&nbsp;
+function settleStep(state, player) {
+  const sitters = state.units.filter(u =&gt; u.owner === player &amp;&amp; u.type === 'settler' &amp;&amp; !u.acted);
+  for (const s of sitters) {
+    if (R.canFound(state, s, player).ok) return { kind: 'settle', unit: s };
+  }
+  const cities = R.citiesFor(state, player);
+  if (cities.length &gt;= 5) return null;
+  if (state.round - ((state.settlerAt &amp;&amp; state.settlerAt[player]) || 0) &lt; 3) return null;
+  // Immer nur ein Siedler unterwegs.
+  if (state.units.some(u =&gt; u.owner === player &amp;&amp; u.type === 'settler')) return null;
+  const cap = cities.find(c =&gt; c.isCapital);
+  if (!cap || cap.trained) return null;
+  if (state.units.some(u =&gt; u.q === cap.q &amp;&amp; u.r === cap.r)) return null;
+  if (state.stars[player] &lt; UNITS.settler.cost + 3) return null;
+  if (!R.canTrain(state, cap, 'settler', player).ok) <span class="branch-0 cbranch-no" title="branch not covered" >return null;</span>
+  // Nur ausbilden, wenn es von der Hauptstadt aus einen Gründungsplatz gibt.
+  if (!settleGoal(state, { owner: player, type: 'settler', q: cap.q, r: cap.r, mp: 1 })) return null;
+  return { kind: 'train', city: cap, type: 'settler' };
+}
+&nbsp;
+const isWater = t =&gt; t === 'water' || t === 'ocean';
+&nbsp;
+// Felder, die ein Siedler (Bewegung 1) in einem Schritt betreten kann: kein
+// Wasser (außer Brücke), keine fremde Stadt, nichts, was mehr als 1 kostet
+// (Wald und Berg nur über eigene Wege).
+function settlerCanStep(state, s, q, r) {
+  const tile = R.terrainAt(state, q, r);
+  if (isWater(tile) &amp;&amp; !R.bridgeAt(state, q, r)) return false;
+  if (!R.canEnter(state, s, tile, q, r)) return false;
+  const c = R.cityAt(state, q, r);
+  if (c &amp;&amp; c.owner !== s.owner) return false;
+  return R.moveCost(state, s, q, r) &lt;= R.maxMove(state, s.owner, s.type);
+}
+&nbsp;
+// Bester Gründungsplatz für den Siedler s: Breitensuche über begehbare,
+// entdeckte Felder (höchstens 8 Schritte). Bewertet werden die Umgebung
+// (Land, Rohstoffe, nicht schon fremdes Gebiet), der Weg und die Nähe zu den
+// eigenen Städten. Liefert { q, r, first } (first: erster Schritt) oder null.
+function settleGoal(state, s) {
+  const player = s.owner;
+  const start = hk(s.q, s.r);
+  const prev = new Map([[start, null]]);
+  const dist = new Map([[start, 0]]);
+  const queue = [[s.q, s.r]];
+  const own = R.citiesFor(state, player);
+  const foes = state.units.filter(e =&gt; R.hostile(state, player, e.owner) &amp;&amp; R.canEverAttack(e.type));
+  let best = null;
+  for (let i = 0; i &lt; queue.length; i++) {
+    const [q, r] = queue[i];
+    const k = hk(q, r);
+    const d = dist.get(k);
+    if (d &gt; 0 &amp;&amp; R.canFound(state, { ...s, q, r }, player).ok &amp;&amp; !R.unitAt(state, q, r)) {
+      let score = -d * 1.5;
+      for (const [nq, nr] of hexNeighbors(q, r)) {
+        const t = R.terrainAt(state, nq, nr);
+        // Gebiet fremder Städte zählt nur, wenn der Stamm die Stadt kennt.
+        const tc = R.tileCity(state, nq, nr);
+        if (tc &amp;&amp; knownCity(state, player, tc)) continue;
+        score += R.resourceAt(state, nq, nr) ? 2 : t === 'field' || t === 'forest' || t === 'hills' ? 1 : isWater(t) ? 0.5 : 0.3;
+      }
+      const near = own.length ? Math.min(...own.map(c =&gt; hexDistance(q, r, c.q, c.r))) <span class="branch-0 cbranch-no" title="branch not covered" >: 3;</span>
+      score -= Math.max(0, near - 4) * 2;
+      if (state.cities.some(c =&gt; c.owner !== player &amp;&amp; knownCity(state, player, c) &amp;&amp; hexDistance(q, r, c.q, c.r) &lt;= 3)) score -= 4;
+      if (foes.some(e =&gt; hexDistance(q, r, e.q, e.r) &lt;= 2)) score -= 6;
+      if (!best || score &gt; best.score) best = { q, r, k, score };
+    }
+    if (d &gt;= 8) continue;
+    for (const [nq, nr] of hexNeighbors(q, r)) {
+      const nk = hk(nq, nr);
+      if (dist.has(nk) || !R.isExplored(state, player, nq, nr) || !settlerCanStep(state, s, nq, nr)) continue;
+      dist.set(nk, d + 1);
+      prev.set(nk, k);
+      queue.push([nq, nr]);
+    }
+  }
+  if (!best) return null;
+  let first = best.k;
+  while (prev.get(first) &amp;&amp; prev.get(first) !== start) first = prev.get(first);
+  return { q: best.q, r: best.r, first };
+}
+&nbsp;
+// Siedler zum besten Gründungsplatz führen. Ohne Platz in Reichweite zieht er
+// trotzdem aus einer Stadt heraus, damit dort wieder ausgebildet werden kann.
+function bestSettleMove(state, s) {
+  const reach = reachOf(state, s);
+  if (!reach.size) return null;
+  const goal = settleGoal(state, s);
+  if (goal) {
+    if (reach.has(goal.first)) {
+      const [q, r] = goal.first.split(',').map(Number);
+      return { unit: s, q, r };
+    }
+    // Erster Schritt besetzt: das erreichbare Feld, das dem Ziel am nächsten ist.
+    let best = null, bd = hexDistance(s.q, s.r, goal.q, goal.r);
+    if (R.cityAt(state, s.q, s.r)) bd = Infinity;
+    for (const [k] of reach) {
+      const [q, r] = k.split(',').map(Number);
+      if (R.cityAt(state, q, r)) continue;
+      const d = hexDistance(q, r, goal.q, goal.r);
+      if (d &lt; bd) { bd = d; best = { unit: s, q, r }; }
+    }
+    return best;
+  }
+  if (!R.cityAt(state, s.q, s.r)) <span class="branch-0 cbranch-no" title="branch not covered" >return null;</span>
+  let best = null, bs = -Infinity;
+  for (const [k] of reach) {
+    const [q, r] = k.split(',').map(Number);
+    if (R.cityAt(state, q, r)) <span class="branch-0 cbranch-no" title="branch not covered" >continue;</span>
+    const sc = -(R.threatened(state, { ...s, q, r }) <span class="branch-0 cbranch-no" title="branch not covered" >? 10 </span>: 0) - hexNeighbors(q, r).filter(([nq, nr]) =&gt; R.cityAt(state, nq, nr)).length;
+    if (sc &gt; bs) { bs = sc; best = { unit: s, q, r }; }
+  }
+  return best;
+}
+&nbsp;
+// Gedankenbeuger: neben möglichst viele verletzte eigene Einheiten (heilt sie zu
+// Rundenbeginn) oder neben einen bekehrbaren Gegner; sonst bei der Armee bleiben.
+function healerMove(state, mb) {
+  const reach = reachOf(state, mb);
+  const friends = state.units.filter(u =&gt; u.owner === mb.owner &amp;&amp; u !== mb &amp;&amp; UNITS[u.type].atk &gt; 0);
+  const foes = state.units.filter(e =&gt; R.hostile(state, mb.owner, e.owner) &amp;&amp; e.owner &amp;&amp; !R.graceProtects(state, mb.owner, e.owner));
+  let best = null;
+  const here = [[mb.q, mb.r], ...[...reach.keys()].map(k =&gt; k.split(',').map(Number))];
+  for (const [q, r] of here) {
+    if ((q !== mb.q || r !== mb.r) &amp;&amp; R.unitAt(state, q, r)) <span class="branch-0 cbranch-no" title="branch not covered" >continue;</span>
+    let score = 0;
+    for (const f of friends) {
+      const d = hexDistance(q, r, f.q, f.r);
+      if (d === 1) score += 1 + (R.hpCap(f) - f.hp) * 0.5;
+    }
+    for (const e of foes) {
+      const d = hexDistance(q, r, e.q, e.r);
+      if (d === 1) score += UNIT_VALUE[e.type] * 0.8 - (UNITS[e.type].atk &gt; 0 ? 1.5 <span class="branch-0 cbranch-no" title="branch not covered" >: 0)</span>;
+      if (d === 0) <span class="branch-0 cbranch-no" title="branch not covered" >score -= 99;</span>
+    }
+    // Nicht allein vorpreschen: Nähe zur Armee zählt.
+    const near = friends.length ? Math.min(...friends.map(f =&gt; hexDistance(q, r, f.q, f.r))) <span class="branch-0 cbranch-no" title="branch not covered" >: 0;</span>
+    score -= Math.max(0, near - 1) * 1.2;
+    if (!best || score &gt; best.score) best = { unit: mb, q, r, score };
+  }
+  return best &amp;&amp; (best.q !== mb.q || best.r !== mb.r) ? best : null;
+}
+&nbsp;
+// Händlerkarren: zur lohnendsten Stadt fahren (eigene, nicht die Heimat, oder
+// fremde im Frieden) und dort handeln.
+function cartMove(state, cart) {
+  const home = cart.home;
+  const cities = state.cities.filter(c =&gt; {
+    if (home &amp;&amp; c.q === home.q &amp;&amp; c.r === home.r) return false;
+    if (!knownCity(state, cart.owner, c)) return false;
+    const owner = seenOwner(state, cart.owner, c);
+    return owner &amp;&amp; (owner === cart.owner || R.atPeace(state, cart.owner, owner));
+  });
+  if (!cities.length) return null;
+  // Fremd zählt, wie der Stamm den Besitzer kennt (seenOwner), nicht der echte.
+  const worth = c =&gt; (home ? hexDistance(home.q, home.r, c.q, c.r) <span class="branch-0 cbranch-no" title="branch not covered" >: 3)</span> * (seenOwner(state, cart.owner, c) === cart.owner ? 1 <span class="branch-0 cbranch-no" title="branch not covered" >: 1.5)</span> - hexDistance(cart.q, cart.r, c.q, c.r) * 0.6;
+  const goal = cities.reduce((a, b) =&gt; (worth(b) &gt; worth(a) ? b : a));
+  const reach = reachOf(state, cart);
+  let best = null, bd = hexDistance(cart.q, cart.r, goal.q, goal.r);
+  for (const [k] of reach) {
+    const [q, r] = k.split(',').map(Number);
+    if (R.unitAt(state, q, r)) <span class="branch-0 cbranch-no" title="branch not covered" >continue;</span>
+    const d = hexDistance(q, r, goal.q, goal.r);
+    if (d &lt; bd) { bd = d; best = { unit: cart, q, r }; }
+  }
+  return best;
+}
+&nbsp;
+// Einheiten ohne lohnenden Zug werden in jedem Schritt wieder geprüft. Ein
+// "kein Zug" gilt weiter, solange sich nichts geändert hat, was Weg oder
+// Wertung beeinflusst (Einheit, Ziel, Einheiten und Städte in Reichweite,
+// Wege, Brücken, Gebäude wie Häfen, Frieden, Schonfrist) – der Merker ändert also nie das Ergebnis.
+const noMoveCache = new WeakMap();
+function noMoveMemo(state) {
+  let memo = noMoveCache.get(state.terrain);
+  if (!memo) { memo = new Map(); noMoveCache.set(state.terrain, memo); }
+  return memo;
+}
+&nbsp;
+function moveSig(state, unit, player, target) {
+  const rad = 2 * Math.max(0, unit.mp) + 3;
+  const ctx = stepData(state);
+  const base = 'sig|' + player;
+  if (!ctx[base]) {
+    ctx[base] = [state.round, state.techs[player].length,
+      Object.keys(state.roads || {}).length, Object.keys(state.bridges || {}).length, Object.keys(state.improvements <span class="branch-0 cbranch-no" title="branch not covered" >|| {})</span>.length,
+      JSON.stringify(state.peace || null), JSON.stringify(state.provoked || null), (blockedList(state, player) || []).length].join(',');
+  }
+  const parts = [ctx[base], unit.q, unit.r, unit.mp, unit.hp, unit.acted ? 1 : 0, unit.hasMoved ? 1 : 0, unit.type, unit.carry || '',
+    target.q, target.r];
+  // Einheiten in Reichweite über ein grobes Raster (8×8-Felder) statt alle durchsuchen.
+  if (!ctx.grid) {
+    ctx.grid = new Map();
+    for (const u of state.units) {
+      const g = (u.q &gt;&gt; 3) + ':' + (u.r &gt;&gt; 3);
+      if (!ctx.grid.has(g)) ctx.grid.set(g, []);
+      ctx.grid.get(g).push(u);
+    }
+  }
+  for (let gr = (unit.r - rad) &gt;&gt; 3; gr &lt;= (unit.r + rad) &gt;&gt; 3; gr++) {
+    for (let gq = (unit.q - rad) &gt;&gt; 3; gq &lt;= (unit.q + rad) &gt;&gt; 3; gq++) {
+      for (const u of ctx.grid.get(gq + ':' + gr) || []) if (hexDistance(u.q, u.r, unit.q, unit.r) &lt;= rad) parts.push(u.q, u.r, u.owner);
+    }
+  }
+  parts.push('|');
+  // Belohnungen zählen mit: die Grenzerweiterung ändert, wo eigene Wege gelten.
+  for (const c of state.cities) {
+    if (hexDistance(c.q, c.r, unit.q, unit.r) &lt;= rad + 2) parts.push(c.q, c.r, c.owner, c.rewards ? Object.values(c.rewards).join('.') : '');
+  }
+  return parts.join(',');
+}
+&nbsp;
+function bestMove(state, unit, player) {
+  const enemyCities = targetCities(state, player);
+  let target = null;
+  if (enemyCities.length) {
+    target = enemyCities.reduce((a, b) =&gt;
+      hexDistance(unit.q, unit.r, a.q, a.r) &lt;= hexDistance(unit.q, unit.r, b.q, b.r) ? a : b);
+  } else {
+    const enemyUnits = state.units.filter(u =&gt; R.hostile(state, player, u.owner) &amp;&amp; !R.graceProtects(state, player, u.owner));
+    if (enemyUnits.length) target = enemyUnits.reduce((a, b) =&gt;
+      hexDistance(unit.q, unit.r, a.q, a.r) &lt;= hexDistance(unit.q, unit.r, b.q, b.r) ? a : b);
+  }
+  let memo = null, sig = null;
+  if (target &amp;&amp; unit.id) {
+    memo = noMoveMemo(state);
+    sig = moveSig(state, unit, player, target);
+    if (memo.get(unit.id) === sig) return null;
+  }
+  const reach = reachOf(state, unit);
+  if (!reach.size) return null;
+  // Noch kein Gegner bekannt: ins Unentdeckte ziehen, weg von der eigenen
+  // Hauptstadt (dort liegen die Nachbarn).
+  if (!target) return exploreMove(state, unit, player);
+  const mv = aimMove(state, unit, player, target, reach);
+  if (memo) { if (mv) memo.delete(unit.id); else memo.set(unit.id, sig); }
+  return mv;
+}
+&nbsp;
+function aimMove(state, unit, player, target, reach) {
+  const currentD = hexDistance(unit.q, unit.r, target.q, target.r);
+  const range = R.rangeOf(state, unit);
+  let best = null;
+  for (const [k, cost] of reach) {
+    const [q, r] = k.split(',').map(Number);
+    // Schonfrist: keine Stadt eines geschützten Menschen betreten.
+    const city = R.cityAt(state, q, r);
+    if (city &amp;&amp; R.graceProtects(state, player, city.owner)) <span class="branch-0 cbranch-no" title="branch not covered" >continue;</span>
+    const d = hexDistance(q, r, target.q, target.r);
+    const canHit = d &lt;= range;
+    let score = -d * 10;
+    if (canHit) score += 60;
+    // Waldläufer warten bevorzugt in Deckung (Wald, Hügel, Sumpf).
+    if (unit.type === 'ranger') score += (COVER[R.terrainAt(state, q, r)] || 0) * (canHit ? 3 : 1);
+    score -= cost * 0.5;
+    score += (unit.mp - cost) * 0.2;
+    if (!best || score &gt; best.score) best = { q, r, score, d, cost };
+  }
+  if (!best) <span class="branch-0 cbranch-no" title="branch not covered" >return null;</span>
+  if (best.d &gt;= currentD &amp;&amp; !(best.d &lt;= range &amp;&amp; currentD &gt; range)) return null;
+  return { unit, q: best.q, r: best.r };
+}
+&nbsp;
+// Schiffe ohne Feind in der Nähe fahren zum nächsten noch nicht erreichten
+// Leuchtturm.
+function lighthouseMove(state, unit) {
+  if (!UNITS[unit.type].abilities.includes('water') || unit.carry || unit.mp &lt;= 0) return null;
+  const open = R.lighthouseKeys(state).filter(k =&gt; !R.lighthouseFound(state, unit.owner, k))
+    .map(k =&gt; k.split(',').map(Number));
+  if (!open.length) return null;
+  if (state.units.some(e =&gt; R.hostile(state, unit.owner, e.owner) &amp;&amp; hexDistance(e.q, e.r, unit.q, unit.r) &lt;= 3)) return null;
+  const [lq, lr] = open.reduce((a, b) =&gt;
+    hexDistance(unit.q, unit.r, a[0], a[1]) &lt;= hexDistance(unit.q, unit.r, b[0], b[1]) ? a : b);
+  const cur = hexDistance(unit.q, unit.r, lq, lr);
+  // Wie bei bestMove: "kein Zug" gilt weiter, solange sich nichts ändert.
+  const memo = unit.id ? noMoveMemo(state) <span class="branch-0 cbranch-no" title="branch not covered" >: null;</span>
+  const sig = memo &amp;&amp; 'L' + moveSig(state, unit, unit.owner, { q: lq, r: lr });
+  if (memo &amp;&amp; memo.get('L' + unit.id) === sig) return null;
+  let best = null;
+  for (const k of reachOf(state, unit).keys()) {
+    const [q, r] = k.split(',').map(Number);
+    const d = hexDistance(q, r, lq, lr);
+    if (d &lt; cur &amp;&amp; (!best || d &lt; best.d)) best = { q, r, d };
+  }
+  if (memo) { if (best) memo.delete('L' + unit.id); else memo.set('L' + unit.id, sig); }
+  return best ? { kind: 'move', unit, q: best.q, r: best.r } : null;
+}
+&nbsp;
+// Felder auf der Linie zwischen zwei Hexfeldern (Würfelkoordinaten runden).
+function hexLine(q1, r1, q2, r2) {
+  const n = hexDistance(q1, r1, q2, r2);
+  const out = [];
+  for (let i = 1; i &lt; n; i++) {
+    const t = i / n;
+    const qf = q1 + (q2 - q1) * t + 1e-6, rf = r1 + (r2 - r1) * t + 1e-6, sf = -qf - rf;
+    let q = Math.round(qf), r = Math.round(rf);
+    const s = Math.round(sf);
+    const dq = Math.abs(q - qf), dr = Math.abs(r - rf), ds = Math.abs(s - sf);
+    if (dq &gt; dr &amp;&amp; dq &gt; ds) q = -r - s;
+    else if (dr &gt; ds) r = -q - s;
+    out.push([q, r]);
+  }
+  return out;
+}
+&nbsp;
+// Eigene, nahe Städte mit Straßen verbinden – höchstens ein Stück pro Runde,
+// nur im eigenen Gebiet (dort ohne Einheit möglich).
+function roadStep(state, player) {
+  if (!state.techs[player].includes(ROAD.tech) || state.stars[player] &lt; ROAD.cost + 9) return null;
+  if (state.aiRoadRound &amp;&amp; state.aiRoadRound[player] === state.round) return null;
+  const cities = R.citiesFor(state, player);
+  const pairs = [];
+  for (let i = 0; i &lt; cities.length; i++) {
+    for (let j = i + 1; j &lt; cities.length; j++) {
+      const d = hexDistance(cities[i].q, cities[i].r, cities[j].q, cities[j].r);
+      if (d &lt;= 6) pairs.push([d, cities[i], cities[j]]);
+    }
+  }
+  pairs.sort((a, b) =&gt; a[0] - b[0]);
+  for (const [, a, b] of pairs) {
+    for (const [q, r] of hexLine(a.q, a.r, b.q, b.r)) {
+      if (R.canBuildRoad(state, player, q, r).ok) return { kind: 'road', q, r };
+    }
+  }
+  return null;
+}
+&nbsp;
+// Belohnung für eine aufgestiegene Stadt wählen.
+function rewardStep(state, player) {
+  for (const city of R.citiesFor(state, player)) {
+    const opts = R.rewardOptions(city);
+    if (!opts.length) continue;
+    let pick = opts[0];
+    if (opts.includes('wall')) {
+      // Nur Feinde zählen, keine Einheiten von Friedenspartnern.
+      const threat = state.units.some(u =&gt; R.hostile(state, player, u.owner) &amp;&amp; hexDistance(u.q, u.r, city.q, city.r) &lt;= 3);
+      pick = threat ? 'wall' : 'resources';
+    } else if (opts.includes('borders')) pick = 'borders';
+    // Riese nur, wenn danach noch genug Sterne übrig sind, sonst Park.
+    else if (opts.includes('giant')) pick = state.stars[player] &gt;= UNITS.giant.cost + 5 ? 'giant' : 'park';
+    else if (opts.includes('workshop')) pick = 'workshop';
+    return { kind: 'reward', city, choice: pick };
+  }
+  return null;
+}
+&nbsp;
+// Erreichbare Ruine (nicht für Siedler und Schiffe).
+function ruinStep(state, unit) {
+  if (!state.ruins || unit.type === 'settler' || UNITS[unit.type].abilities.includes('water')) return null;
+  // Nur rechnen, wenn überhaupt eine Ruine in Bewegungsweite liegt.
+  const near = Object.keys(state.ruins).some(k =&gt; {
+    const [q, r] = k.split(',').map(Number);
+    return hexDistance(unit.q, unit.r, q, r) &lt;= unit.mp;
+  });
+  if (!near) return null;
+  const reach = reachOf(state, unit);
+  for (const [k] of reach) {
+    if (state.ruins[k]) {
+      const [q, r] = k.split(',').map(Number);
+      return { kind: 'move', unit, q, r };
+    }
+  }
+  return null;
+}
+&nbsp;
+// Söldnerlager: anwerben, wenn eine Einheit darauf steht, sonst ein
+// erreichbares, noch ungenutztes Lager ansteuern (nur mit genug Sternen).
+function campStep(state, unit) {
+  if (!state.camps || unit.type === 'settler' || unit.type === 'cart') return null;
+  const stars = state.stars[unit.owner];
+  const here = R.hireOption(state, unit);
+  if (here &amp;&amp; here.ok &amp;&amp; stars &gt;= here.cost + 2) return { kind: 'hire', unit };
+  if (unit.mp &lt;= 0 || here) return null;
+  const open = Object.entries(state.camps).filter(([k, c]) =&gt; {
+    if (c.used.includes(unit.owner) || stars &lt; R.mercCost(c.type) + 2) return false;
+    const [q, r] = k.split(',').map(Number);
+    return hexDistance(unit.q, unit.r, q, r) &lt;= unit.mp;
+  });
+  if (!open.length) return null;
+  const reach = reachOf(state, unit);
+  for (const [k] of open) {
+    if (!reach.has(k)) continue;
+    const [q, r] = k.split(',').map(Number);
+    return { kind: 'move', unit, q, r };
+  }
+  return null;
+}
+&nbsp;
+// Der Brander opfert sich: nur, wenn er dabei mehr zerstört, als er kostet.
+function fireshipWorth(state, ship, target) {
+  const res = R.battleResults(state, ship, target);
+  let value = res.damage &gt;= target.hp ? UNIT_VALUE[target.type] : 0;
+  const splash = Math.max(1, Math.round(res.damage / 2));
+  for (const e of state.units) {
+    if (e === target || hexDistance(e.q, e.r, target.q, target.r) !== 1 || !R.hostile(state, ship.owner, e.owner)) continue;
+    value += e.hp &lt;= splash ? UNIT_VALUE[e.type] : 1;
+  }
+  return value &gt;= UNIT_VALUE.fireship;
+}
+&nbsp;
+const wet = (state, q, r) =&gt; isWater(R.terrainAt(state, q, r));
+const atCoast = (state, q, r) =&gt; wet(state, q, r) || hexNeighbors(q, r).some(([nq, nr]) =&gt; wet(state, nq, nr));
+&nbsp;
+// Feindliche Schiffe oder Einheiten an der Küste höchstens 5 Felder von der Stadt.
+function navalThreat(state, player, city) {
+  return state.units.some(e =&gt; e.owner &amp;&amp; R.hostile(state, player, e.owner) &amp;&amp; !R.graceProtects(state, player, e.owner) &amp;&amp;
+    hexDistance(e.q, e.r, city.q, city.r) &lt;= 5 &amp;&amp; atCoast(state, e.q, e.r));
+}
+&nbsp;
+// Brander: zum lohnendsten erreichbaren Feind an der Küste fahren (Wert des
+// Ziels plus Nachbarn, die der Flächenschaden trifft, abzüglich Weg).
+function fireshipMove(state, ship, player) {
+  const foes = state.units.filter(e =&gt; e.owner &amp;&amp; R.hostile(state, player, e.owner) &amp;&amp; !R.graceProtects(state, player, e.owner) &amp;&amp;
+    atCoast(state, e.q, e.r) &amp;&amp; hexDistance(e.q, e.r, ship.q, ship.r) &lt;= 10);
+  if (!foes.length) return null;
+  const worth = e =&gt; UNIT_VALUE[e.type] + foes.filter(o =&gt; o !== e &amp;&amp; hexDistance(o.q, o.r, e.q, e.r) === 1).length * 2 -
+    hexDistance(e.q, e.r, ship.q, ship.r) * 0.8;
+  const target = foes.reduce((a, b) =&gt; (worth(b) &gt; worth(a) ? b : a));
+  const cur = hexDistance(ship.q, ship.r, target.q, target.r);
+  if (cur &lt;= 1) return null;
+  let best = null;
+  for (const [k, cost] of reachOf(state, ship)) {
+    const [q, r] = k.split(',').map(Number);
+    const d = hexDistance(q, r, target.q, target.r);
+    if (d &gt;= cur) continue;
+    const sc = -d * 10 - cost * 0.5;
+    if (!best || sc &gt; best.sc) best = { q, r, sc };
+  }
+  return best;
+}
+&nbsp;
+// Bannerträger: neben möglichst viele eigene Kämpfer (besonders solche nahe am
+// Feind), nicht ins Feuer; ohne Kämpfer in Reichweite zur nächsten Gruppe.
+function bannerMove(state, b) {
+  const player = b.owner;
+  const fighters = state.units.filter(u =&gt; u.owner === player &amp;&amp; u !== b &amp;&amp; UNITS[u.type].atk &gt; 0 &amp;&amp;
+    !UNITS[u.type].abilities.includes('water') &amp;&amp; !R.isAir(u.type) &amp;&amp; !UNITS[u.type].abilities.includes('banner'));
+  if (!fighters.length) return null;
+  const foes = state.units.filter(e =&gt; e.owner &amp;&amp; R.hostile(state, player, e.owner) &amp;&amp; R.canEverAttack(e.type));
+  const engaged = f =&gt; foes.some(e =&gt; hexDistance(e.q, e.r, f.q, f.r) &lt;= 3);
+  const weight = new Map(fighters.map(f =&gt; [f, engaged(f) ? 2 : 1]));
+  const score = (q, r) =&gt; {
+    let sc = 0;
+    for (const f of fighters) if (hexDistance(q, r, f.q, f.r) === 1) sc += weight.get(f);
+    if (R.threatened(state, { ...b, q, r })) sc -= 1.5;
+    if (R.cityAt(state, q, r)) sc -= 0.5;
+    return sc;
+  };
+  const reach = reachOf(state, b);
+  let best = { q: b.q, r: b.r, sc: score(b.q, b.r) };
+  for (const [k] of reach) {
+    const [q, r] = k.split(',').map(Number);
+    const sc = score(q, r);
+    if (sc &gt; best.sc) best = { q, r, sc };
+  }
+  if (best.sc &gt; 0 || !reach.size) return best.q !== b.q || best.r !== b.r ? best : null;
+  // Keiner in Reichweite: Richtung der nächsten Kämpfer (am liebsten der am Feind).
+  const goal = fighters.reduce((a, c) =&gt; (hexDistance(b.q, b.r, c.q, c.r) - weight.get(c) * 2 &lt; hexDistance(b.q, b.r, a.q, a.r) - weight.get(a) * 2 ? c : a));
+  const cur = hexDistance(b.q, b.r, goal.q, goal.r);
+  let mv = null, md = cur;
+  for (const [k] of reach) {
+    const [q, r] = k.split(',').map(Number);
+    const d = hexDistance(q, r, goal.q, goal.r);
+    if (d &lt; md &amp;&amp; !R.cityAt(state, q, r)) { md = d; mv = { q, r }; }
+  }
+  return mv;
+}
+&nbsp;
+// Deckungswert der Felder für Waldläufer.
+const COVER = { forest: 3, hills: 2, swamp: 1 };
+&nbsp;
+// Schwere Reiterei: zusammen höchstens dieser Anteil der Landkämpfer.
+const CAVALRY = ['knight', 'paladin'];
+const CAVALRY_MAX = 0.25;
+function cavalryShare(mine) {
+  const army = mine.filter(u =&gt; !UNITS[u.type].abilities.includes('water') &amp;&amp; UNITS[u.type].atk &gt; 0);
+  return army.length &lt; 4 <span class="branch-0 cbranch-no" title="branch not covered" >? 0 </span>: army.filter(u =&gt; CAVALRY.includes(u.type)).length / army.length;
+}
+&nbsp;
+// Waldläufer: Deckungsfeld neben dem Ziel, von dem aus er angreifen kann.
+function rangerCover(state, u, target) {
+  if (u.hasMoved || u.mp &lt;= 0 || COVER[R.terrainAt(state, u.q, u.r)]) return null;
+  let best = null;
+  for (const [k] of reachOf(state, u)) {
+    const [q, r] = k.split(',').map(Number);
+    const c = COVER[R.terrainAt(state, q, r)];
+    if (!c || hexDistance(q, r, target.q, target.r) &gt; R.rangeOf(state, u) || R.cityAt(state, q, r)) continue;
+    if (!best || c &gt; best.c) best = { q, r, c };
+  }
+  return best ? { kind: 'move', unit: u, q: best.q, r: best.r } : null;
+}
+&nbsp;
+// Sichtbare Felder wie R.isVisible (Sichtweite eigener Einheiten und Städte),
+// einmal als Menge berechnet statt für jede fremde Einheit neu.
+// Feldschlüssel als Zahl (schneller als der Text aus hk); +64 hält ihn eindeutig,
+// auch wenn eine Sichtweite über den Kartenrand reicht.
+const vkey = (q, r) =&gt; (q + 64) * 4096 + (r + 64);
+function visibleSet(state, player) {
+  const keys = new Set();
+  const add = (q, r, rad) =&gt; {
+    for (let dq = -rad; dq &lt;= rad; dq++) {
+      const lo = Math.max(-rad, -dq - rad), hi = Math.min(rad, -dq + rad);
+      for (let dr = lo; dr &lt;= hi; dr++) keys.add(vkey(q + dq, r + dr));
+    }
+  };
+  // Sichtweite hängt nur von Art, Feld und Technik ab: je Kombination einmal rechnen.
+  const sight = new Map();
+  for (const u of state.units) {
+    if (u.owner !== player) continue;
+    const k = u.type + '|' + R.terrainAt(state, u.q, u.r);
+    if (!sight.has(k)) sight.set(k, R.unitSight(state, u));
+    add(u.q, u.r, sight.get(k));
+  }
+  for (const c of state.cities) if (c.owner === player) add(c.q, c.r, VISION.city);
+  // Wachtürme wie in R.visibleKeys.
+  for (const [k, imp] of Object.entries(state.improvements <span class="branch-0 cbranch-no" title="branch not covered" >|| {})</span>) {
+    const def = Object.hasOwn(IMPROVEMENTS, imp) &amp;&amp; IMPROVEMENTS[imp];
+    if (!def || !def.sight) continue;
+    const [q, r] = k.split(',').map(Number);
+    if (R.ownLand(state, player, q, r)) add(q, r, def.sight);
+  }
+  return keys;
+}
+// Nebel-Ausschnitt → Menge der dabei sichtbaren Felder (für seenOwner).
+const visibleOf = new WeakMap();
+&nbsp;
+// Was ein Stamm wissen kann: fremde Einheiten nur in Sichtweite, Ruinen und
+// Söldnerlager nur auf entdeckten Feldern. Städte bleiben drin, weil die Regeln daraus die
+// Stadtgebiete berechnen; als Ziel zählt eine Stadt aber erst, wenn ihr Feld
+// entdeckt ist (knownCity), ihr Besitzer gilt wie zuletzt gesehen (seenOwner). Die KI
+// plant auf diesem Ausschnitt und sieht so wie ein Mensch nicht durch den
+// Nebel (auch der Tipp für Menschen verrät nichts Verborgenes).
+export function knownState(state, player) {
+  if (!state.explored || !state.explored[player] || state.noFog) return state;
+  const vis = visibleSet(state, player);
+  const known = {
+    ...state,
+    units: state.units.filter(u =&gt; u.owner === player || vis.has(vkey(u.q, u.r))),
+    ruins: state.ruins &amp;&amp; Object.fromEntries(Object.entries(state.ruins).filter(([k]) =&gt; {
+      const [q, r] = k.split(',').map(Number);
+      return R.isExplored(state, player, q, r);
+    })),
+    camps: state.camps &amp;&amp; Object.fromEntries(Object.entries(state.camps).filter(([k]) =&gt; {
+      const [q, r] = k.split(',').map(Number);
+      return R.isExplored(state, player, q, r);
+    }))
+  };
+  visibleOf.set(known, vis);
+  return known;
+}
+&nbsp;
+export function botStep(state, player) {
+  if (state.winner || state.turn !== player) <span class="branch-0 cbranch-no" title="branch not covered" >return null;</span>
+  return planStep(knownState(state, player), player);
+}
+&nbsp;
+function planStep(state, player) {
+  stepCtx = { state };
+  const mine = state.units.filter(u =&gt; u.owner === player);
+  const easy = state.aiLevel === 'easy' &amp;&amp; R.isBot(state, player);
+&nbsp;
+  const reward = rewardStep(state, player);
+  if (reward) return reward;
+&nbsp;
+  // Krieg und Frieden nur für KI-Stämme: Der Tipp für Menschen (gleiche
+  // Planung) soll auch im Frieden Züge vorschlagen statt einer Kriegserklärung.
+  if (R.isBot(state, player)) {
+    const war = warStep(state, player);
+    if (war) return war;
+    const peace = peaceStep(state, player);
+    if (peace) return peace;
+  }
+&nbsp;
+  let bestAttack = null;
+  for (const u of mine) {
+    if (u.acted) continue;
+    // Der Bannerträger stärkt die anderen und greift selbst nie an.
+    if (UNITS[u.type].abilities.includes('banner')) continue;
+    for (const t of R.attackTargets(state, u)) {
+      if (R.graceProtects(state, player, t.owner)) continue;
+      const converts = UNITS[u.type].abilities.includes('convert');
+      if (UNITS[u.type].abilities.includes('fireship') &amp;&amp; !fireshipWorth(state, u, t)) continue;
+      const res = converts ? null : R.battleResults(state, u, t);
+      // Bekehren hat keinen Gegenschlag: nur wertlose Ziele auslassen.
+      if (converts &amp;&amp; UNIT_VALUE[t.type] &lt; 2) <span class="branch-0 cbranch-no" title="branch not covered" >continue;</span>
+      if (!converts &amp;&amp; res.damage &lt; t.hp &amp;&amp; res.retaliation &gt;= u.hp) continue;
+      // Leichte KI greift nur an, wenn sie dabei mehr austeilt als einsteckt –
+      // außer das Ziel ist schon angeschlagen (unter halben Leben) oder
+      // mindestens zwei eigene Einheiten stehen daneben (sonst erobert sie nie
+      // eine verteidigte Stadt).
+      if (!converts &amp;&amp; easy &amp;&amp; res.damage &lt; t.hp &amp;&amp; res.damage &lt;= res.retaliation &amp;&amp; t.hp * 2 &gt;= R.hpCap(t) &amp;&amp;
+        mine.filter(m =&gt; hexDistance(m.q, m.r, t.q, t.r) === 1).length &lt; 2) continue;
+      const s = attackScore(state, u, t);
+      if (!bestAttack || s &gt; bestAttack.score) bestAttack = { kind: 'attack', attacker: u, defender: t, score: s };
+    }
+  }
+  if (bestAttack) {
+    // Waldläufer: erst in Deckung (Wald, Hügel, Sumpf) neben dem Ziel ziehen,
+    // dann angreifen (Sturm erlaubt Angriff nach dem Zug).
+    const cover = bestAttack.attacker.type === 'ranger' ? rangerCover(state, bestAttack.attacker, bestAttack.defender) : null;
+    if (cover) return cover;
+    return bestAttack;
+  }
+&nbsp;
+  const defend = defendStep(state, player);
+  if (defend) return defend;
+&nbsp;
+  const settle = settleStep(state, player);
+  if (settle) return settle;
+&nbsp;
+  // Aufrüsten, wenn genug Sterne übrig sind (Einheit steht noch im eigenen Gebiet).
+  // Reiter nur zum Ritter, solange die Reiterei unter ihrem Anteil bleibt.
+  for (const u of mine) {
+    const up = R.upgradeOption(state, u);
+    if (up &amp;&amp; up.ok &amp;&amp; state.stars[player] &gt;= up.cost + 8 &amp;&amp; !(u.type === 'rider' &amp;&amp; cavalryShare(mine) &gt; CAVALRY_MAX)) {
+      return { kind: 'upgrade', unit: u };
+    }
+  }
+&nbsp;
+  const spyTrain = spyTrainStep(state, player);
+  if (spyTrain) return spyTrain;
+  const balloonTrain = balloonTrainStep(state, player);
+  if (balloonTrain) return balloonTrain;
+&nbsp;
+  // Händler und Baumeister investieren jede zweite Runde zuerst in Gebäude.
+  const persona = R.personaOf(state, player);
+  if ((persona === 'builder' || persona === 'merchant') &amp;&amp; state.round % 2 === 0) {
+    const early = bestBuilding(state, player);
+    if (early) return early;
+  }
+  const targets = targetCities(state, player);
+  const unlocked = R.unlockedUnits(state, player);
+  const order = [
+    'giant', 'paladin', 'knight', 'horsearcher', 'battleship', 'airship', 'ship', 'swordsman', 'catapult', 'crossbow',
+    'boat', 'mindbender', 'ranger', 'archer', 'pikeman', 'defender', 'rider', 'warrior'
+  ];
+  // Gemischte Armee: keine Einheitenart über 35 % der Landtruppen, Ritter und
+  // Paladine zusammen nicht über CAVALRY_MAX.
+  const army = mine.filter(u =&gt; !UNITS[u.type].abilities.includes('water') &amp;&amp; UNITS[u.type].atk &gt; 0);
+  const share = t =&gt; army.length &lt; 4 ? 0 : CAVALRY.includes(t) ? cavalryShare(mine) : army.filter(u =&gt; u.type === t).length / army.length;
+  for (const c of R.citiesFor(state, player)) {
+    const stars = state.stars[player];
+    // Schiffsplatz frei und Hafen da? Sonst scheitert canTrain für Schiffe ohnehin;
+    // sind beide Bauplätze verbraucht, gibt es hier nichts mehr zu tun.
+    const canShip = !c.trainedShip &amp;&amp; R.cityPorts(state, c).length &gt; 0;
+    if (c.trained &amp;&amp; !canShip) continue;
+    const water = t =&gt; UNITS[t].abilities.includes('water');
+    // Rammbock, sobald eine feindliche Stadt nahe ist und noch keiner da ist.
+    const enemyCityNear = targets.some(e =&gt; seenOwner(state, player, e) &amp;&amp; hexDistance(e.q, e.r, c.q, c.r) &lt;= 6);
+    if (enemyCityNear &amp;&amp; unlocked.includes('ram') &amp;&amp; !mine.some(u =&gt; u.type === 'ram') &amp;&amp; stars &gt;= R.unitCost(state, player, 'ram') + 2 &amp;&amp;
+      R.canTrain(state, c, 'ram', player).ok) return { kind: 'train', city: c, type: 'ram' };
+    // Ab 6 Kämpfern ein Gedankenbeuger als Heiler und Bekehrer.
+    if (army.length &gt;= 6 &amp;&amp; unlocked.includes('mindbender') &amp;&amp; !mine.some(u =&gt; u.type === 'mindbender') &amp;&amp;
+      stars &gt;= R.unitCost(state, player, 'mindbender') + 2 &amp;&amp; R.canTrain(state, c, 'mindbender', player).ok) {
+      return { kind: 'train', city: c, type: 'mindbender' };
+    }
+    // Ab 5 Kämpfern ein Bannerträger, der die Truppe stärkt.
+    if (army.length &gt;= 5 &amp;&amp; unlocked.includes('bannerman') &amp;&amp; !mine.some(u =&gt; u.type === 'bannerman') &amp;&amp;
+      stars &gt;= R.unitCost(state, player, 'bannerman') + 3 &amp;&amp; R.canTrain(state, c, 'bannerman', player).ok) {
+      return { kind: 'train', city: c, type: 'bannerman' };
+    }
+    // Händlerkarren: einer zur Zeit, wenn es eine zweite Stadt gibt.
+    if (unlocked.includes('cart') &amp;&amp; !mine.some(u =&gt; u.type === 'cart') &amp;&amp; R.citiesFor(state, player).length &gt;= 2 &amp;&amp;
+      stars &gt;= R.unitCost(state, player, 'cart') + (persona === 'merchant' ? 2 : 8) &amp;&amp; R.canTrain(state, c, 'cart', player).ok) {
+      return { kind: 'train', city: c, type: 'cart' };
+    }
+    // Brander gegen feindliche Schiffe oder Einheiten an der Küste nahe der Stadt.
+    if (unlocked.includes('fireship') &amp;&amp; !mine.some(u =&gt; u.type === 'fireship') &amp;&amp; stars &gt;= R.unitCost(state, player, 'fireship') + 2 &amp;&amp;
+      navalThreat(state, player, c) &amp;&amp; R.canTrain(state, c, 'fireship', player).ok) return { kind: 'train', city: c, type: 'fireship' };
+    // Gegen nahe Reiterei Pikeniere aufstellen.
+    const cavalry = state.units.some(e =&gt; R.hostile(state, player, e.owner) &amp;&amp;
+      ['rider', 'knight', 'paladin'].includes(e.type) &amp;&amp; hexDistance(e.q, e.r, c.q, c.r) &lt;= 4);
+    if (cavalry &amp;&amp; unlocked.includes('pikeman') &amp;&amp; R.unitCost(state, player, 'pikeman') &lt;= stars &amp;&amp;
+      R.canTrain(state, c, 'pikeman', player).ok) return { kind: 'train', city: c, type: 'pikeman' };
+    // Bestes Wunschziel, das hier gerade möglich ist (Land- und Schiffsplatz getrennt).
+    for (const t of order) {
+      if (!unlocked.includes(t)) continue;
+      // Schiffe baut nur der Flottenblock darunter (mit Obergrenze),
+      // Luftschiffe nur Städte mit Ballonplatz.
+      if (water(t) || (R.isAir(t) &amp;&amp; !R.cityAirfields(state, c).length)) continue;
+      if (share(t) &gt; (CAVALRY.includes(t) ? CAVALRY_MAX : 0.35)) continue;
+      if (R.unitCost(state, player, t) &gt; stars) continue;
+      if (R.canTrain(state, c, t, player).ok) return { kind: 'train', city: c, type: t };
+      // Nur bis zum ersten bezahlbaren Landwunsch suchen: sonst spart die KI nie.
+      // Ein belegter Ballonplatz hält die Suche nicht auf.
+      if (!R.isAir(t)) break;
+    }
+    // Küstenstädte bauen auch Schiffe: eines je angefangene 3 Hafenstädte,
+    // Seefahrer dreimal so viele.
+    const naval = ['battleship', 'ship', 'boat'].find(t =&gt; unlocked.includes(t) &amp;&amp; R.unitCost(state, player, t) &lt;= stars - 2);
+    if (naval &amp;&amp; canShip) {
+      const fleet = mine.filter(u =&gt; water(u.type) &amp;&amp; !u.carry).length;
+      const ports = R.citiesFor(state, player).filter(pc =&gt; R.cityPorts(state, pc).length).length;
+      const cap = Math.ceil(ports / 3) * (persona === 'seafarer' ? 3 : 1);
+      if (fleet &lt; cap &amp;&amp; R.canTrain(state, c, naval, player).ok) return { kind: 'train', city: c, type: naval };
+    }
+  }
+&nbsp;
+  for (const u of mine) {
+    if (u.mp &lt;= 0) continue;
+    const r = ruinStep(state, u);
+    if (r) return r;
+  }
+  for (const u of mine) {
+    if (u.acted) continue;
+    const c = campStep(state, u);
+    if (c) return c;
+  }
+&nbsp;
+  const bridge = bridgeStep(state, player);
+  if (bridge) return bridge;
+&nbsp;
+  for (const u of mine) {
+    if (u.acted &amp;&amp; u.mp &lt;= 0) continue;
+    // Bannerträger ziehen zuletzt, wenn die Kämpfer schon stehen.
+    if (UNITS[u.type].abilities.includes('banner')) continue;
+    if (u.type === 'fireship') {
+      const mv = fireshipMove(state, u, player);
+      if (mv) return { kind: 'move', unit: u, q: mv.q, r: mv.r };
+    }
+    if (u.type === 'spy' || u.type === 'balloon') {
+      const mv = spyMove(state, u);
+      if (mv) return mv;
+      continue;
+    }
+    if (u.type === 'mindbender') {
+      const mv = healerMove(state, u);
+      if (mv) return { kind: 'move', unit: mv.unit, q: mv.q, r: mv.r };
+      continue;
+    }
+    if (u.type === 'cart') {
+      if (R.tradeOption(state, u)) return { kind: 'trade', unit: u };
+      const mv = cartMove(state, u);
+      if (mv) return { kind: 'move', unit: mv.unit, q: mv.q, r: mv.r };
+      continue;
+    }
+    if (u.type === 'settler') {
+      const mv = bestSettleMove(state, u);
+      if (mv) return { kind: 'move', unit: mv.unit, q: mv.q, r: mv.r };
+      continue;
+    }
+    const light = lighthouseMove(state, u);
+    if (light) return light;
+    const mv = bestMove(state, u, player);
+    if (mv) return { kind: 'move', unit: mv.unit, q: mv.q, r: mv.r };
+  }
+  for (const u of mine) {
+    if (u.mp &lt;= 0 || !UNITS[u.type].abilities.includes('banner')) continue;
+    const mv = bannerMove(state, u);
+    if (mv) return { kind: 'move', unit: u, q: mv.q, r: mv.r };
+  }
+&nbsp;
+  for (const c of R.citiesFor(state, player)) {
+    const cost = R.popCost(c, state);
+    if (c.pop &lt; 5 &amp;&amp; state.stars[player] &gt;= cost + 3 &amp;&amp; R.canBuyPop(state, c, player).ok) {
+      return { kind: 'buyPop', city: c };
+    }
+  }
+&nbsp;
+  const build = bestBuilding(state, player);
+  if (build) return build;
+&nbsp;
+  const techOrder = [
+    'organization', 'hunting', 'archery', 'farming', 'riding', 'roads',
+    'climbing', 'mining', 'shields', 'forestry', 'mathematics', 'meditation',
+    'philosophy', 'smithery', 'construction', 'freespirit', 'chivalry', 'crossbows', 'pikes',
+    'trade', 'mills', 'smelting', 'markets', 'fishing', 'sailing', 'ramming', 'navigation', 'aquatism',
+    'scholarship', 'horseshoes', 'ballooning', 'cartography', 'fishfarming', 'diplomacy',
+    'steel', 'medicine', 'seapower', 'harbors',
+    'paladins', 'airships', 'rotation', 'guilds', 'marksmen', 'monastic', 'castles'
+  ];
+  if (R.citiesFor(state, player).some(c =&gt; R.coastal(state, c))) {
+    techOrder.splice(techOrder.indexOf('roads') + 1, 0, ...techOrder.splice(techOrder.indexOf('fishing'), 2));
+  }
+  // Persönlichkeit: Lieblingstechniken nach vorn.
+  const favs = { conqueror: ['archery', 'riding', 'smithery', 'chivalry', 'crossbows'], merchant: ['roads', 'trade', 'markets', 'farming'],
+    seafarer: ['fishing', 'sailing', 'navigation', 'ramming'], builder: ['farming', 'construction', 'mills', 'mining', 'meditation'] }[persona] || [];
+  for (const t of favs.slice().reverse()) {
+    const i = techOrder.indexOf(t);
+    if (i &gt; 0) techOrder.unshift(...techOrder.splice(i, 1));
+  }
+  for (const t of techOrder) {
+    if (easy &amp;&amp; TECHS[t].tier &gt; 2) continue;
+    if (R.canResearch(state, t, player).ok &amp;&amp; state.stars[player] &gt;= R.techCost(state, t, player) + 5) {
+      return { kind: 'research', tech: t };
+    }
+  }
+&nbsp;
+  const road = roadStep(state, player);
+  if (road) return road;
+&nbsp;
+  return null;
+}
+&nbsp;
+// Einen KI-Schritt nur auf die Regeln anwenden (ohne Darstellung) – für
+// Tests und Simulationen.
+export function applyStep(state, step, player) {
+  switch (step.kind) {
+    case 'attack': return R.attack(state, step.attacker, step.defender);
+    case 'move': {
+      const res = R.moveUnit(state, step.unit, step.q, step.r);
+      // Weg von einer im Nebel verborgenen Einheit versperrt: nur dieses Ziel
+      // für den Rest des Zugs sperren (reachOf), die Einheit darf woandershin.
+      // Nach drei Fehlversuchen bleibt sie für diese Runde stehen.
+      if (!res.ok) {
+        let keys = blockedList(state, player);
+        if (!keys) { state.aiBlocked = { round: state.round, player, keys: [] }; keys = state.aiBlocked.keys; }
+        const pre = unitKey(step.unit);
+        keys.push(pre + hk(step.q, step.r));
+        if (keys.filter(k =&gt; k.startsWith(pre)).length &gt;= 3) step.unit.mp = 0;
+      }
+      return res;
+    }
+    case 'train': return R.trainUnit(state, step.city, step.type, player);
+    case 'buyPop': return R.buyPop(state, step.city, player);
+    case 'improve': return R.improve(state, step.city, step.type, step.q, step.r, player);
+    case 'settle': {
+      const res = R.foundCity(state, step.unit, player);
+      // Auf dem echten Stand merken (nicht auf der Nebel-Kopie), sonst geht
+      // die Wartezeit bis zum nächsten Siedler verloren.
+      if (res.ok) { if (!state.settlerAt) state.settlerAt = {}; state.settlerAt[player] = state.round; }
+      return res;
+    }
+    case 'research': return R.research(state, step.tech, player);
+    case 'reward': return R.chooseReward(state, step.city, step.choice, player);
+    case 'war': {
+      const res = R.declareWar(state, player, step.target);
+      // Auf dem echten Stand merken: peaceStep bietet danach länger keinen Frieden an.
+      if (res.ok) { if (!state.aiWarAt) state.aiWarAt = {}; state.aiWarAt[dipKey(player, step.target)] = state.round; }
+      return res;
+    }
+    case 'peace': {
+      const res = R.offerPeace(state, player, step.target);
+      if (res.ok) { if (!state.aiPeaceAt) state.aiPeaceAt = {}; state.aiPeaceAt[dipKey(player, step.target)] = state.round; }
+      return res;
+    }
+    case 'upgrade': return R.upgradeUnit(state, step.unit, player);
+    case 'trade': return R.trade(state, step.unit, player);
+    case 'hire': return R.hireMercenary(state, step.unit, player);
+    case 'road': {
+      const res = R.buildRoad(state, player, step.q, step.r);
+      if (res.ok) { if (!state.aiRoadRound) state.aiRoadRound = {}; state.aiRoadRound[player] = state.round; }
+      return res;
+    }
+    case 'bridge': {
+      const res = R.buildBridge(state, step.unit, step.dir, player);
+      if (res.ok) { if (!state.aiBridgeRound) state.aiBridgeRound = {}; state.aiBridgeRound[player] = state.round; }
+      return res;
+    }
+<span class="branch-0 cbranch-no" title="branch not covered" >    default: throw new Error('unknown step ' + step.kind);</span>
+  }
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-14T12:48:48.110Z
+            </div>
+        <script src="prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="sorter.js"></script>
+        <script src="block-navigation.js"></script>
+    </body>
+</html>
+    

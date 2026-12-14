@@ -466,7 +466,7 @@ async function runDevice(dev) {
   await record(page, dev, 'Wiederholung läuft');
   await page.evaluate(() => { window.__ui.setReplay(null); window.__ui.setReview(true); });
   await record(page, dev, 'Karte ansehen (Leiste unten)');
-  await page.evaluate(() => { window.__ui.setReview(false); try { window.__ui.showDefeat(window.__pb.app.state, { mode: 'bot' }); } catch (e) { } });
+  await page.evaluate(() => { window.__ui.setReview(false); try { window.__ui.showDefeat(window.__pb.app.state, { mode: 'bot' }); } catch (e) { /* Niederlage-Ansicht darf fehlen */ } });
   await page.waitForTimeout(200);
   await record(page, dev, 'Spielende: Niederlage');
   await page.close();

@@ -1,3 +1,4 @@
+// @ts-check
 // Kampagne: Missionen mit festem Aufbau, einem Ziel und Sternwertung.
 // 1 Stern = Ziel erreicht, 2 bzw. 3 Sterne = schneller als die Vorgaben.
 

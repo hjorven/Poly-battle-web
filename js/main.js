@@ -1,3 +1,4 @@
+// @ts-check
 import * as R from './rules.js';
 import { hexDistance } from './hex.js';
 import * as render from './render.js';
@@ -910,6 +911,7 @@ async function doHire(unit) {
   unit = liveUnit(unit);
   if (!unit) return;
   const log = L.entry.hire(unit);
+  /** @type {any} */
   const res = R.hireMercenary(app.state, unit, actAs());
   if (!res.ok) { ui.toast(res.reason, 'warn'); sfx('error'); return; }
   L.logAction(app.state, log);
@@ -1079,6 +1081,7 @@ async function playBotStep(step, player) {
   const seen = (q, r) => R.isVisible(app.state, human, q, r);
   const visibleBefore = botStepVisible(step);
   if (step.kind === 'move' && visibleBefore) render.setMovePath(step.unit.id, R.pathTo(app.state, step.unit, step.q, step.r));
+  /** @type {any} */
   const res = applyStep(app.state, step, player) || {};
   const visible = visibleBefore || botStepVisible(step);
   if (!visible && step.kind !== 'war') {

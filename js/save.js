@@ -1,3 +1,4 @@
+// @ts-check
 // Lokaler Spielstand (Solo gegen KI und Hotseat) im localStorage.
 // Online-Partien liegen in Supabase und werden hier nicht gespeichert.
 

@@ -2,7 +2,7 @@ import assert from 'node:assert';
 import * as R from '../js/rules.js';
 import {
   UNITS, TERRAIN, MAP_W, MAP_H, START_STARS, MAX_POP, TRIBES,
-  RESOURCES, IMPROVEMENTS, LIGHTHOUSE, SCORE, TECHS, MONUMENT_POP, ROAD, BOUNTY
+  IMPROVEMENTS, LIGHTHOUSE, SCORE, TECHS, MONUMENT_POP, ROAD, BOUNTY
 } from '../js/config.js';
 import { hk, hexDistance, neighbors, inBounds, forEachHex } from '../js/hex.js';
 import { botStep, applyStep, knownState } from '../js/ai.js';
@@ -772,7 +772,7 @@ test('Krieger vs Krieger: 5 Schaden, 5 Vergeltung', () => {
   const res = R.battleResults(st, a, d);
   assert.strictEqual(res.damage, 5);
   assert.strictEqual(res.retaliation, 5);
-  const out = R.attack(st, a, d);
+  R.attack(st, a, d);
   assert.strictEqual(d.hp, 5);
   assert.strictEqual(a.hp, 5);
   assert.ok(a.acted && a.mp === 0, 'Angreifer verbraucht');
@@ -1291,7 +1291,7 @@ test('createGame: 5 Spieler, mehrere Seeds', () => {
 
 test('createGame: Start-Sterne-Option', () => {
   const normal = R.createGame(4321, 4, { tribe: 'vengir', stars: 10 });
-  const tr = R.tribeName(normal, 'player_1'); // nur um Zugriff zu zeigen
+  R.tribeName(normal, 'player_1'); // nur um Zugriff zu zeigen
   assert.ok(normal.stars['player_1'] >= 10, 'reich: >= 10 Sterne');
   const knapp = R.createGame(4321, 4, { stars: 2 });
   assert.ok(knapp.stars['player_1'] >= 2 && knapp.stars['player_1'] < 10, 'knapp: wenige Sterne');
@@ -1642,7 +1642,6 @@ test('Komplette KI-Partien: jede Stärke, Perfektion bis zum Ende', () => {
       assert.ok(!res || res.ok !== false || step.kind === 'move', `${lvl}: ${step.kind} gültig (${res && res.reason})`);
     }
     assert.ok(st.winner, lvl + ': Spiel endet');
-    const pending = st.cities.filter(c => c.owner && R.pendingLevel(c) && st.ai.includes(c.owner) && c.owner !== st.turn);
     assert.ok(Object.keys(st.ruinsBy).length > 0, lvl + ': Ruinen werden erkundet');
     for (const u of st.units) assert.ok(u.hp > 0 && u.hp <= R.hpCap(u));
     console.log(`      (${lvl}: Sieger ${st.winner} durch ${st.endReason}, Runde ${st.round})`);

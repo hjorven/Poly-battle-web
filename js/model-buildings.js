@@ -1,3 +1,4 @@
+// @ts-check
 // Gebäude- und Stadtmodelle (aus render.js ausgelagert, unverändert).
 
 import * as THREE from 'three';
