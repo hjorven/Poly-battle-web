@@ -16,6 +16,6 @@
 - [Technik](Technik)
 - [Mitmachen](https://github.com/hjorven/Poly-battle-web/blob/main/CONTRIBUTING.de.md)
 
-[Jetzt spielen](https://hjorven.github.io/Poly-battle-web/)
+[Jetzt spielen](https://poly.jorven.de/)
 
 **English:** [Home](Home)

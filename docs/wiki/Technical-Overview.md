@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](Technik)
 
-Poly Battle is plain HTML, CSS and JavaScript (ES modules) with no build step. The 3D view uses [Three.js](https://threejs.org/) 0.160 via an import map (the file lives under `vendor/` in the repository, no CDN needed); online mode uses [Supabase](https://supabase.com/).
+Poly Battle is plain HTML, CSS and JavaScript (ES modules) with no build step for development. The 3D view uses [Three.js](https://threejs.org/) 0.160 via an import map (the file lives under `vendor/` in the repository, no CDN needed); online mode uses [Supabase](https://supabase.com/).
 
 ## Getting started
 
@@ -36,6 +36,8 @@ npm run screenshots  # retake the images for README and wiki (docs/*.png)
 | `js/profile.js` | profile, levels, achievements, cosmetics, daily/weekly challenge |
 | `js/campaign.js` | campaign missions |
 | `js/admin.js`, `js/admin-panel.js` | admin/creative panel for testing (password, online only during your own turn) |
+| `js/tutorial.js` | the five tutorial lessons |
+| `js/names.js` | name check while typing; the same word list runs on the server (`pb_check_name`) |
 | `js/share.js` | result image for sharing |
 | `js/sound.js` | sound effects (Web Audio) |
 | `test/logic.test.js` | tests for rules, AI, game state, profile |
@@ -44,18 +46,40 @@ npm run screenshots  # retake the images for README and wiki (docs/*.png)
 | `scripts/verify-scores.mjs` | replays submitted challenges from the move log and stores the recomputed score (`.github/workflows/verify-scores.yml`, every 10 minutes) |
 | `scripts/set-admin-password.mjs` | sets the admin password (`npm run admin-passwort -- "…"`; only a hash ends up in the code) |
 | `supabase/migrations/` | database schema and server functions |
+| `build-dist.py` | copies the public files to `dist/` before each deploy |
+| `wrangler.jsonc`, `_headers` | Cloudflare Workers configuration, security and cache headers |
 
 ## Interface
 
 Inspired by Mini Metro: the map stays clear, the controls sit in floating cards along the edges, information about cities and units appears as a sign on the object, and actions as a toolbar at the bottom. Design: plain and angular, one typeface (system font), main colour forest green, stars in amber, hexagons only as markers and badges. All colours are CSS variables in `css/style.css`, once for light and once for dark.
 
-The game interface is German only; code comments are German as well.
+The game interface is German only, and so are the code comments. Documentation, configuration and workflow files are in English.
 
 ## Principles
 
 - **Rules are pure.** `rules.js` knows neither the DOM nor Three.js; everything that changes the game state lives there and is testable.
 - **The game state is a JSON object.** It is saved locally, sent online and checked with `validState` on load.
 - **Robust against everything.** Corrupted save games or profiles must never break the game; errors in the AI or in rendering side effects are caught.
+
+## 3D models
+
+There are no model files. `js/render.js` builds every unit, building, resource and landmark from Three.js primitives (`box`, `cyl`, `cone`, `ico`) with flat-shaded Lambert materials:
+
+- `unitBody(type, color)` builds every unit type. People are made by `person()`: legs, torso, head and two arms whose hand groups stay upright, so weapons attached there sit in the hand.
+- `buildingNode(type)`, `improvementNode(type)`, `resourceNode(type)` and the nodes for ruins, camps, lighthouses, roads and bridges build the rest of the map.
+- Geometries are cached by their dimensions (`geo()`), and materials that never change are shared per colour (`mat()`). Only parts in the team colour get a fresh material, so units can be created and removed without piling up GPU resources.
+- The shadow map is only redrawn while something moves, and every fourth frame otherwise. When the map has been idle for 1.5 seconds it renders every second frame, and not at all while a full-screen menu covers it. On phones the pixel ratio is capped at 1.5.
+- If the browser drops the WebGL context, rendering stops and the board is rebuilt from the last state once the context is restored.
+
+New models should fit the low-poly medieval look: a few primitives, flat colours, no textures.
+
+## Deployment
+
+The game is served by Cloudflare Workers (static assets) at [poly.jorven.de](https://poly.jorven.de/). Every push to `main` deploys automatically. Before each deploy, Cloudflare runs `python3 build-dist.py`, which copies only the public files (`index.html`, `datenschutz.html`, `sw.js`, `manifest.webmanifest`, `_headers`, `css/`, `js/`, `icons/`, `vendor/`) into `dist/`. `wrangler.jsonc` binds the Worker to `poly.jorven.de` and turns off the `*.workers.dev` address and preview URLs. `_headers` sets the Content Security Policy and cache times.
+
+The service worker (`sw.js`) asks the network first, so a new deploy is active on the next page load; the cached copy is only used offline. New game files belong in the `CORE` list in `sw.js`, so they are cached on the first visit and not only once they have been loaded.
+
+Database migrations are not deployed with the game. They are applied to Supabase separately.
 
 ## Online server
 
@@ -65,6 +89,16 @@ All tables are locked for clients (row level security without grants). Reading a
 - Profiles and leaderboard: `pb_claim_name`, `pb_my_profile`, `pb_save_profile`, `pb_submit_score`, `pb_leaderboard` – names are checked; challenge scores only count after `scripts/verify-scores.mjs` has replayed the game from the move log.
 
 Player IDs are stored in the database only as SHA-256 checksums. The server does not recompute the game rules, but when saving it checks whether the new state is possible at all (`pb_check_plausible`): turn, technologies, stars, units, cities and victory compared with the stored state, with generous limits. Test matches from the admin panel are exempt and visibly marked for all players.
+
+## Privacy and limits
+
+The database stores game states, names, profile data and scores, but no email addresses and no accounts. Player IDs are stored only as SHA-256 checksums. The privacy policy for players is [datenschutz.html](https://github.com/hjorven/Poly-battle-web/blob/main/datenschutz.html) (German, linked in the game menu).
+
+`save_match` also checks the turn order (next player, round, turn limit, score victory only at the limit) and that the cities, units, technologies and stars of tribes that did not move only change in ways the rules allow. What the moving player does with their own units is not recomputed on the server. In online matches the fog of war exists only in the display: other players receive the full state and could read it from the browser console.
+
+Rate limits: per network 20 new matches and 60 leaderboard submissions per hour; per player 20 running matches; per profile 3 submissions waiting for verification; move logs up to 96 KB. The same log counts only once per challenge.
+
+Retention (cleaned up on every new match, submission and name choice, see `pb_cleanup`): online matches 30 days after the last move (7 days without opponents), submissions with move log 30 days, leaderboard entries 90 days, profiles 365 days after the last change (180 days without progress), salted IP checksums 1 day.
 
 ## Tests
 

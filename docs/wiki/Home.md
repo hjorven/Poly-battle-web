@@ -4,7 +4,7 @@
 
 Poly Battle is a turn-based strategy game in the browser, inspired by *The Battle of Polytopia*: tribes found cities, research, build and conquer a hexagon world in low-poly 3D.
 
-**Play now:** https://hjorven.github.io/Poly-battle-web/ – on PC, tablet and phone, no installation and no account.
+**Play now:** https://poly.jorven.de/ – on PC, tablet and phone, no installation and no account.
 
 > The game itself is in German. This wiki gives button and menu names in German as they appear in the game, with an English translation, for example **Zug beenden** (End turn).
 

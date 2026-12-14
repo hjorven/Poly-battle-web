@@ -27,6 +27,8 @@ npm test
 
 There is no build step; `npm install` only fetches Playwright for the browser tests. Code changes are visible after reloading the page.
 
+`main` is deployed to [poly.jorven.de](https://poly.jorven.de/) automatically on every push, so nothing goes to `main` without a pull request. The deploy only runs `build-dist.py`, which copies the public files to `dist/`. If you add a new top-level file or folder the game needs, add it to `build-dist.py` as well, and new game files to the `CORE` list in `sw.js`.
+
 ## Pull request workflow
 
 1. Create a branch from the current `main`, for example `feature/trade-routes` or `fix/bridge-ship`.
