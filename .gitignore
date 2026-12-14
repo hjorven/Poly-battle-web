@@ -1,5 +1,5 @@
 node_modules/
 test-results/
-ui-audit.json
+ui-audit*.json
 dist/
 coverage/

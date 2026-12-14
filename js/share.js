@@ -5,6 +5,7 @@
 import { TERRAIN, MAP_W, NAMES } from './config.js';
 import { toWorld, forEachHex, hk } from './hex.js';
 import { cityTiles, playerColor, tribeName, ranking, scoreBreakdown } from './rules.js';
+import { tx } from './i18n.js';
 
 const W = 1080, H = 1350;
 const GAME_URL = 'poly.jorven.de';
@@ -98,7 +99,7 @@ function drawChart(ctx, state, box) {
     path(); ctx.strokeStyle = css(playerColor(state, p)); ctx.lineWidth = 4; ctx.stroke();
   }
   ctx.fillStyle = '#71717a'; ctx.font = '24px system-ui, sans-serif'; ctx.textAlign = 'left';
-  ctx.fillText(`Punkteverlauf · Runde ${r0}–${r1}`, box.x, box.y + box.h + 34);
+  ctx.fillText(tx(`Punkteverlauf · Runde ${r0}–${r1}`), box.x, box.y + box.h + 34);
 }
 
 // Zeichnet das Bild; `me` = eigener Stamm (oder null), `headline` z. B. „Sieg!“.
@@ -115,10 +116,10 @@ function drawShareImage(state, me, headline, mapImage = null) {
   ctx.fillStyle = '#facc15'; ctx.font = 'bold 30px system-ui, sans-serif';
   ctx.fillText('POLY BATTLE', 48, 62);
   ctx.fillStyle = '#ffffff'; ctx.font = 'bold 64px system-ui, sans-serif';
-  ctx.fillText(headline, 48, 132);
+  ctx.fillText(tx(headline), 48, 132);
   ctx.fillStyle = '#a1a1aa'; ctx.font = '28px system-ui, sans-serif';
   const sub = [me ? nameOf(state, me) : null, `Runde ${state.round}`, state.daily ? `Tagesherausforderung ${state.daily.split('-').reverse().join('.')}` : null].filter(Boolean).join(' · ');
-  ctx.fillText(sub, 48, 172);
+  ctx.fillText(tx(sub), 48, 172);
 
   if (mapImage) {
     // Foto der 3D-Welt (Städte, Straßen, Felder, Gebäude wie im Spiel).
@@ -135,7 +136,7 @@ function drawShareImage(state, me, headline, mapImage = null) {
   const rows = ranking(state).slice(0, 5);
   let y = 880;
   ctx.font = 'bold 26px system-ui, sans-serif'; ctx.fillStyle = '#71717a';
-  ctx.fillText('RANGLISTE', 48, y - 20);
+  ctx.fillText(tx('RANGLISTE'), 48, y - 20);
   rows.forEach(({ player, score }, i) => {
     const b = scoreBreakdown(state, player);
     const rowY = y + i * 52;
@@ -148,16 +149,16 @@ function drawShareImage(state, me, headline, mapImage = null) {
     ctx.strokeRect(96, rowY + 4, 24, 24);
     ctx.fillStyle = b.cities ? '#18181b' : '#a1a1aa';
     ctx.font = (player === me ? 'bold ' : '') + '30px system-ui, sans-serif';
-    ctx.fillText(nameOf(state, player) + (player === me ? ' (du)' : ''), 134, rowY + 26);
+    ctx.fillText(nameOf(state, player) + (player === me ? tx(' (du)') : ''), 134, rowY + 26);
     ctx.textAlign = 'right';
-    ctx.fillText(`${score} P`, 588, rowY + 26);
+    ctx.fillText(tx(`${score} P`), 588, rowY + 26);
     ctx.textAlign = 'left';
   });
   drawChart(ctx, state, { x: 640, y: 870, w: 392, h: 220 });
 
   ctx.fillStyle = '#18181b'; ctx.fillRect(0, H - 90, W, 90);
   ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px system-ui, sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText(`Spiel mit: ${GAME_URL}`, W / 2, H - 34);
+  ctx.fillText(tx(`Spiel mit: ${GAME_URL}`), W / 2, H - 34);
   return canvas;
 }
 
