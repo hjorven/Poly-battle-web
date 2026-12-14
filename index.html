@@ -57,6 +57,7 @@
     <div id="toast-area"></div>
     <aside id="panel" class="hidden"></aside>
     <div id="unit-chip" class="hidden"></div>
+    <button id="undoBtn" class="btn hidden" title="Letzte Bewegung zurücknehmen (Z)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Rückgängig</button>
     <div id="news" class="hidden" role="status" aria-live="polite"></div>
     <div id="coach" class="hidden" role="status" aria-live="polite"></div>
     <div id="tutor" class="hidden" role="status" aria-live="polite"></div>
@@ -83,6 +84,7 @@
       <button class="cam-btn" data-cam="rotR" title="Nach rechts drehen (E)" aria-label="Nach rechts drehen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="cam-btn" data-cam="reset" title="Ansicht zurücksetzen (N)" aria-label="Ansicht zurücksetzen">N</button>
       <button class="cam-btn" data-cam="tiltDown" title="Flacher (F)" aria-label="Flacher"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="cam-btn danger-btn" data-cam="danger" aria-pressed="false" title="Gefahrenkarte: Felder, die sichtbare Gegner nächste Runde angreifen können (G)" aria-label="Gefahrenkarte"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l9 16H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </div>
   </main>
 

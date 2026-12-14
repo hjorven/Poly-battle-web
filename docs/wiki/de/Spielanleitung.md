@@ -40,6 +40,10 @@ Die Karte ist die Hauptsache; alles Weitere liegt in schwebenden Kärtchen an de
 
 **Hell oder dunkel:** im Menü unter „Einstellungen“, „Darstellung“: Wie System, Hell oder Dunkel.
 
+**Reichweite der Gegner und Gefahrenkarte:** Tippe eine gegnerische Einheit an, um orange zu sehen, wohin sie nächste Runde ziehen und welche Felder sie von dort angreifen könnte. Der Knopf mit dem Warndreieck bei den Kamera-Knöpfen (Taste G) zeigt alle Felder, die sichtbare Gegner nächste Runde angreifen könnten.
+
+**Rückgängig:** Nach einer Bewegung, die nichts Neues gezeigt hat (kein neues Feld, kein neuer Gegner in Sicht, keine Ruine oder Eroberung), erscheint unten links „Rückgängig“ (Taste Z) und nimmt die Bewegung zurück. Angriffe, Bauen, Forschung und Zugende lassen sich nicht zurücknehmen. Online nicht verfügbar.
+
 **Einstellungen:** Der Reiter „Einstellungen“ im Menü sammelt Ton an/aus, Lautstärke der Effekte, Musik (Aus, Leise, Mittel, Laut; im Browser erzeugt, ruhig beim Aufbauen, dunkler mit leisem Puls, wenn eigene Städte bedroht sind, schneller in den letzten fünf Runden der Perfektion), Grafik-Qualität (Hoch, Mittel, Sparsam: weniger Auflösung, keine Schatten, weniger Effekte), Kamerawackeln, schnelle Gegnerzüge (Animationen und Pausen der KI laufen etwa dreimal so schnell), Spielhinweise, Mitteilungen, Sprache, Ansicht und Darstellung.
 
 ## Städte ausbauen

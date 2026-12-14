@@ -307,6 +307,37 @@ function nextIdle() {
   refresh();
 }
 
+// Felder, die der Betrachter kennt (Reichweiten im Nebel verraten sonst Gelände).
+function knownKeys(keys) {
+  const v = viewer();
+  if (!v) return keys;
+  return keys.filter(k => { const [q, r] = k.split(',').map(Number); return R.isExplored(app.state, v, q, r); });
+}
+
+// Gefahrenkarte (Knopf „Gefahr“ an der Kamera, Taste G): alle Felder, die
+// sichtbare Gegner im nächsten Zug angreifen könnten.
+function dangerTiles() {
+  const st = app.state;
+  const v = viewer();
+  if (!app.danger || !st || !v || st.winner) return null;
+  const out = new Set();
+  for (const e of st.units) {
+    if (!R.hostile(st, v, e.owner) || !R.isVisible(st, v, e.q, e.r)) continue;
+    for (const k of R.threatReach(st, e).hit) out.add(k);
+  }
+  return knownKeys([...out]);
+}
+
+function highlight(opts) {
+  render.setHighlights({ threat: dangerTiles(), ...opts });
+}
+
+function toggleDanger() {
+  app.danger = !app.danger;
+  document.querySelectorAll('[data-cam="danger"]').forEach(b => b.setAttribute('aria-pressed', app.danger ? 'true' : 'false'));
+  updateSelection();
+}
+
 function updateSelection() {
   const st = app.state;
   if (!st) return;
@@ -315,7 +346,7 @@ function updateSelection() {
     else if (app.sel.kind === 'city' && !R.cityAt(st, app.sel.q, app.sel.r)) app.sel = null;
   }
   if (!app.sel) {
-    render.setHighlights({});
+    highlight({});
     ui.hidePanel();
     ui.hideUnitChip();
     return;
@@ -327,7 +358,11 @@ function updateSelection() {
     const canMove = myTurn() && u.owner === ctx().actAs && u.mp > 0;
     const canBridge = myTurn() && u.owner === ctx().actAs && !u.acted;
     const pend = app.pending && app.pending.unitId === u.id && !app.pending.until ? app.pending : null;
-    render.setHighlights({
+    // Fremde Einheit: zeigen, wohin sie im nächsten Zug ziehen und was sie angreifen könnte.
+    const foreign = u.owner !== ctx().actAs && viewer() && u.owner !== viewer();
+    const tr = foreign ? R.threatReach(st, u) : null;
+    highlight({
+      ...(tr ? { reach: knownKeys([...tr.move.keys()]), threat: knownKeys(tr.hit) } : {}),
       selected: u.q + ',' + u.r,
       target: pend ? pend.key : null,
       move: canMove ? R.reachableMap(st, u) : null,
@@ -353,7 +388,7 @@ function updateSelection() {
     ui.showUnitChip(st, u, { ...ctx(), hint, duel, expanded: app.panelOpen });
   } else {
     const city = R.cityAt(st, app.sel.q, app.sel.r);
-    render.setHighlights({ selected: city.q + ',' + city.r });
+    highlight({ selected: city.q + ',' + city.r });
     ui.hideUnitChip();
     ui.showCityPanel(st, city, ctx());
   }
@@ -688,6 +723,8 @@ function announce(events) {
 }
 
 async function afterAction(events = []) {
+  setUndo(app.undoNext || null);
+  app.undoNext = null;
   ui.showCoach(null);
   app.pending = null;
   announce(events);
@@ -828,13 +865,47 @@ function viewer() {
   return null;
 }
 
+// Rückgängig: nur für Bewegungen in lokalen Partien, die nichts Neues zeigen
+// (kein neues Feld entdeckt, kein Gegner neu in Sicht, kein Ereignis wie
+// Eroberung oder Ruine). Jede andere Aktion und das Zugende löschen es.
+function sightSignature(st, p) {
+  const seen = st.units.filter(u => u.owner !== p && R.isVisible(st, p, u.q, u.r)).map(u => u.id).sort().join(',');
+  return ((st.explored && st.explored[p]) || []).length + '|' + seen;
+}
+
+function canOfferUndo() {
+  return !app.online && !app.reviewing && !(app.state && app.state.tutorial) && (app.mode === 'bot' || app.mode === 'hotseat');
+}
+
+function setUndo(snap) {
+  app.undo = snap;
+  ui.setUndo(!!snap);
+}
+
+function doUndo() {
+  const snap = app.undo;
+  if (!snap || app.busy || !myTurn() || snap.gen !== app.gen) { setUndo(null); return; }
+  setUndo(null);
+  adopt(JSON.parse(snap.json));
+  app.sel = snap.sel;
+  app.pending = null;
+  render.syncBoard(app.state, viewer());
+  sfx('move', { pitch: 0.8 });
+  refresh();
+  persist();
+}
+
 async function doMove(unit, q, r) {
   app.busy = true;
   render.setMovePath(unit.id, R.pathTo(app.state, unit, q, r));
   const log = L.entry.move(unit, q, r);
+  const me = unit.owner;
+  const before = canOfferUndo() ? { json: JSON.stringify(app.state), sight: sightSignature(app.state, me), sel: { kind: 'unit', id: unit.id }, gen: app.gen } : null;
   const res = R.moveUnit(app.state, unit, q, r);
   if (!res.ok) { app.busy = false; refresh(); return; }
   L.logAction(app.state, log);
+  const quiet = before && !res.events.length && sightSignature(app.state, me) === before.sight;
+  app.undoNext = quiet ? before : null;
   if (!res.events.some(e => e.kind === 'embark')) sfx('move');
   app.sel = { kind: 'unit', id: unit.id };
   await render.syncBoard(app.state, viewer());
@@ -1081,6 +1152,7 @@ function doEndTurnNow() {
 
 async function doEndTurn() {
   if (!myTurn()) return;
+  setUndo(null);
   const idle = R.idleUnits(app.state, actAs());
   if (app.mode !== 'hotseat' && idle.length) {
     ui.showConfirm(`Noch bereit: ${ui.describeUnits(idle)}. Zug trotzdem beenden?`, () => { if (myTurn()) doEndTurnNow(); });
@@ -1783,6 +1855,7 @@ function endReview() {
 // Gemeinsamer Start aller lokalen Partien.
 function resetLocal(mode) {
   endReview();
+  setUndo(null);
   app.gen++;
   app.mode = mode;
   app.online = false;
@@ -2170,6 +2243,8 @@ function uiHandlers() {
       else if (cmd === 'rotR') render.rotateCamera(1);
       else if (cmd === 'tiltUp') render.tiltCamera(-1);
       else if (cmd === 'tiltDown') render.tiltCamera(1);
+      else if (cmd === 'danger') toggleDanger();
+      else if (cmd === 'undo') doUndo();
       else render.resetCamera();
     },
     onHotkey: key => {
