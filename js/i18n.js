@@ -14,9 +14,8 @@
 import EN from './lang/en.js';
 
 const KEY = 'pb_lang';
-// Browsersprache erst auswerten, wenn alles übersetzt ist; bis dahin Englisch
-// nur über die Einstellung im Menü.
-const AUTO = false;
+// Ohne Wahl im Menü entscheidet die Browsersprache: Deutsch bei „de…“, sonst Englisch.
+const AUTO = true;
 /** @type {Record<string, string>} */
 export const LANG_NAMES = { de: 'Deutsch', en: 'English' };
 

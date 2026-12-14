@@ -2,7 +2,7 @@
 """
 Build script for Poly Battle.
 Copies only necessary public website files to dist/ for Cloudflare Workers deployment.
-Includes: index.html, datenschutz.html, sw.js, manifest, css, js, icons, vendor
+Includes: index.html, datenschutz.html, privacy.html, sw.js, manifest, css, js, icons, vendor
 Excludes: node_modules, package.json, package-lock.json, git metadata, test files
 """
 
@@ -25,7 +25,7 @@ EXCLUDE = {
 # copies ROOT_FILES and the css, js, icons and vendor folders.
 
 # Files to always include at root level
-ROOT_FILES = {"index.html", "datenschutz.html", "sw.js", "manifest.webmanifest", "_headers"}
+ROOT_FILES = {"index.html", "datenschutz.html", "privacy.html", "sw.js", "manifest.webmanifest", "_headers"}
 
 # URLs to adjust for custom domain
 URL_BASE_REPLACEMENTS = [

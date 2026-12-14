@@ -6,7 +6,7 @@ Poly Battle is a turn-based strategy game in the browser, inspired by *The Battl
 
 **Play now:** https://poly.jorven.de/ – on PC, tablet and phone, no installation and no account.
 
-> The game itself is in German. This wiki gives button and menu names in German as they appear in the game, with an English translation, for example **Zug beenden** (End turn).
+> The game is available in English and German; it follows your browser language (switch in the menu under Game settings → Language). This wiki gives button and menu names as they appear in the German version, with the English name in brackets, for example **Zug beenden** (End turn).
 
 ## For players
 

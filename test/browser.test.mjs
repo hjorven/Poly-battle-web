@@ -38,6 +38,8 @@ const DEVICES = {
 
 // PB_CHROMIUM (oder CHROMIUM): eigener Chromium-Pfad, siehe scripts/chromium-path.mjs.
 const browser = await chromium.launch({ executablePath: chromiumPath(), args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+// Das Spiel wählt die Sprache nach dem Browser: Tests laufen auf Deutsch.
+{ const open = browser.newContext.bind(browser); browser.newContext = (o = {}) => open({ locale: 'de-DE', ...o }); }
 const only = process.argv[2] ? process.argv[2].toLowerCase() : null;
 let passed = 0, failed = 0;
 

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy and reporting names – Poly Battle</title>
+  <meta name="color-scheme" content="light dark">
+  <!-- Englische Fassung von datenschutz.html; maßgeblich ist die deutsche Fassung. -->
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Das Spiel sperrt Scrollen und Markieren – diese Seite ist zum Lesen da. */
+    html, body { height: auto; overflow: auto; user-select: text; -webkit-user-select: text; touch-action: auto; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; line-height: 1.6; font-size: 15px; }
+    h1 { font-size: 26px; margin-bottom: 4px; }
+    h2 { font-size: 18px; margin: 28px 0 8px; }
+    p, ul { margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    a { color: var(--primary); }
+    .stand { color: var(--muted); font-size: 13px; }
+    .back { display: inline-block; margin-bottom: 20px; }
+    code { font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">Back to the game</a> · <a href="datenschutz.html" lang="de" hreflang="de">Deutsch</a>
+  <h1>Privacy</h1>
+  <p class="stand">As of 13 December 2026 · This is a translation; the <a href="datenschutz.html" lang="de" hreflang="de">German version</a> is the binding one.</p>
+
+  <p>Poly Battle is a private hobby project without advertising, without income and without tracking. The source code is open on <a href="https://github.com/hjorven/Poly-battle-web">GitHub</a>. This page explains which data arises when you play, where it is stored and for how long.</p>
+
+  <h2>Controller</h2>
+  <p>Jorven Heine<br>Email: <a href="mailto:jorven@toern.org">jorven@toern.org</a></p>
+
+  <h2>In short</h2>
+  <ul>
+    <li>No cookies, no statistics, no tracking, no advertising, no third-party fonts or scripts.</li>
+    <li>No account, no email address. If you only play against the AI or on the same device, no game data is sent to a server.</li>
+    <li>Online games, profile name and leaderboard run through a database in Frankfurt.</li>
+  </ul>
+
+  <h2>Visiting the website (Cloudflare and GitHub Pages)</h2>
+  <p>Poly Battle runs at <a href="https://poly.jorven.de/">poly.jorven.de</a>. This address is served by Cloudflare (Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA). The older address hjorven.github.io/Poly-battle-web is hosted on GitHub Pages (GitHub, Inc., USA, a subsidiary of Microsoft). When you visit, the respective service processes technically necessary data such as IP address, time, requested file and browser identification in order to deliver the site and protect it against attacks. I do not keep any server logs myself. The legal basis is my legitimate interest in a secure, reachable website (Art. 6(1)(f) GDPR). Cloudflare acts as a processor under the Cloudflare Data Processing Addendum. Both companies are certified under the EU-US Data Privacy Framework. Details: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+  <p>This page applies to Poly Battle. What happens on jorven.de and in my other projects is described in the <a href="https://jorven.de/datenschutz/">privacy policy of jorven.de</a>.</p>
+
+  <h2>Storage in the browser</h2>
+  <p>The game stores what it needs to work in your browser’s storage (<code>localStorage</code>): your saved game, profile and achievements, settings such as appearance, sound and language, and a random player ID for online games. A service worker stores the game’s files so that it also starts without a connection. This data stays on your device until you delete it in the browser settings. No consent is needed for this, because it is strictly necessary for the game you are using (Section 25(2) No. 2 TDDDG).</p>
+
+  <h2>Online features (Supabase)</h2>
+  <p>For online games, profile names and the leaderboard, the game uses the service Supabase (<a href="https://supabase.com">supabase.com</a>) as a processor. The database is located in Frankfurt am Main (region <code>eu-central-1</code>); however, Supabase also has locations outside the EU, for example in the USA, and may access it from there in individual cases. The data processing agreement (Data Processing Addendum with EU standard contractual clauses) is part of Supabase’s terms of service. Details: <a href="https://supabase.com/privacy">Supabase privacy policy</a>. Data is only sent if you use one of these features:</p>
+  <ul>
+    <li><b>Online games:</b> the game state and, for each seat, a checksum (SHA-256) of your player ID, never the ID itself. Games are deleted when nobody has moved for 30 days, and open games without other players after just 7 days. Good to know: in online games, the fog only applies to what is displayed. Your fellow players receive the whole game state and, with some technical skill, could also see what lies in the fog.</li>
+    <li><b>Profile and name:</b> As soon as you choose a name in your profile, the name and profile (level, achievements, statistics, chosen looks) are stored. Every finished game with a name saves the profile again. Profiles are deleted 365 days after the last change, profiles without progress (level 1) after just 180 days.</li>
+    <li><b>Leaderboard:</b> results of the daily and weekly challenge together with the game’s move log. An automatic checker (GitHub Actions) replays the game before the result counts. Visible to everyone in the leaderboard: name, points, tribe and turn. Submitted results including the move log are deleted after 30 days (the log itself right after the check), leaderboard entries after 90 days.</li>
+    <li><b>Protection against abuse:</b> When choosing a name, creating an online game and submitting a result, a checksum of your IP address (for IPv6, of the network) is stored to slow down mass requests. The checksum is salted with a secret value; the address cannot easily be calculated back from it. It is deleted after one day.</li>
+  </ul>
+  <p>As with any server, Supabase processes your IP address with every request in order to be able to respond. The legal basis is providing the game features you use (Art. 6(1)(b) GDPR) and, for abuse protection, our legitimate interest in a fair leaderboard (Art. 6(1)(f) GDPR).</p>
+
+  <h2>Notifications</h2>
+  <p>If you allow it in the browser, the game shows a notification as soon as it is your turn in an online game. The notification is created in your browser; no push service is used for it.</p>
+
+  <h2>Reporting player names</h2>
+  <p>Players choose their names for the leaderboard themselves. A filter blocks known insults but cannot detect every inappropriate name. Names are not checked in advance; I take no responsibility for names chosen by other players as long as I am not aware of a violation.</p>
+  <p>If you notice a racist, insulting or otherwise inappropriate name, write to <a href="mailto:jorven@toern.org">jorven@toern.org</a> and give the name and where you saw it (for example the daily leaderboard of 16 October). I check every report and change or remove inappropriate names.</p>
+
+  <h2>Your rights</h2>
+  <p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection (Art. 15 to 21 GDPR). To exercise them, write to the email address above and give your player name so that we can find your data. You can also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR).</p>
+</main>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](Spielanleitung)
 
-The game is in German. Button names are shown in German as in the game, with an English translation in brackets.
+The game is available in English and German. Button names are shown as in the German version, with the English name in brackets.
 
 ## The goal
 
