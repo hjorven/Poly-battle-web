@@ -21,8 +21,26 @@ jobs:
         run: npm run lint
       - name: Typprüfung (TypeScript über JSDoc)
         run: npm run typecheck
-      - name: Logiktests
-        run: npm test
+      # Logiktests mit Abdeckungsmessung (c8, Einstellungen in .c8rc.json).
+      # Sinkt die Abdeckung unter die Grenzwerte, schlägt der Schritt fehl.
+      - name: Logiktests mit Testabdeckung
+        run: npm run coverage
+      - name: Abdeckung in der Zusammenfassung
+        if: always()
+        run: |
+          if [ -f coverage/lcov.info ]; then
+            echo '### Testabdeckung (Logikdateien)' >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            npx c8 report --reporter=text >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Abdeckungsbericht hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testabdeckung
+          path: coverage/
+          retention-days: 14
       - name: Chromium für die Browser-Tests
         run: npx playwright install --with-deps chromium
       - name: Browser-Tests
