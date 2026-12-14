@@ -8,7 +8,7 @@
   <a href="#run-locally">Run locally</a>
 </p>
 
-A turn-based strategy game on a hex map in low-poly 3D, inspired by Polytopia. It runs in the browser on PC, tablet and phone, with no account needed.
+A turn-based strategy game on a hex map in low-poly 3D, inspired by Polytopia.
 
 **English** · [Deutsch](README.de.md)
 
@@ -18,17 +18,18 @@ A turn-based strategy game on a hex map in low-poly 3D, inspired by Polytopia. I
 
 ## Features
 
-- 12 tribes with their own starting technology and trait, 25 land, sea and air units, and 45 technologies in a tree with five tiers.
+- 12 tribes, each with its own start (technology, units or bonus stars) and trait, 25 land, sea and air units, and 45 technologies in a tree with five tiers.
 - Play against the AI, hotseat on one device, or online via a link, with 2 to 5 players.
 - 13 campaign missions, a five-lesson tutorial, and a daily and weekly challenge with a leaderboard.
 - A hint button that shows what the AI would do in your place, and a replay of every turn after the game.
 - Cities are built up in a 3D view of the city area that shows how many stars per turn each building adds before you place it.
 - A profile with levels and 20 achievements that moves to another device with a profile code.
+- Plays on PC, tablet and phone, with mouse, keyboard or touch, and no account.
 - The game text is in German. The [wiki](https://github.com/hjorven/Poly-battle-web/wiki) explains rules and stats in English and German.
 
 ## The hard part
 
-The 3D models. The game has no model files: every unit, building and landmark is put together in code from Three.js boxes, cylinders, cones and icosahedrons in [`js/render.js`](js/render.js). A knight is a horse made of eight boxes, a rider whose arms end in hand groups that stay upright so the lance and shield sit right, and a saddle cloth in the team colour. `unitBody()` builds every unit type like this. To keep it fast on phones, geometries are cached by size (`geo()`), materials are shared per colour (`mat()`), and the shadow map is only redrawn while something moves.
+The 3D models. The game has no model files: every unit, building and landmark is put together in code, mostly from Three.js boxes, cylinders, cones and icosahedra, in [`js/render.js`](js/render.js). A knight is a horse made of eight boxes, a rider whose hands stay upright however the arms swing so the lance and shield sit right, and a saddle cloth in the team colour. `unitBody()` builds every unit type like this. The hard part was keeping a map full of these models smooth on phones: geometries are cached by size (`geo()`), materials are shared per colour (`mat()`), and the shadow map is redrawn every frame only while something moves, otherwise every fourth frame.
 
 ## Tech stack
 

@@ -12,7 +12,7 @@ npm run serve        # statischer Server auf http://localhost:8080
 npm test             # Logiktests
 npm run test:browser # das echte Spiel in Chromium: Menü, Stadt, Einheit, Forschung, Übersicht, Kampf, Zufallstest
 npm run wiki         # Datenseiten des Wikis neu erzeugen (Englisch und Deutsch)
-npm run screenshots  # Bilder für README und Wiki neu aufnehmen (docs/*.png)
+npm run screenshots  # Screenshots unter docs/ neu aufnehmen (docs/*.png)
 ```
 
 ## Aufbau
@@ -42,7 +42,7 @@ npm run screenshots  # Bilder für README und Wiki neu aufnehmen (docs/*.png)
 | `js/sound.js` | Soundeffekte (Web Audio) |
 | `test/logic.test.js` | Tests für Regeln, KI, Spielstand, Profil |
 | `scripts/gen-wiki.mjs` | erzeugt die Datenseiten dieses Wikis auf Englisch (`docs/wiki/`) und Deutsch (`docs/wiki/de/`); englische Texte für die Spieldaten in `scripts/wiki-en.json` |
-| `scripts/screenshots.mjs` | nimmt die Bilder für README und Wiki im echten Spiel auf |
+| `scripts/screenshots.mjs` | nimmt die Screenshots unter `docs/` im echten Spiel auf |
 | `scripts/verify-scores.mjs` | spielt eingereichte Herausforderungen aus dem Zugprotokoll nach und trägt die nachgerechnete Punktzahl ein (`.github/workflows/verify-scores.yml`, alle 10 Minuten) |
 | `scripts/set-admin-password.mjs` | setzt das Admin-Passwort (`npm run admin-passwort -- "…"`; im Code landet nur ein Prüfwert) |
 | `supabase/migrations/` | Datenbank-Schema und Server-Funktionen |
@@ -57,7 +57,7 @@ Angelehnt an Mini Metro: Die Karte bleibt frei, die Bedienung liegt in schwebend
 
 - **Regeln sind rein.** `rules.js` kennt weder DOM noch Three.js; alles, was den Spielstand ändert, steht dort und ist testbar.
 - **Der Spielstand ist ein JSON-Objekt.** Er wird lokal gespeichert, online übertragen und beim Laden mit `validState` geprüft.
-- **Robust gegen alles.** Beschädigte Spielstände oder Profile dürfen das Spiel nie lahmlegen; Fehler in der KI oder in Nebeneffekten der Darstellung werden abgefangen.
+- **Nichts darf das Spiel lahmlegen.** Beschädigte Spielstände oder Profile dürfen das Spiel nie lahmlegen; Fehler in der KI oder in Nebeneffekten der Darstellung werden abgefangen.
 
 ## 3D-Modelle
 
@@ -66,7 +66,7 @@ Es gibt keine Modelldateien. `js/render.js` baut jede Einheit, jedes Gebäude, j
 - `unitBody(type, color)` baut jeden Einheitentyp. Personen entstehen mit `person()`: Beine, Rumpf, Kopf und zwei Arme, deren Hand-Gruppen aufrecht bleiben, damit dort angehängte Waffen in der Hand sitzen.
 - `buildingNode(type)`, `improvementNode(type)`, `resourceNode(type)` und die Knoten für Ruinen, Lager, Leuchttürme, Wege und Brücken bauen den Rest der Karte.
 - Geometrien werden nach ihren Maßen zwischengespeichert (`geo()`), unveränderliche Materialien pro Farbe geteilt (`mat()`). Nur Teile in Teamfarbe bekommen ein eigenes Material, so häufen sich keine Grafikdaten an, wenn Einheiten entstehen und verschwinden.
-- Die Schattenkarte wird nur neu berechnet, solange sich etwas bewegt, sonst jedes vierte Bild. Ist die Karte 1,5 Sekunden ruhig, zeichnet sie nur jedes zweite Bild, und gar nicht, solange ein bildschirmfüllendes Menü sie verdeckt. Auf Handys ist die Pixeldichte auf 1,5 begrenzt.
+- Die Schattenkarte wird bei Bewegung in jedem Bild neu berechnet, sonst in jedem vierten. Ist die Karte 1,5 Sekunden ruhig, zeichnet sie nur jedes zweite Bild, und gar nicht, solange ein bildschirmfüllendes Menü sie verdeckt. Auf Handys ist die Pixeldichte auf 1,5 begrenzt.
 - Entzieht der Browser den WebGL-Kontext, hört das Zeichnen auf, und das Spielfeld wird nach der Rückgabe aus dem letzten Stand neu aufgebaut.
 
 Neue Modelle sollen zum Low-Poly-Mittelalter passen: wenige Grundformen, flache Farben, keine Texturen.
@@ -75,7 +75,7 @@ Neue Modelle sollen zum Low-Poly-Mittelalter passen: wenige Grundformen, flache 
 
 Das Spiel läuft über Cloudflare Workers (statische Assets) unter [poly.jorven.de](https://poly.jorven.de/). Jeder Push auf `main` geht automatisch live. Vor jedem Deploy führt Cloudflare `python3 build-dist.py` aus; das Skript kopiert nur die öffentlichen Dateien (`index.html`, `datenschutz.html`, `sw.js`, `manifest.webmanifest`, `_headers`, `css/`, `js/`, `icons/`, `vendor/`) nach `dist/`. `wrangler.jsonc` bindet den Worker an `poly.jorven.de` und schaltet die `*.workers.dev`-Adresse und Vorschau-URLs ab. `_headers` setzt die Content Security Policy und die Cache-Zeiten.
 
-Der Service Worker (`sw.js`) fragt zuerst das Netz, ein neuer Deploy ist also beim nächsten Laden aktiv; die gemerkte Kopie gilt nur ohne Verbindung. Neue Spieldateien gehören in die Liste `CORE` in `sw.js`, damit sie schon beim ersten Besuch gemerkt werden und nicht erst, wenn sie einmal geladen wurden.
+Der Service Worker (`sw.js`) fragt zuerst das Netz, ein neuer Deploy ist also beim nächsten Laden aktiv, sobald der einstündige Browser-Cache für `css/`, `js/` und `vendor/` (aus `_headers`) abgelaufen ist; die gemerkte Kopie gilt nur ohne Verbindung. Neue Spieldateien gehören in die Liste `CORE` in `sw.js`, damit sie schon beim ersten Besuch gemerkt werden und nicht erst, wenn sie einmal geladen wurden.
 
 Datenbank-Migrationen gehören nicht zum Deploy des Spiels. Sie werden getrennt in Supabase eingespielt.
 
@@ -100,7 +100,7 @@ Speicherfristen (die Datenbank räumt bei jeder neuen Partie, Einreichung und Na
 
 ## Tests
 
-`npm test` prüft Regeln, Kampf, KI-Partien, Spielstand, Profil und Admin-Werkzeuge, inklusive eines Zufalls-Tests (Fuzzing) der Regeln. `npm run test:browser` spielt das echte Spiel in Chromium durch. GitHub führt beide Testläufe bei jedem Pull Request und jedem Push auf `main` aus (`.github/workflows/tests.yml`). Oberflächenänderungen sollten zusätzlich im Browser auf PC und Tablet ausprobiert werden.
+`npm test` prüft Regeln, Kampf, KI-Partien, Spielstand, Profil und Admin-Werkzeuge, inklusive eines Zufalls-Tests (Fuzzing) der Regeln. `npm run test:browser` spielt das echte Spiel in Chromium durch. GitHub führt Logik-, Browser- und Datenbank-Tests bei jedem Pull Request und jedem Push auf `main` aus (`.github/workflows/tests.yml`). Oberflächenänderungen sollten zusätzlich im Browser auf PC und Tablet ausprobiert werden.
 
 ## Wiki und Dokumentation
 
