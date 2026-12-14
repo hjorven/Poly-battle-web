@@ -1,93 +1,103 @@
-# Poly Battle
+<p align="center">
+  <img src="docs/banner.svg" alt="Poly Battle: A turn-based strategy game on a hex map in low-poly 3D, inspired by Polytopia." width="100%">
+</p>
+
+<p align="center">
+  <a href="https://poly.jorven.de/"><b>Spielen</b></a> ·
+  <a href="https://jorven.de">jorven.de</a> ·
+  <a href="#lokal-starten">Lokal starten</a>
+</p>
+
+Ein rundenbasiertes Strategiespiel auf einer Sechseck-Karte in Low-Poly-3D, angelehnt an Polytopia.
 
 [English](README.md) · **Deutsch**
 
-Rundenbasierte Eroberung im Browser, angelehnt an *The Battle of Polytopia*: Gründe Städte, erforsche Technologien und erobere eine Welt aus Sechsecken – in Low-Poly-3D, auf PC, Tablet und Handy.
+<p align="center">
+  <img src="docs/hero.webp" alt="Gezeichnete Draufsicht auf eine Sechseck-Karte: in der Mitte eine Stadt, ihr Gebiet in Limettengrün umrandet, ringsum Felder, Wälder, Wasser und Minen" width="100%">
+</p>
 
-**[Jetzt spielen](https://hjorven.github.io/Poly-battle-web/)** · [Wiki](https://github.com/hjorven/Poly-battle-web/wiki/Startseite) · [Fehler melden](https://github.com/hjorven/Poly-battle-web/issues/new/choose)
+## Was im Spiel steckt
 
-![Eine Partie in Runde 21: zwei Städte mit Farmen und Wegen, Hügel, Sumpf, ein Söldnerlager, Schiffe vor der Küste und Leuchttürme an den Kartenecken](docs/screenshot.png)
+- 12 Stämme, jeder mit eigenem Start (Technologie, Einheiten oder Bonus-Sterne) und Besonderheit, 25 Einheiten an Land, auf See und in der Luft und 45 Technologien in einem Baum mit fünf Stufen.
+- Gegen die KI, Hotseat an einem Gerät oder online per Link, mit 2 bis 5 Spielern.
+- 13 Kampagnen-Missionen, ein Tutorial in fünf Lektionen sowie Tages- und Wochen-Herausforderung mit Bestenliste.
+- Ein Tipp-Knopf, der zeigt, was die KI an deiner Stelle tun würde, und eine Wiederholung jeder Runde nach Spielende.
+- Städte baust du in einer 3D-Ansicht des Stadtgebiets aus, die vorher zeigt, wie viele Sterne pro Runde ein Gebäude bringt.
+- Ein Profil mit Stufen und 20 Erfolgen, das per Profil-Code auf ein anderes Gerät umzieht.
+- Spielbar auf PC, Tablet und Handy, mit Maus, Tastatur oder Touch, ohne Konto.
+- Das Spiel ist auf Deutsch. Das [Wiki](https://github.com/hjorven/Poly-battle-web/wiki/Startseite) erklärt Regeln und Werte auf Deutsch und Englisch.
 
-## Was dich erwartet
+## Das Schwierige
 
-- **12 Stämme** mit eigener Start-Technologie und Besonderheit, dazu KI-Gegner mit Persönlichkeit (Eroberer, Händler, Seefahrer, Baumeister).
-- **27 Einheiten** an Land, auf See und in der Luft – vom Krieger über Waldläufer, Bannerträger, Rammbock und Händlerkarren bis zu Brander und Kriegsluftschiff, mit Veteranen und Aufrüsten.
-- **45 Technologien** in einem Wabenbaum mit fünf Stufen.
-- **Städte ausbauen** in einer 3D-Ansicht des Stadtgebiets: Feld antippen, Gebäude wählen – jedes zeigt vorher, wie viele Sterne es pro Runde mehr bringt, auch durch Nachbarn wie Windmühle und Farm. Stadtstufen bringen Belohnungen, Monumente werden durch Erfolge freigeschaltet.
-- **Gelände mit Wald, Bergen, Hügeln, Sumpf und Eis**, dazu Nebel, Diplomatie, Handel, Brücken, Häfen, Wachtürme, Ruinen, Leuchttürme und **Söldnerlager**, in denen du Einheiten ohne die passende Technologie anwirbst.
-- **KI-Lehrling:** Der Knopf „Tipp“ zeigt und erklärt, was die KI an deiner Stelle tun würde.
-- **Wiederholung:** Nach Spielende jede Runde ansehen oder die ganze Partie im Zeitraffer ablaufen lassen.
-- **Ausbalanciert:** Stämme und Einheiten werden mit KI-Turnieren gemessen (240 Partien: jeder Stamm gewinnt 16–31 %).
-- **Spielmodi:** gegen die KI, Hotseat an einem Gerät, online per Link (mit Aufgeben, Zugzeit und einer Liste deiner Partien), Tutorial in fünf Lektionen (Grundlagen, Städte, Forschung und Bauen, Kampf, Erkunden), 13 Kampagnen-Missionen, Tages- und Wochen-Herausforderung mit Bestenliste.
-- **Profil** mit Stufen, 20 Erfolgen, freischaltbarem Aussehen und Statistik; mit dem Profil-Code geht es auf jedem Gerät weiter.
-- **Freie Karte:** Die Bedienung liegt in schwebenden Kärtchen an den Rändern. Wählst du eine Stadt oder Einheit, steht ein Schild mit ihren Werten direkt daran, die Aktionen liegen als Werkzeugreihe unten – angelehnt an Mini Metro.
-- **Bedienung** mit Maus und Tastatur oder Touch; Ziehen und Angreifen brauchen zwei Tipps, damit nichts aus Versehen passiert. Kein Rückgängig – jeder Zug zählt.
-- **Hell oder dunkel:** folgt der Systemeinstellung oder ist fest wählbar.
+Die 3D-Modelle. Das Spiel hat keine Modelldateien: Jede Einheit, jedes Gebäude und jede Landmarke wird in [`js/render.js`](js/render.js) zusammengesetzt, meist aus Three.js-Quadern, -Zylindern, -Kegeln und -Ikosaedern. Ein Ritter ist ein Pferd aus acht Quadern, ein Reiter, dessen Hände aufrecht bleiben, wie auch immer die Arme schwingen, damit Lanze und Schild richtig sitzen, und eine Satteldecke in Teamfarbe. `unitBody()` baut so jeden Einheitentyp. Schwierig war, eine Karte voller solcher Modelle auf Handys flüssig zu halten: Geometrien werden nach Maßen zwischengespeichert (`geo()`), Materialien pro Farbe geteilt (`mat()`), und die Schattenkarte wird nur bei Bewegung in jedem Bild neu berechnet, sonst in jedem vierten.
 
-![Hauptmenü in der dunklen Darstellung: Spielmodi, Tages- und Wochen-Herausforderung, Stammwahl und Spieleinstellungen](docs/menu.png)
+## Technik
 
-![Gewählte Hauptstadt: Schild mit Stufe und Einkommen an der Stadt, unten die Werkzeugreihe mit Ausbauen, Bevölkerung und Einheiten](docs/city.png)
-
-![Bau-Fenster: das Stadtgebiet in 3D mit Ertrag je Feld, rechts die Bauoptionen für das gewählte Feld](docs/build.png)
-
-Regeln, Werte und Tabellen stehen im **[Wiki](https://github.com/hjorven/Poly-battle-web/wiki/Startseite)**.
+- JavaScript als ES-Module, ohne Framework und ohne Bundler
+- Three.js 0.160.0 für die 3D-Karte, unter `vendor/` im Repository
+- Supabase (Postgres-Funktionen und Realtime) für Online-Partien, Profile und Bestenliste; lokale Spiele liegen im `localStorage`
+- Cloudflare Workers (statische Assets) als Hosting unter poly.jorven.de, Deploy von `main`
+- Node.js und Playwright für die Tests, GitHub Actions für CI und die Ergebnis-Prüfung
 
 ## Lokal starten
 
-Kein Build-Schritt, keine Abhängigkeiten außer Node.js für die Tests und einem statischen Webserver.
+Voraussetzungen: Git, Node.js 22, Python 3 (oder ein anderer statischer Webserver)
 
 ```bash
 git clone https://github.com/hjorven/Poly-battle-web.git
 cd Poly-battle-web
-npm run serve        # http://localhost:8080
-npm test             # Logiktests
-npm run test:browser # das echte Spiel in Chromium (einmalig vorher npm install)
-npm run test:db      # Datenbank-Tests (braucht lokales Postgres, siehe scripts/test-db.sh)
+npm install
+npm run serve
 ```
 
-Three.js und supabase-js liegen unter `vendor/` im Repository, es wird nichts von fremden Servern nachgeladen. Ein Service Worker (`sw.js`) merkt sich die Dateien, so läuft das Spiel nach dem ersten Besuch auch ohne Verbindung. Gegen KI, Hotseat, Kampagne und Herausforderungen laufen ohne Server; Online-Partien und die Bestenliste nutzen Supabase.
+Dann http://localhost:8080 öffnen.
+
+Für die Entwicklung gibt es keinen Build-Schritt: Datei ändern, Seite neu laden. Spiele gegen die KI, Hotseat, Tutorial, Kampagne und Herausforderungen laufen offline. Online-Partien und Bestenliste nutzen das Supabase-Projekt aus `js/net.js`.
+
+## Tests
+
+```bash
+npm test               # Regeln, Kampf, KI-Partien, Spielstände, Profil, Zufallstest der Regeln
+npm run test:browser   # spielt das echte Spiel in Chromium
+npm run test:db        # Server-Funktionen gegen ein lokales Postgres (siehe scripts/test-db.sh)
+```
+
+GitHub Actions führt alle drei bei jedem Pull Request und jedem Push auf `main` aus.
 
 ## Aufbau
 
+```text
+Poly-battle-web/
+├── index.html             Einstieg, Importmap, Dialoge
+├── css/style.css          helles und dunkles Design, Handy-Regeln unter html.phone
+├── js/
+│   ├── config.js          Spieldaten und Balancing (Einheiten, Stämme, Technologien)
+│   ├── rules.js           Spielregeln als reine Funktionen auf dem Spielstand
+│   ├── ai.js              KI-Gegner und Tipp-Knopf
+│   ├── render.js          Three.js-Szene und alle 3D-Modelle
+│   ├── ui.js              Kärtchen, Schilder, Werkzeugreihe, Bau-Fenster, Menüs
+│   ├── main.js            Eingabe, Zugablauf, Speichern
+│   └── net.js             Online-Partien, Profile, Bestenliste
+├── vendor/                Three.js und supabase-js
+├── sw.js                  Service Worker für Offline-Spiel
+├── supabase/migrations/   Datenbankschema und Server-Funktionen
+├── scripts/               Wiki-Generator, Screenshots, Ergebnis-Prüfung
+├── test/                  Logik-, Browser- und Datenbank-Tests
+├── docs/wiki/             Wiki-Seiten (Englisch, Deutsch unter de/)
+├── build-dist.py          kopiert vor jedem Deploy die öffentlichen Dateien nach dist/
+└── wrangler.jsonc         Konfiguration für Cloudflare Workers
 ```
-index.html              Einstieg, Importmap, Dialoge
-sw.js                   Service Worker (offline spielen)
-vendor/                 Three.js 0.160.0 und supabase-js 2.45.4
-css/style.css           Gestaltung
-js/config.js            Spieldaten und Balancing
-js/rules.js             Spielregeln (reine Funktionen, getestet)
-js/ai.js                KI
-js/render.js            3D-Darstellung mit Three.js (auch die 3D-Ansicht im Bau-Fenster)
-js/ui.js                Kärtchen, Schild und Werkzeugreihe, Bau-Fenster, Forschung, Menüs
-js/main.js              Verkabelung, Eingabe, Zugablauf
-js/net.js               Online-Partien, Profile, Bestenliste (Supabase)
-js/actionlog.js         Zugprotokoll der Herausforderungen, Nachspielen zur Punkteprüfung
-js/save.js              Lokaler Spielstand
-js/profile.js           Profil, Erfolge, Herausforderungen
-js/campaign.js          Kampagne
-supabase/migrations/    Datenbank-Schema und Server-Funktionen
-scripts/gen-wiki.mjs    erzeugt die Datenseiten des Wikis (Englisch und Deutsch)
-scripts/screenshots.mjs nimmt die Bilder unter docs/ auf
-docs/wiki/              Wiki-Seiten (Englisch), docs/wiki/de/ auf Deutsch
-test/                   Logik-, Browser- und Datenbank-Tests
-```
 
-Mehr dazu auf der Wiki-Seite [Technik](https://github.com/hjorven/Poly-battle-web/wiki/Technik).
+Die Wiki-Seite [Technik](https://github.com/hjorven/Poly-battle-web/wiki/Technik) beschreibt jede Datei, die 3D-Modelle, den Deploy, den Online-Server, Datenschutz und Grenzen. [CONTRIBUTING.de.md](CONTRIBUTING.de.md) erklärt, wie Fehlerberichte und Pull Requests ablaufen.
 
-Die Doku gibt es auf Englisch (Hauptsprache) und Deutsch. Das Spiel selbst ist auf Deutsch.
+## Vorbilder
 
-## Online und Datenschutz
-
-Clients haben keinen direkten Zugriff auf die Tabellen. Gelesen und geschrieben wird nur über Datenbank-Funktionen, die prüfen, wer mitspielt, wer am Zug ist und ob Namen plausibel sind. Laufende Partien sieht nur, wer mitspielt; nach jedem Zug schickt die Datenbank über Realtime nur eine Klingel, den Stand holt sich der Client geprüft ab. Punkte der Herausforderungen zählen erst, wenn `scripts/verify-scores.mjs` (GitHub Actions, alle 10 Minuten, Secret `SUPABASE_SERVICE_ROLE_KEY`) die Partie aus dem mitgeschickten Zugprotokoll (`js/actionlog.js`) nachgespielt hat. Spieler-Kennungen liegen nur als SHA-256-Prüfsumme in der Datenbank. Gespeichert werden Spielstände, Name, Profildaten und Punkte – keine E-Mail-Adressen, kein Konto. Die Datenschutzerklärung für Spieler steht in [datenschutz.html](datenschutz.html) (im Spielmenü unter dem Titel verlinkt).
-
-`save_match` prüft außerdem die Zugfolge (nächster Spieler laut Reihenfolge, Runde, Rundenlimit, Sieg nach Punkten erst am Limit) und dass Städte, Einheiten, Technologien und Sterne von Stämmen, die gerade nicht gezogen haben, sich nur so ändern, wie es die Regeln erlauben. Was der ziehende Spieler mit seinen eigenen Einheiten macht, rechnet der Server nicht nach (das ginge nur durch Nachspielen wie bei der Bestenliste). Der Nebel gilt in Online-Partien nur in der Anzeige: Mitspieler bekommen den ganzen Spielstand und könnten ihn über die Browser-Konsole lesen. Mengenbremsen: je Netz 20 neue Partien und 60 Bestenlisten-Einreichungen pro Stunde, je Spieler 20 laufende Partien, je Profil 3 Einreichungen gleichzeitig in Prüfung, Zugprotokoll bis 96 KB; dasselbe Protokoll zählt je Herausforderung nur einmal.
-
-Speicherfristen (die Datenbank räumt bei jeder neuen Partie, Einreichung und Namenswahl auf, siehe `pb_cleanup`): Online-Partien 30 Tage nach dem letzten Zug (ohne Mitspieler 7 Tage), Einreichungen mit Zugprotokoll 30 Tage, Bestenlisten-Einträge 90 Tage, Profile 365 Tage nach der letzten Änderung (ohne Fortschritt 180 Tage), gesalzene IP-Prüfsummen 1 Tag.
-
-## Mitmachen
-
-Fehlerberichte, Ideen und Pull Requests sind willkommen. Wie das abläuft, steht in [CONTRIBUTING.de.md](CONTRIBUTING.de.md).
+Angelehnt an *The Battle of Polytopia* von Midjiwan. Poly Battle ist ein unabhängiges Fanprojekt und steht in keiner Verbindung zu Midjiwan. Der Aufbau der Oberfläche orientiert sich an Mini Metro.
 
 ## Lizenz
 
-[MIT](LICENSE). *The Battle of Polytopia* ist ein Spiel von Midjiwan; Poly Battle ist ein unabhängiges Fanprojekt und steht in keiner Verbindung dazu.
+Veröffentlicht unter der [MIT-Lizenz](LICENSE).
+
+---
+
+<p align="center"><sub>Gemacht in Berlin von <a href="https://jorven.de">Jorven</a></sub></p>

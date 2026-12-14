@@ -16,6 +16,6 @@
 - [Technical Overview](Technical-Overview)
 - [Contributing](https://github.com/hjorven/Poly-battle-web/blob/main/CONTRIBUTING.md)
 
-[Play now](https://hjorven.github.io/Poly-battle-web/)
+[Play now](https://poly.jorven.de/)
 
 **Deutsch:** [Startseite](Startseite)

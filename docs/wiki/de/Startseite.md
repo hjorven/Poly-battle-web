@@ -4,7 +4,7 @@
 
 Poly Battle ist ein rundenbasiertes Strategiespiel im Browser, angelehnt an *The Battle of Polytopia*: Stämme gründen Städte, forschen, bauen und erobern eine Hexagon-Welt in Low-Poly-3D.
 
-**Direkt spielen:** https://hjorven.github.io/Poly-battle-web/ – auf PC, Tablet und Handy, ohne Installation und ohne Konto.
+**Direkt spielen:** https://poly.jorven.de/ – auf PC, Tablet und Handy, ohne Installation und ohne Konto.
 
 ## Für Spielende
 
