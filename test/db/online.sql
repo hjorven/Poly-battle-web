@@ -230,3 +230,35 @@ select 'B tritt bei: ' || (public.join_match(:'m9', 'BBBBBBBBBBBBBBBBBBBB')->>'r
 select 'voll, nicht mehr offen: ' || jsonb_array_length(public.pb_open_matches());
 select 'direkt Spalte ändern: ' || pg_temp.fails($$update public.matches set listed = true$$);
 reset role;
+-- Push "Du bist am Zug"
+set role anon;
+select 'Push fremder Dienst: ' || pg_temp.fails($$select public.pb_push_subscribe('AAAAAAAAAAAAAAAAAAAA', 'https://evil.example/x', 'BBBBBBBBBBBBBBBBBBBBBBBB', 'CCCCCCCCCCCC')$$);
+select 'Push Abo A: ' || public.pb_push_subscribe('AAAAAAAAAAAAAAAAAAAA', 'https://fcm.googleapis.com/fcm/send/a1', 'BBBBBBBBBBBBBBBBBBBBBBBB', 'CCCCCCCCCCCC', 'en');
+select 'Push Abo B: ' || public.pb_push_subscribe('BBBBBBBBBBBBBBBBBBBB', 'https://web.push.apple.com/b1', 'BBBBBBBBBBBBBBBBBBBBBBBB', 'CCCCCCCCCCCC');
+select 'Push Abos lesen: ' || pg_temp.fails('select * from public.pb_push_subs');
+select 'Push claim als anon: ' || pg_temp.fails($$select public.pb_push_claim('$$ || :'mid' || $$', 'AAAAAAAAAAAAAAAAAAAA')$$);
+select 'VAPID als anon: ' || pg_temp.fails('select public.pb_push_vapid()');
+reset role;
+set role service_role;
+select 'VAPID anlegen: ' || (public.pb_push_vapid('pub1', 'priv1')->>'public') || ', zweites Paar verliert: ' || (public.pb_push_vapid('pub2', 'priv2')->>'private');
+reset role;
+set role anon;
+select public.create_match(:'st'::jsonb, 'AAAAAAAAAAAAAAAAAAAA')->>'id' as mp \gset
+select 'B tritt bei: ' || (public.join_match(:'mp', 'BBBBBBBBBBBBBBBBBBBB')->>'role');
+reset role;
+set role service_role;
+select 'A am Zug, A meldet: ' || coalesce(public.pb_push_claim(:'mp', 'AAAAAAAAAAAAAAAAAAAA')::text, 'null');
+reset role;
+set role anon;
+select 'A zieht: ' || public.save_match(:'mp', 'AAAAAAAAAAAAAAAAAAAA', jsonb_set(jsonb_set(:'st'::jsonb, '{rev}', '1'), '{turn}', '"player_2"'))::text;
+reset role;
+set role service_role;
+select 'Fremder meldet: ' || coalesce(public.pb_push_claim(:'mp', 'CCCCCCCCCCCCCCCCCCCC')::text, 'null');
+select 'A meldet: ' || (public.pb_push_claim(:'mp', 'AAAAAAAAAAAAAAAAAAAA')->'subs')::text;
+select 'A meldet nochmal: ' || coalesce(public.pb_push_claim(:'mp', 'AAAAAAAAAAAAAAAAAAAA')::text, 'null');
+select public.pb_push_drop('https://web.push.apple.com/b1') is null as h \gset
+reset role;
+set role anon;
+select 'B meldet ab (fremdes Abo): ' || public.pb_push_unsubscribe('BBBBBBBBBBBBBBBBBBBB', 'https://fcm.googleapis.com/fcm/send/a1') || ', A meldet ab: ' || public.pb_push_unsubscribe('AAAAAAAAAAAAAAAAAAAA', 'https://fcm.googleapis.com/fcm/send/a1');
+reset role;
+select 'Abos übrig: ' || count(*) from public.pb_push_subs;

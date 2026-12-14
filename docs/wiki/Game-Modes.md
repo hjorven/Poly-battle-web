@@ -35,7 +35,7 @@ AI opponents in online matches are computed by the device of the player who just
 
 **Resigning and absent players:** in the menu of a running match, **Aufgeben** (Resign) hands your tribe over to the AI, and the match continues for the others. If a player stops showing up, you can fill a seat that was never taken with the AI right away, and hand the tribe of a player who has not moved for 24 hours over to the AI. Matches that are idle for 30 days are deleted.
 
-**When it's your turn:** when your opponent's move arrives, you hear a sound. If the tab is in the background, its title flashes “Du bist am Zug” (It's your turn). In **Einstellungen** (Settings), under “Mitteilung, wenn du online am Zug bist” (Notify me when it's my turn online), you can also turn on browser notifications. On iPad and iPhone, Safari only shows notifications for installed web apps; there the sound and title remain.
+**When it's your turn:** when your opponent's move arrives, you hear a sound. If the tab is in the background, its title flashes “Du bist am Zug” (It's your turn). In **Einstellungen** (Settings), under “Mitteilung, wenn du online am Zug bist” (Notify me when it's my turn online), you can also turn on notifications. Then “It's your turn” arrives as a push message, even when the game is closed. On iPad and iPhone this only works if the game is on the home screen as an app (Share, “Add to Home Screen”, iOS 16.4 or later).
 
 ## Challenges and campaign
 

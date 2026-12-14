@@ -243,6 +243,29 @@ export const setListed = (id, on) => rpc('pb_set_listed', { p_id: id, p_token: g
 // Liste offener Partien: schickt keine Kennung mit.
 export const openMatches = () => rpc('pb_open_matches', {});
 
+// --- Push "Du bist am Zug" (…_push.sql, supabase/functions/pb-push) --------------
+
+async function invokePush(body) {
+  const sb = getClient();
+  if (!sb || !sb.functions) return { error: OFFLINE, offline: true };
+  try {
+    const { data, error } = await sb.functions.invoke('pb-push', { body });
+    if (error) return { error: error.message || 'Serverfehler' };
+    return { data };
+  } catch (e) {
+    return { error: OFFLINE, offline: true };
+  }
+}
+
+// Öffentlicher VAPID-Schlüssel des Servers (für pushManager.subscribe).
+export const pushKey = () => invokePush({ op: 'key' });
+// Nach dem eigenen Zug: der Server benachrichtigt, wer jetzt dran ist.
+export const pushTurn = id => invokePush({ op: 'turn', id, token: getToken() });
+export const pushSubscribe = (sub, lang) => rpc('pb_push_subscribe', {
+  p_token: getToken(), p_endpoint: sub.endpoint, p_p256dh: sub.keys && sub.keys.p256dh, p_auth: sub.keys && sub.keys.auth, p_lang: lang
+});
+export const pushUnsubscribe = endpoint => rpc('pb_push_unsubscribe', { p_token: getToken(), p_endpoint: endpoint });
+
 // --- Profile und Bestenliste (siehe supabase/migrations/…profiles_leaderboard) ---
 
 async function rpc(fn, args) {

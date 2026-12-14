@@ -3,7 +3,7 @@
 // die neue Version läuft; nur wenn das Netz fehlt, die gemerkte Kopie nehmen.
 // Online-Partien und Bestenliste (Supabase) laufen nie über den Cache.
 
-const CACHE = 'pb-v12';
+const CACHE = 'pb-v13';
 const CORE = [
   './', 'index.html', 'datenschutz.html', 'privacy.html', 'css/style.css',
   'js/main.js', 'js/ui.js', 'js/render.js', 'js/model-kit.js', 'js/model-units.js', 'js/model-buildings.js', 'js/rules.js', 'js/ai.js', 'js/config.js', 'js/hex.js',
@@ -38,4 +38,34 @@ self.addEventListener('fetch', event => {
     return res;
   }).catch(() => caches.match(req, { ignoreSearch: true })
     .then(hit => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
+});
+
+// Push "Du bist am Zug" (vom Server über die Edge Function pb-push). Gleiches
+// Kennzeichen wie die Mitteilung der offenen Seite: ersetzt statt doppelt.
+self.addEventListener('push', event => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (e) { d = {}; }
+  const title = typeof d.title === 'string' ? d.title : 'Poly Battle';
+  event.waitUntil(self.registration.showNotification(title, {
+    body: typeof d.body === 'string' ? d.body : '',
+    tag: typeof d.tag === 'string' ? d.tag : 'pb-turn',
+    icon: 'icons/icon-192.png',
+    badge: 'icons/icon-192.png',
+    data: { url: typeof d.url === 'string' && d.url.startsWith('/') ? d.url : '/' }
+  }));
+});
+
+// Antippen: offenes Spiel nach vorn holen und die Partie öffnen, sonst neu öffnen.
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = new URL(event.notification.data && event.notification.data.url || '/', self.registration.scope).href;
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) {
+      if (new URL(c.url).origin === self.location.origin && 'focus' in c) {
+        c.postMessage({ type: 'pb-open', url });
+        return c.focus();
+      }
+    }
+    return self.clients.openWindow(url);
+  }));
 });
