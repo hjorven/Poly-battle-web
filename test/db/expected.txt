@@ -109,3 +109,18 @@ offene Partien: 1 frei=1 ohne Stand=true
 B tritt bei: player_2
 voll, nicht mehr offen: 0
 direkt Spalte ändern: permission denied for table matches
+Push fremder Dienst: Unbekannter Push-Dienst
+Push Abo A: true
+Push Abo B: true
+Push Abos lesen: permission denied for table pb_push_subs
+Push claim als anon: permission denied for function pb_push_claim
+VAPID als anon: permission denied for function pb_push_vapid
+VAPID anlegen: pub1, zweites Paar verliert: priv1
+B tritt bei: player_2
+A am Zug, A meldet: null
+A zieht: {"rev": 1}
+Fremder meldet: null
+A meldet: [{"auth": "CCCCCCCCCCCC", "lang": "de", "p256dh": "BBBBBBBBBBBBBBBBBBBBBBBB", "endpoint": "https://web.push.apple.com/b1"}]
+A meldet nochmal: null
+B meldet ab (fremdes Abo): false, A meldet ab: true
+Abos übrig: 0

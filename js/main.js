@@ -684,6 +684,10 @@ async function saveOnline() {
   const { error, rejected, merged } = await net.saveMatch(app.gameId, app.state, app.state.admin ? AP.adminKey() : null);
   if (!error) {
     app.lastMoveAt = new Date().toISOString();
+    // Ist jetzt ein anderer Mensch dran, schickt der Server ihm eine
+    // Push-Nachricht (er prüft selbst, ob und an wen; höchstens einmal je Stand).
+    const next = app.state.turn;
+    if (next && next !== app.myRole && !R.isBot(app.state, next) && !app.state.winner) net.pushTurn(app.gameId).catch(() => {});
     // Jemand hat während des Zuges aufgegeben: den ergänzten Stand holen.
     if (merged) {
       const { match } = await net.fetchMatch(app.gameId);
@@ -2093,6 +2097,7 @@ async function startOnline() {
     watchStalledAi();
   });
   app.stallTimer = setInterval(watchStalledAi, 20000);
+  if (P.notifyEnabled()) syncPush(true);
 }
 
 // Serveranfrage beim Verbinden: Menüknöpfe sperren und „Verbinde …“ zeigen,
@@ -2511,6 +2516,7 @@ function uiHandlers() {
     onLesson: startLesson,
     onOnlineAction,
     onOpenMatch: openMatch,
+    onNotify: on => syncPush(on),
     onOpenList: showOpenMatches,
     onJoinCode: joinByCode,
     onToggleListed: toggleListed,
@@ -2583,12 +2589,65 @@ function boot() {
   window.__pb = { app, notifyTurn, project: render.project, R, botStep, sync: () => { render.syncBoard(app.state, viewer()); refresh(); }, cam: render.debugCamera, tutor: () => tutor.last };
 }
 
+// --- Push "Du bist am Zug" -----------------------------------------------------
+// Mit der Einstellung „Mitteilung, wenn du online am Zug bist“ meldet sich der
+// Browser beim Push-Dienst an (nur wer schon online gespielt hat und
+// Mitteilungen erlaubt). Ausschalten meldet ab und löscht das Abo auf dem Server.
+const b64uBytes = s => {
+  const b = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
+  return Uint8Array.from(b, c => c.charCodeAt(0));
+};
+
+async function swReady(ms = 4000) {
+  if (!('serviceWorker' in navigator)) return null;
+  return Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), ms))]);
+}
+
+async function syncPush(on = P.notifyEnabled()) {
+  try {
+    if (!('PushManager' in window) || !('Notification' in window)) return false;
+    const reg = /** @type {any} */ (await swReady());
+    if (!reg || !reg.pushManager) return false;
+    let sub = await reg.pushManager.getSubscription();
+    if (!on) {
+      if (sub) { await net.pushUnsubscribe(sub.endpoint); await sub.unsubscribe(); }
+      try { localStorage.removeItem('pb_push'); } catch (e) { /* ignore */ }
+      return false;
+    }
+    if (!net.playedOnline() || Notification.permission !== 'granted') return false;
+    if (!sub) {
+      const k = await net.pushKey();
+      if (k.error || !k.data || !k.data.key) return false;
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uBytes(k.data.key) });
+    }
+    const j = sub.toJSON();
+    const mark = j.endpoint + '|' + I18N.getLang();
+    let known = null;
+    try { known = localStorage.getItem('pb_push'); } catch (e) { known = null; }
+    if (known !== mark) {
+      const r = await net.pushSubscribe(j, I18N.getLang());
+      if (r.error) return false;
+      try { localStorage.setItem('pb_push', mark); } catch (e) { /* ignore */ }
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
 // Offline spielen: der Service Worker hält die Dateien des Spiels vor.
 // Nur über http(s), nicht in Tests mit ?nosw.
 function registerOffline() {
   try {
     if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol) || /[?&]nosw\b/.test(location.search)) return;
     navigator.serviceWorker.register('sw.js').catch(() => { /* ohne Offline-Modus weiter */ });
+    // Push-Mitteilung angetippt, Spiel war schon offen: die Partie öffnen.
+    navigator.serviceWorker.addEventListener('message', e => {
+      const d = e.data;
+      if (!d || d.type !== 'pb-open' || typeof d.url !== 'string') return;
+      const id = new URL(d.url, location.href).hash.slice(1);
+      if (/^[0-9a-f-]{36}$/i.test(id)) openMatch(id);
+    });
   } catch (e) { /* ignorieren */ }
 }
 

@@ -209,6 +209,7 @@ function buildSettings() {
     }
     try { localStorage.setItem('pb_notify', on ? '1' : '0'); } catch (e) { /* ignore */ }
     markNotify();
+    handlers.onNotify?.(on);
   }));
   markNotify();
   // Darstellung (gilt sofort, gemerkt im Browser).

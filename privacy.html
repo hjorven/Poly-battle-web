@@ -59,7 +59,13 @@
   <p>As with any server, Supabase processes your IP address with every request in order to be able to respond. The legal basis is providing the game features you use (Art. 6(1)(b) GDPR) and, for abuse protection, our legitimate interest in a fair leaderboard (Art. 6(1)(f) GDPR).</p>
 
   <h2>Notifications</h2>
-  <p>If you allow it in the browser, the game shows a notification as soon as it is your turn in an online game. The notification is created in your browser; no push service is used for it.</p>
+  <p>If you turn on the notification for your online turn under “Settings” and allow it in the browser, the game registers your browser with its maker’s push service (depending on the browser Google Firebase Cloud Messaging, Apple Push Notification Service, Mozilla Push Service or Microsoft Windows Push Notification Service). This way the message “It’s your turn” reaches you even when the game is closed.</p>
+  <ul>
+    <li><b>Stored</b> in the database (Supabase, see above): the subscription address at the push service, two public keys of your browser, the language and a checksum of your player ID. At most 5 devices per ID.</li>
+    <li><b>Sent</b> only when a fellow player in one of your online games has ended their turn and it is your turn. The message only contains “It’s your turn (turn …)” and the link to the game; it is encrypted, the push service cannot read it. It does see that and when your device receives a message. Sending runs through a Supabase Edge Function.</li>
+    <li><b>Deleted</b> as soon as you turn the notification off, the push service rejects the subscription or it has not been used for 180 days.</li>
+  </ul>
+  <p>The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG), which you can withdraw at any time in the settings. The push services may also process data outside the EU.</p>
 
   <h2>Reporting player names</h2>
   <p>Players choose their names for the leaderboard themselves. A filter blocks known insults but cannot detect every inappropriate name. Names are not checked in advance; I take no responsibility for names chosen by other players as long as I am not aware of a violation.</p>
